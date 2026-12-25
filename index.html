@@ -119,6 +119,10 @@
     .portada h1{ font-size: 2.6rem; }
     .portada .subtitulo{ font-size: 1.15rem; }
   }
+  .banner-portada{ margin: 32px 0 28px; max-width: 760px; margin-left:auto; margin-right:auto; }
+  .titulo-galeria{ font-size: 1.1rem; margin: 0 0 14px; text-align:left; }
+  .grid-galeria-trabajos{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align:left; }
+  @media (max-width: 480px){ .grid-galeria-trabajos{ gap:8px; } }
 
   /* ---------- Bloque de foto reservada (placeholder elegante si no hay imagen) ---------- */
   .foto-reservada{
@@ -131,6 +135,16 @@
   .foto-reservada.ancha{ aspect-ratio: 16 / 9; }
   .foto-reservada i{ width: 32%; height: 32%; max-width: 46px; max-height: 46px; color: var(--color-naranja-oscuro); opacity:.8; stroke-width: 1.5; }
   .foto-reservada img{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; }
+
+  /* ---------- Fotos reales de trabajos (con su marca de agua intacta) ---------- */
+  .foto-trabajo{ position:relative; overflow:hidden; border-radius: var(--radio-mediano); background: var(--color-naranja-claro); aspect-ratio: 1/1; }
+  .foto-trabajo.ancha{ aspect-ratio: 16/7; border-radius: var(--radio-grande); }
+  .foto-trabajo.horizontal{ aspect-ratio: 4/3; }
+  .foto-trabajo img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .etiqueta-referencial{
+    position:absolute; right:10px; bottom:10px; background:rgba(58,42,32,.6); color:#fff;
+    font-size:.66rem; font-weight:700; padding:4px 10px; border-radius:999px; letter-spacing:.2px; z-index:1;
+  }
 
   /* ======================================================
      SECCIONES / TARJETAS GENÉRICAS
@@ -178,6 +192,13 @@
   .btn-como-llegar i{ width:14px; height:14px; }
   @media (hover:hover){ .btn-como-llegar:hover{ background: var(--color-naranja-claro); } }
 
+  /* ---------- Tarjeta de opción con foto real arriba (ocasión "Boda", decorado "Diseño exclusivo") ---------- */
+  .opcion-con-foto{ padding:0; display:flex; flex-direction:column; align-items:stretch; }
+  .opcion-con-foto .foto-trabajo{ border-radius: 13px 13px 0 0; }
+  .opcion-con-foto .texto-opcion, .opcion-con-foto .subtexto-opcion{ padding: 0 12px; }
+  .opcion-con-foto .texto-opcion{ padding-top:14px; }
+  .opcion-con-foto .subtexto-opcion:last-child{ padding-bottom:16px; }
+
   /* ---------- Tarjetas de sabor / préstamo (foto cuadrada 1:1 SIEMPRE reservada) ---------- */
   .grid-sabores{ display:grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap:16px; }
   @media (max-width:460px){ .grid-sabores{ grid-template-columns: repeat(2,1fr); } }
@@ -187,17 +208,15 @@
   .nombre-sabor{ font-size:.95rem; font-weight:800; font-family:'Poppins',sans-serif; margin-bottom:3px; }
   .desc-sabor{ font-size:.76rem; color: var(--color-texto-suave); font-weight:600; line-height:1.4; }
 
-  /* ---------- Paso 2: combinación para más personas ---------- */
-  .caja-combo{ background: var(--color-crema); border-radius: var(--radio-mediano); padding: 18px; margin-top: 6px; }
+  /* ---------- Paso 2: "¿son más personas?" y armados para grupos grandes ---------- */
+  .caja-combo{ background: var(--color-crema); border-radius: var(--radio-mediano); padding: 18px; margin-top: 18px; }
   .caja-combo label.etiqueta{ margin-top:0; }
   .fila-combo-input{ display:flex; gap:10px; align-items:stretch; }
   .fila-combo-input input{ flex:1; }
-  .btn-usar-combo{ background: var(--color-naranja); color:#fff; font-weight:800; font-size:.85rem; padding:0 18px; border-radius: var(--radio-mediano); white-space:nowrap; transition: opacity .15s ease, transform .12s ease; }
-  .btn-usar-combo:disabled{ opacity:.4; }
-  .btn-usar-combo:not(:disabled):active{ transform: scale(0.95); }
-  #combo-preview{ margin-top:12px; font-size:.85rem; font-weight:700; color: var(--color-naranja-oscuro); line-height:1.5; }
-  .combo-aplicado{ display:flex; justify-content:space-between; align-items:center; gap:10px; background: var(--color-naranja-claro); border: 2px solid var(--color-naranja); border-radius: var(--radio-mediano); padding:14px 16px; margin-top:14px; }
-  .combo-aplicado span{ font-weight:800; font-size:.9rem; color: var(--color-naranja-oscuro); }
+  #combo-preview{ margin-top:14px; }
+  #combo-preview .opcion-texto{ text-align:left; align-items:flex-start; }
+  .combo-aplicado{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; background: var(--color-naranja-claro); border: 2px solid var(--color-naranja); border-radius: var(--radio-mediano); padding:14px 16px; margin-top:14px; }
+  .combo-aplicado span{ font-weight:800; font-size:.88rem; color: var(--color-naranja-oscuro); }
 
   /* ---------- Caja de precio base / resumen parcial ---------- */
   .caja-precio{ background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding: 15px 18px; display:flex; justify-content:space-between; align-items:center; margin: 2px 0 18px; }
@@ -397,8 +416,8 @@
 /* ================================================================
    CONFIGURACIÓN GENERAL
    Todo lo editable por la pastelería (precios, sabores, opciones,
-   extras, préstamos, lugares, textos, número de WhatsApp) vive en
-   este único objeto. El resto del código solo LEE de aquí.
+   extras, préstamos, lugares, textos, fotos, número de WhatsApp)
+   vive en este único objeto. El resto del código solo LEE de aquí.
    ================================================================ */
 const CONFIG = {
 
@@ -423,9 +442,15 @@ const CONFIG = {
 
   // Textos editables que aparecen en distintas pantallas
   textos: {
-    tituloPortada: "Arma tu torta especial",
+    tituloPortada: "Arma tu pedido",
     subtituloPortada: "Te acompañamos en toda ocasión",
     botonEmpezar: "Empezar mi pedido",
+    tituloGaleriaTrabajos: "Nuestros trabajos",
+    etiquetaFotoReferencial: "Foto referencial",
+    preguntaSobrepuesta: "¿Quieres una torta de pisos (sobrepuesta)?",
+    ayudaSobrepuesta: "Elige 2 o más tamaños: cada uno será un piso de la torta, del más grande (abajo) al más chico (arriba).",
+    notaArmadoGrande: "Para montar la mesa como en nuestros eventos, te prestamos los pedestales.",
+    notaSobrepuesta: "Para sostener los pisos, te prestamos un soporte de fierro que va dentro de la torta.",
     avisoAlergia: "Avísanos y la pastelería te confirma si es posible.",
     avisoPrecioFinal: "El precio final lo confirma la pastelería según el decorado.",
     avisoConfirmacionAdelanto: "Tu pedido se confirma al pagar el 50% de adelanto.",
@@ -437,6 +462,21 @@ const CONFIG = {
     pedidoListoTitulo: "¡Pedido listo!",
     pedidoListoTexto: "Tu pedido se envió por WhatsApp. En breve la pastelería confirmará los detalles contigo.",
   },
+
+  // ------------------------------------------------------------
+  // FOTOS REALES DE TRABAJOS ENTREGADOS (con marca de agua propia).
+  // Se usan en la galería "Nuestros trabajos" de la portada y además
+  // cada una se reutiliza en un lugar puntual de la app (banner,
+  // tarjeta de ocasión o de decorado), indicado en el campo "foto" de
+  // cada una. Cambiar solo las rutas aquí actualiza toda la app.
+  // ------------------------------------------------------------
+  galeriaTrabajos: [
+    { id: "boda",             ruta: "img/trabajos/boda.webp",             alt: "Mesa de tortas blancas con corazones y rosas rojas para una boda" },
+    { id: "mariposas",        ruta: "img/trabajos/mariposas.webp",        alt: "Varias tortas blancas con mariposas y flores en pedestales" },
+    { id: "disenoExclusivo",  ruta: "img/trabajos/diseno-exclusivo.webp", alt: "Torta rosada de dos pisos con corona dorada" },
+  ],
+  // Banner delgado que se muestra arriba del paso "¿Para cuántas personas?"
+  bannerPersonas: "img/trabajos/mariposas.webp",
 
   // ------------------------------------------------------------
   // CATEGORÍAS DE PRODUCTOS. Por ahora la app SOLO vende tortas
@@ -458,29 +498,41 @@ const CONFIG = {
   // ================= ARMADOR DE TORTAS ESPECIALES =================
   tortaEspecial: {
 
-    // Paso 1: ocasión del pedido
+    // Paso 1: ocasión del pedido. "foto" es opcional: si se indica, la
+    // tarjeta muestra esa foto real en vez del ícono (hoy solo "Boda").
     ocasiones: [
       { id: "cumpleanos",   nombre: "Cumpleaños",    icono: "cake" },
       { id: "aniversario",  nombre: "Aniversario",   icono: "heart" },
-      { id: "boda",         nombre: "Boda",          icono: "gem" },
+      { id: "boda",         nombre: "Boda",          icono: "gem", foto: "img/trabajos/boda.webp" },
       { id: "bautizo",      nombre: "Bautizo",       icono: "droplet" },
       { id: "graduacion",   nombre: "Graduación",    icono: "graduation-cap" },
       { id: "baby-shower",  nombre: "Baby shower",   icono: "baby" },
       { id: "otra",         nombre: "Otra ocasión",  icono: "sparkles" },
     ],
 
-    // Paso 2: moldes disponibles. "personas" es la equivalencia real
-    // molde -> personas que rinde (editable por la pastelería sin
-    // tocar el resto del código).
+    // Paso 2: tamaños disponibles. "personas" es la equivalencia real
+    // tamaño -> personas que rinde (editable por la pastelería). El
+    // cliente SOLO ve "personas" y "precio" (el molde es una medida
+    // interna de la pastelería): "nombreInterno" se usa nada más para
+    // identificar el molde correcto en el mensaje de WhatsApp, para la
+    // cocina. "50c" (cuadrada) y "TL" (tercio largo) son tamaños nuevos
+    // con precio de prueba: ajústalos aquí cuando los confirmes.
     moldes: [
-      { id: "8",  personas: 10, precio: 52  },
-      { id: "10", personas: 15, precio: 75  },
-      { id: "15", personas: 20, precio: 104 },
-      { id: "20", personas: 25, precio: 116 },
-      { id: "25", personas: 30, precio: 128 },
-      { id: "30", personas: 40, precio: 220 },
-      { id: "40", personas: 50, precio: 244 },
-      { id: "50", personas: 60, precio: 290 },
+      { id: "8",   nombreInterno: "Molde 8",           personas: 10,  precio: 52  },
+      { id: "10",  nombreInterno: "Molde 10",          personas: 15,  precio: 75  },
+      { id: "15",  nombreInterno: "Molde 15",          personas: 20,  precio: 104 },
+      { id: "20",  nombreInterno: "Molde 20",          personas: 25,  precio: 116 },
+      { id: "25",  nombreInterno: "Molde 25",          personas: 30,  precio: 128 },
+      { id: "30",  nombreInterno: "Molde 30",          personas: 40,  precio: 220 },
+      { id: "40",  nombreInterno: "Molde 40",          personas: 50,  precio: 244 },
+      { id: "50",  nombreInterno: "Molde 50",          personas: 60,  precio: 290 },
+      // "usarEnArmados: false" los deja disponibles para elegir directo o
+      // para "¿son más personas?" cuando alcanzan solos, pero los excluye
+      // de las combinaciones de mesa (no tiene sentido duplicar el tercio
+      // largo o la cuadrada para armar una mesa: para eso ya están los
+      // tamaños redondos de siempre).
+      { id: "50c", nombreInterno: "Molde 50 cuadrado", personas: 60,  precio: 290, usarEnArmados: false }, // precio de prueba
+      { id: "TL",  nombreInterno: "Tercio largo",      personas: 100, precio: 302, usarEnArmados: false }, // precio de prueba, para eventos grandes
     ],
 
     // Paso 3: sabores especiales disponibles (mínimo pedido por la
@@ -500,11 +552,12 @@ const CONFIG = {
       { id: "rosa-negra",   nombre: "Rosa negra",   descripcion: "Chocolate con un delicado toque de mermelada de mora." },
     ],
 
-    // Paso 5: estilo de decorado
+    // Paso 5: estilo de decorado. "foto" es opcional (hoy solo "Diseño
+    // exclusivo" tiene una foto real de ejemplo).
     estilosDecorado: [
       { id: "clasico",      nombre: "Clásico",           recargo: 0,    descripcion: "El decorado tradicional de la casa",                            icono: "brush" },
       { id: "personalizado",nombre: "Personalizado",     recargo: 30,   descripcion: "Colores, texturas o detalles especiales a tu gusto",             icono: "palette" },
-      { id: "exclusivo",    nombre: "Diseño exclusivo",  recargo: null, descripcion: "Temáticas, personajes o diseños elaborados. Precio a confirmar", icono: "wand-2" },
+      { id: "exclusivo",    nombre: "Diseño exclusivo",  recargo: null, descripcion: "Temáticas, personajes o diseños elaborados. Precio a confirmar", icono: "wand-2", foto: "img/trabajos/diseno-exclusivo.webp" },
     ],
     // Paso 5: imagen impresa sobre la torta
     imagenesImpresas: [
@@ -522,17 +575,27 @@ const CONFIG = {
       { id: "letrero-hb",   nombre: "Letrero Happy Birthday", precio: 15, icono: "type" },
     ],
 
-    // Paso 7: préstamos para el decorado. La garantía NO se suma al
-    // precio de la torta, se muestra y se devuelve aparte. La foto se
-    // busca en img/prestamos/[id].jpg
+    // Paso 7: préstamos para el decorado o para armar la mesa. Todos se
+    // devuelven; la garantía NO se suma al precio de la torta, se
+    // muestra y se devuelve aparte. La foto se busca en
+    // img/prestamos/[id].[webp|jpg|png] (ver CONFIG.extensionesFotoPrestamo).
+    // El plastoformo (base de la torta) va incluido en el precio: no se
+    // cobra, no se presta y por eso no aparece en esta lista.
     prestamos: [
-      { id: "pedestal-plastico", nombre: "Pedestal de plástico", garantia: 50,  descripcion: "Base plástica para elevar la torta en la mesa principal." },
-      { id: "pedestal-vidrio",   nombre: "Pedestal de vidrio",   garantia: 80,  descripcion: "Base de vidrio resistente, más elegante para la mesa de honor." },
-      { id: "pedestal-cristal",  nombre: "Pedestal de cristal",  garantia: 150, descripcion: "Base de cristal fino, para una presentación más lujosa." },
-      { id: "tul",               nombre: "Tul",                  garantia: 30,  descripcion: "Tela de tul para decorar alrededor de la torta o la mesa." },
-      { id: "flores-eternas",    nombre: "Flores eternas",       garantia: 40,  descripcion: "Flores artificiales de larga duración para decorar la torta." },
+      { id: "pedestal-plastico", nombre: "Pedestal de plástico",                   garantia: 50,  descripcion: "Base plástica para elevar la torta en la mesa principal." },
+      { id: "pedestal-vidrio",   nombre: "Pedestal de vidrio",                     garantia: 80,  descripcion: "Base de vidrio resistente, más elegante para la mesa de honor." },
+      { id: "pedestal-cristal",  nombre: "Pedestal de cristal",                    garantia: 150, descripcion: "Base alta con colgantes para lucir la torta." },
+      { id: "tul",               nombre: "Tul",                                    garantia: 30,  descripcion: "Cubre los pedestales para un montaje más elegante." },
+      { id: "flores-eternas",    nombre: "Flores eternas",                         garantia: 40,  descripcion: "Flores artificiales de larga duración para decorar la torta." },
+      { id: "tabla",             nombre: "Tabla para la torta",                    garantia: 40,  descripcion: "Tabla firme para trasladar o exhibir la torta con seguridad." },
+      { id: "soporte-fierro",    nombre: "Soporte de fierro para torta sobrepuesta", garantia: 50,  descripcion: "Varilla interna que sostiene los pisos de una torta sobrepuesta." },
     ],
   },
+
+  // Extensiones que se prueban, en este orden, para cada foto de
+  // préstamo (si no se encuentra el .webp, se intenta con .jpg y
+  // luego con .png antes de mostrar el ícono de respaldo).
+  extensionesFotoPrestamo: ["webp", "jpg", "png"],
 
   // Lugares de recojo (direcciones y enlaces de Google Maps editables).
   // Si "mapsUrl" queda vacío (""), ese lugar no muestra botón "Cómo llegar".
@@ -559,7 +622,10 @@ const PANTALLAS_SIN_BARRA = ["inicio", "datosCliente", "fechaHora", "lugarRecojo
 function tortaVacia(){
   return {
     id: null, ocasion: null, paraQuienEs: "",
-    moldes: {}, // { idMolde: cantidad } — permite una sola torta o una combinación
+    // "simple" = una sola torta; "armado" = varias tortas en la mesa
+    // (pedido grande); "sobrepuesta" = una torta de pisos.
+    modoTorta: "simple",
+    moldes: {}, // { idMolde: cantidad } — cubre los tres modos de arriba
     sabor: null,
     alergia: "", agregarQuitar: "",
     decoradoEstilo: null, imagenImpresa: null,
@@ -576,6 +642,11 @@ const estado = {
   checkout: { nombre: "", apellido: "", telefono: "", fecha: "", hora: "", lugarId: null },
   pedidoEnviado: false,
 };
+
+// Candidatos de "armados" (mesas de varias tortas) generados en vivo
+// mientras el cliente escribe una cantidad grande de personas. Es solo
+// una vista previa temporal: no se guarda en localStorage.
+let armadosActuales = [];
 
 /* ================================================================
    PERSISTENCIA EN localStorage (para no perder el avance)
@@ -594,7 +665,11 @@ function cargarEstado(){
 /* ================================================================
    UTILIDADES
    ================================================================ */
-function formatearBs(numero){ return "Bs " + numero.toFixed(2); }
+// "Bs 116" si es un número entero, "Bs 116.50" si tiene centavos.
+function formatearBs(numero){
+  const redondeado = Math.round(numero * 100) / 100; // evita basura de punto flotante
+  return "Bs " + (Number.isInteger(redondeado) ? redondeado.toString() : redondeado.toFixed(2));
+}
 function generarIdCarrito(){ return "torta_" + Date.now() + "_" + Math.floor(Math.random() * 1000); }
 
 function escaparHtml(texto){
@@ -614,8 +689,38 @@ function fotoReservada(ruta, alt, icono, clase){
   </div>`;
 }
 
-function rutaFotoSabor(idSabor){ return idSabor ? `img/sabores/${idSabor}.jpg` : ""; }
-function rutaFotoPrestamo(idPrestamo){ return idPrestamo ? `img/prestamos/${idPrestamo}.jpg` : ""; }
+// Foto REAL de un trabajo entregado (con su marca de agua), con la
+// etiqueta discreta "Foto referencial" en una esquina libre. Si el
+// archivo no existe, se retira todo el bloque (nunca una imagen rota).
+function fotoReferencial(ruta, alt, clase){
+  if(!ruta) return "";
+  clase = clase || "";
+  return `<div class="foto-trabajo ${clase}">
+    <img src="${escaparHtml(ruta)}" alt="${escaparHtml(alt)}" loading="lazy" onerror="this.parentElement.remove()">
+    <span class="etiqueta-referencial">${CONFIG.textos.etiquetaFotoReferencial}</span>
+  </div>`;
+}
+
+// Foto de un préstamo: prueba primero .webp y, si no existe, sigue con
+// las extensiones de CONFIG.extensionesFotoPrestamo (ej. .jpg, .png)
+// antes de mostrar el ícono de respaldo. Nunca una imagen rota.
+function fotoPrestamo(idPrestamo, alt){
+  const [primera, ...resto] = CONFIG.extensionesFotoPrestamo;
+  const rutaBase = `img/prestamos/${idPrestamo}`;
+  return `<div class="foto-reservada">
+    <i data-lucide="gift"></i>
+    <img src="${rutaBase}.${primera}" alt="${escaparHtml(alt)}" loading="lazy"
+         data-base="${rutaBase}" data-exts='${JSON.stringify(resto)}'
+         onerror="intentarSiguienteExtensionPrestamo(this)">
+  </div>`;
+}
+function intentarSiguienteExtensionPrestamo(img){
+  const restantes = JSON.parse(img.dataset.exts || "[]");
+  if(!restantes.length){ img.remove(); return; }
+  const siguiente = restantes.shift();
+  img.dataset.exts = JSON.stringify(restantes);
+  img.src = `${img.dataset.base}.${siguiente}`;
+}
 
 function insigniaSeleccion(){ return `<span class="check-badge"><i data-lucide="check"></i></span>`; }
 
@@ -625,10 +730,10 @@ function buscarOcasion(id){ return CONFIG.tortaEspecial.ocasiones.find(o => o.id
 function buscarLugar(id){ return CONFIG.lugaresRecojo.find(l => l.id === id); }
 
 /* ================================================================
-   MOLDES Y COMBINACIÓN AUTOMÁTICA PARA GRUPOS GRANDES
+   TAMAÑOS: TOTALES, Y ARMADOS/COMBINACIONES PARA GRUPOS GRANDES
    ================================================================ */
 
-// Total de personas que cubren los moldes elegidos (uno o varios)
+// Total de personas que cubren los tamaños elegidos (uno o varios)
 function personasTotalTorta(t){
   return Object.entries(t.moldes).reduce((suma, [id, cant]) => {
     const m = buscarMolde(id);
@@ -636,7 +741,7 @@ function personasTotalTorta(t){
   }, 0);
 }
 
-// Precio base (solo moldes, sin decorado/extras) de la torta
+// Precio base (solo tamaños, sin decorado/extras) de la torta
 function precioBaseTorta(t){
   return Object.entries(t.moldes).reduce((suma, [id, cant]) => {
     const m = buscarMolde(id);
@@ -644,37 +749,83 @@ function precioBaseTorta(t){
   }, 0);
 }
 
-// Calcula automáticamente qué combinación de moldes cubre una cantidad
-// de personas objetivo: busca el molde más chico que alcance solo, y si
-// ninguno alcanza usa el más grande repetidas veces hasta cubrirlo.
-function calcularComboPersonas(personasObjetivo){
-  const porPersonasDesc = [...CONFIG.tortaEspecial.moldes].sort((a, b) => b.personas - a.personas);
-  const porPersonasAsc = [...CONFIG.tortaEspecial.moldes].sort((a, b) => a.personas - b.personas);
-  const masGrande = porPersonasDesc[0];
-  let restante = personasObjetivo;
-  const conteo = {};
+// Cuántas piezas físicas (tortas o pisos) tiene el armado actual
+function totalPiezasTorta(t){
+  return Object.values(t.moldes).reduce((s, c) => s + c, 0);
+}
+
+// El tamaño más grande que la pastelería ofrece como torta única. Hasta
+// esta cantidad de personas alcanza SIEMPRE una sola torta; para más,
+// hace falta proponer un "armado" de varias tortas.
+function maxPersonasUnaTorta(){
+  return Math.max(...CONFIG.tortaEspecial.moldes.map(m => m.personas));
+}
+
+// Para una cantidad de personas que SÍ alcanza una sola torta: el
+// tamaño más chico que la cubra (para no sobrar de más).
+function elegirMejorTamanoUnico(personasObjetivo){
+  const asc = [...CONFIG.tortaEspecial.moldes].sort((a, b) => a.personas - b.personas);
+  return asc.find(m => m.personas >= personasObjetivo) || asc[asc.length - 1];
+}
+
+function tamanosDescParaArmados(){
+  return CONFIG.tortaEspecial.moldes
+    .filter(m => m.usarEnArmados !== false)
+    .sort((a, b) => b.personas - a.personas);
+}
+
+// Arma UNA propuesta de mesa: una pareja de tortas "protagonista" (el
+// tamaño más grande disponible, saltando los "indiceAncla" tamaños más
+// grandes para poder generar variantes distintas) y luego más PARES de
+// tamaños menores hasta cubrir el objetivo — así se arman de verdad en
+// los eventos: una torta central más grande y pares iguales alrededor.
+function construirArmadoDesdeAncla(objetivoPersonas, indiceAncla){
+  const tamanosDesc = tamanosDescParaArmados();
+  const disponibles = tamanosDesc.slice(indiceAncla);
+  if(!disponibles.length) return null;
+
+  const protagonista = disponibles[0];
+  const conteo = { [protagonista.id]: 2 };
+  let restante = objetivoPersonas - protagonista.personas * 2;
+
+  const candidatosMenores = tamanosDesc.filter(m => m.personas <= protagonista.personas)
+    .sort((a, b) => a.personas - b.personas);
   let seguridad = 0;
   while(restante > 0 && seguridad < 999){
     seguridad++;
-    const exacto = porPersonasAsc.find(m => m.personas >= restante);
-    const elegido = exacto || masGrande;
-    conteo[elegido.id] = (conteo[elegido.id] || 0) + 1;
-    restante -= elegido.personas;
+    const exacto = candidatosMenores.find(m => m.personas * 2 >= restante);
+    const elegido = exacto || candidatosMenores[candidatosMenores.length - 1];
+    conteo[elegido.id] = (conteo[elegido.id] || 0) + 2;
+    restante -= elegido.personas * 2;
   }
-  return conteo;
+  return { moldes: conteo };
 }
 
-// Texto legible de los moldes de una torta: "molde 15" o, si es una
-// combinación, "2 tortas de 60 personas (molde 50) y 1 de 15 (molde 10)"
-function descripcionMoldes(t){
-  const entradas = Object.entries(t.moldes);
-  if(entradas.length === 0) return "";
-  if(entradas.length === 1 && entradas[0][1] === 1){
-    return `molde ${entradas[0][0]}`;
+// Para pedidos grandes (más personas de las que cubre una sola torta),
+// propone 2 o 3 "armados" de mesa distintos para que el cliente elija.
+function generarArmados(objetivoPersonas){
+  const tamanosDesc = tamanosDescParaArmados();
+  const resultados = [];
+  const firmas = new Set();
+  for(let i = 0; i < tamanosDesc.length && resultados.length < 3; i++){
+    const armado = construirArmadoDesdeAncla(objetivoPersonas, i);
+    if(!armado) continue;
+    const firma = JSON.stringify(Object.entries(armado.moldes).sort());
+    if(firmas.has(firma)) continue;
+    firmas.add(firma);
+    resultados.push(armado);
   }
-  // Varios moldes (combinación para grupos grandes): "moldes 40 x1, 50 x1"
-  // Sin paréntesis anidados, para poder envolverlo una sola vez con "(...)".
-  return "moldes " + entradas.map(([id, cant]) => `${id} x${cant}`).join(", ");
+  return resultados;
+}
+
+// Texto para la cocina: "Molde 15" o, si son varios tamaños, "Molde 30
+// x2, Molde 20 x2" (usa el nombre interno, nunca se muestra al cliente).
+function nombreInternoMoldes(t){
+  return Object.entries(t.moldes).map(([id, cant]) => {
+    const m = buscarMolde(id);
+    const nombre = m ? m.nombreInterno : id;
+    return cant > 1 ? `${nombre} x${cant}` : nombre;
+  }).join(", ");
 }
 
 /* ================================================================
@@ -692,7 +843,11 @@ function calcularTorta(t){
   const sabor = buscarSabor(t.sabor);
   const personas = personasTotalTorta(t);
   const precioBase = precioBaseTorta(t);
-  lineas.push({ concepto: `Torta especial ${sabor ? sabor.nombre : ""} - ${personas} personas`, monto: precioBase });
+  const piezas = totalPiezasTorta(t);
+  let concepto = `Torta especial ${sabor ? sabor.nombre : ""} - ${personas} personas`;
+  if(t.modoTorta === "armado") concepto += ` (mesa de ${piezas} tortas)`;
+  else if(t.modoTorta === "sobrepuesta") concepto += ` (torta de ${piezas} pisos)`;
+  lineas.push({ concepto, monto: precioBase });
   total += precioBase;
 
   const estilo = CONFIG.tortaEspecial.estilosDecorado.find(e => e.id === t.decoradoEstilo);
@@ -728,11 +883,24 @@ function calcularTotalCarrito(){ return estado.carrito.reduce((s, t) => s + calc
 function calcularGarantiaCarrito(){ return estado.carrito.reduce((s, t) => s + calcularGarantiaTorta(t), 0); }
 function carritoTieneAlgoAConfirmar(){ return estado.carrito.some(t => calcularTorta(t).aConfirmar); }
 
-// Texto corto "20 personas (molde 15) - Especial Moca" para carrito/resumen
+// Qué préstamo conviene sugerir según cómo se armó la torta (null si
+// es una torta simple y no hace falta sugerir nada en particular).
+function notaSugeridaPrestamo(t){
+  if(t.modoTorta === "armado") return CONFIG.textos.notaArmadoGrande;
+  if(t.modoTorta === "sobrepuesta") return CONFIG.textos.notaSobrepuesta;
+  return null;
+}
+
+// Texto corto para carrito/boleta, SIN mencionar el molde (medida
+// interna): "110 personas (mesa de 4 tortas) - Especial Moca"
 function resumenCortoTorta(t){
   const sabor = buscarSabor(t.sabor);
   const personas = personasTotalTorta(t);
-  return `${personas} personas (${descripcionMoldes(t)}) - Especial ${sabor ? sabor.nombre : ""}`;
+  const piezas = totalPiezasTorta(t);
+  let extra = "";
+  if(t.modoTorta === "armado") extra = ` (mesa de ${piezas} tortas)`;
+  else if(t.modoTorta === "sobrepuesta") extra = ` (torta de ${piezas} pisos)`;
+  return `${personas} personas${extra} - Especial ${sabor ? sabor.nombre : ""}`;
 }
 
 // Lista de líneas de detalle (ocasión, decorado, extras, préstamos) para
@@ -840,11 +1008,14 @@ function panelLateralTorta(){
   const sabor = buscarSabor(t.sabor);
   const ocasion = buscarOcasion(t.ocasion);
   const personas = personasTotalTorta(t);
+  const piezas = totalPiezasTorta(t);
   const { total } = calcularTorta(t);
 
   const chips = [];
   if(ocasion) chips.push(ocasion.nombre);
   if(personas > 0) chips.push(`${personas} personas`);
+  if(t.modoTorta === "armado" && piezas > 0) chips.push(`Mesa de ${piezas} tortas`);
+  if(t.modoTorta === "sobrepuesta" && piezas > 0) chips.push(`${piezas} pisos`);
   if(sabor) chips.push(sabor.nombre);
 
   return `
@@ -861,6 +1032,8 @@ function panelLateralTorta(){
   </aside>`;
 }
 
+function rutaFotoSabor(idSabor){ return idSabor ? `img/sabores/${idSabor}.jpg` : ""; }
+
 function envolverArmador(contenidoHtml){
   return `<div class="armador-layout">${panelLateralTorta()}<div class="armador-principal">${contenidoHtml}</div></div>`;
 }
@@ -872,7 +1045,7 @@ function pasoValido(pantalla){
   const t = estado.tortaTemp;
   switch(pantalla){
     case "ocasion":   return !!t.ocasion;
-    case "personas":  return Object.keys(t.moldes).length > 0;
+    case "personas":  return t.modoTorta === "sobrepuesta" ? totalPiezasTorta(t) >= 2 : totalPiezasTorta(t) > 0;
     case "sabor":     return !!t.sabor;
     case "detalles":  return true;
     case "decorado":  return !!t.decoradoEstilo && !!t.imagenImpresa;
@@ -949,12 +1122,20 @@ function botonSiguienteFijo(habilitado){
    PORTADA
    ================================================================ */
 function vistaInicio(){
+  const banner = CONFIG.galeriaTrabajos.find(g => g.id === "boda") || CONFIG.galeriaTrabajos[0];
+  const galeria = CONFIG.galeriaTrabajos.map(g => fotoReferencial(g.ruta, g.alt)).join("");
+
   return `
     <div class="portada">
       <img class="portada-logo" src="img/logo.png" alt="${CONFIG.nombreTienda}" loading="lazy">
       <h1>${CONFIG.textos.tituloPortada}</h1>
       <p class="subtitulo">${CONFIG.textos.subtituloPortada}</p>
       <button class="btn-grande btn-empezar" onclick="empezarPedido()"><span>${CONFIG.textos.botonEmpezar}</span><i data-lucide="arrow-right"></i></button>
+
+      <div class="banner-portada">${fotoReferencial(banner.ruta, banner.alt, "ancha")}</div>
+
+      <h3 class="titulo-galeria">${CONFIG.textos.tituloGaleriaTrabajos}</h3>
+      <div class="grid-galeria-trabajos">${galeria}</div>
     </div>
   `;
 }
@@ -967,9 +1148,9 @@ function vistaOcasion(){
   const tarjetas = CONFIG.tortaEspecial.ocasiones.map(oc => {
     const activo = t.ocasion === oc.id;
     return `
-    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirOcasion('${oc.id}')">
+    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""} ${oc.foto ? "opcion-con-foto" : ""}" onclick="elegirOcasion('${oc.id}')">
       ${activo ? insigniaSeleccion() : ""}
-      <span class="icono-opcion"><i data-lucide="${oc.icono}"></i></span>
+      ${oc.foto ? fotoReferencial(oc.foto, oc.nombre, "horizontal") : `<span class="icono-opcion"><i data-lucide="${oc.icono}"></i></span>`}
       <span class="texto-opcion">${oc.nombre}</span>
     </button>`;
   }).join("");
@@ -987,78 +1168,159 @@ function vistaOcasion(){
 function elegirOcasion(id){ estado.tortaTemp.ocasion = id; render(); }
 
 /* ================================================================
-   PASO 2: PERSONAS / MOLDE (o combinación para grupos grandes)
+   PASO 2: ¿PARA CUÁNTAS PERSONAS?
+   - Tarjetas simples: SOLO personas y precio (sin molde).
+   - "¿Son más personas?": si alcanza una sola torta, propone esa; si
+     supera el tamaño más grande, propone 2-3 "armados" de mesa.
+   - Torta de pisos (sobrepuesta): el cliente elige 2+ tamaños, cada
+     uno será un piso.
    ================================================================ */
 function vistaPersonas(){
   const t = estado.tortaTemp;
-  const entradas = Object.entries(t.moldes);
-  const esComboMultiple = entradas.length > 1 || (entradas.length === 1 && entradas[0][1] > 1);
+  const sobrepuesta = t.modoTorta === "sobrepuesta";
+  const personas = personasTotalTorta(t);
+  const precio = precioBaseTorta(t);
+  const piezas = totalPiezasTorta(t);
 
-  const tarjetas = CONFIG.tortaEspecial.moldes.map(m => {
-    const activo = !esComboMultiple && entradas.length === 1 && entradas[0][0] === m.id;
-    return `
-    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirMoldeUnico('${m.id}')">
-      ${activo ? insigniaSeleccion() : ""}
-      <span class="texto-opcion-grande">${m.personas} personas</span>
-      <span class="subtexto-opcion">Molde ${m.id} &middot; ${formatearBs(m.precio)}</span>
-    </button>`;
-  }).join("");
+  let contenido;
+  if(sobrepuesta){
+    const tarjetas = CONFIG.tortaEspecial.moldes.map(m => {
+      const activo = !!t.moldes[m.id];
+      return `
+      <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="alternarPisoSobrepuesta('${m.id}')">
+        ${activo ? insigniaSeleccion() : ""}
+        <span class="texto-opcion-grande">${m.personas} personas</span>
+        <span class="subtexto-opcion">${formatearBs(m.precio)}</span>
+      </button>`;
+    }).join("");
+
+    contenido = `
+      <p class="ayuda-texto" style="text-align:left;">${CONFIG.textos.ayudaSobrepuesta}</p>
+      <div class="grid-opciones">${tarjetas}</div>
+      ${piezas > 0 ? `<div class="combo-aplicado"><span>Torta de ${piezas} pisos — ${personas} personas</span><strong>${formatearBs(precio)}</strong></div>` : ""}
+    `;
+  } else {
+    const soloUnMolde = Object.keys(t.moldes).length === 1 && piezas === 1;
+    const tarjetas = CONFIG.tortaEspecial.moldes.map(m => {
+      const activo = soloUnMolde && !!t.moldes[m.id];
+      return `
+      <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirTamanoUnico('${m.id}')">
+        ${activo ? insigniaSeleccion() : ""}
+        <span class="texto-opcion-grande">${m.personas} personas</span>
+        <span class="subtexto-opcion">${formatearBs(m.precio)}</span>
+      </button>`;
+    }).join("");
+
+    contenido = `
+      <div class="grid-opciones">${tarjetas}</div>
+      <div class="caja-combo">
+        <label class="etiqueta" for="campo-personas-manual"><i data-lucide="users"></i>¿Son más personas?</label>
+        <div class="fila-combo-input">
+          <input id="campo-personas-manual" type="number" min="1" inputmode="numeric" placeholder="Ej: 150" oninput="actualizarVistaPreviaCombo()">
+        </div>
+        <div id="combo-preview"></div>
+      </div>
+      ${t.modoTorta === "armado" ? `
+        <div class="combo-aplicado"><span>Mesa armada: ${escaparHtml(descripcionArmado(t.moldes))} — ${personas} personas</span><strong>${formatearBs(precio)}</strong></div>
+        <p class="ayuda-texto" style="text-align:left;">${CONFIG.textos.notaArmadoGrande}</p>
+      ` : ""}
+    `;
+  }
 
   return envolverArmador(`
     ${barraProgreso(PASOS_TORTA, 1)}
     ${filaVolver("¿Para cuántas personas?", "irA('ocasion')")}
-    <div class="grid-opciones">${tarjetas}</div>
+    ${fotoReferencial(CONFIG.bannerPersonas, "Varias tortas blancas con mariposas y flores en pedestales", "ancha")}
 
-    <div class="caja-combo">
-      <label class="etiqueta" for="campo-personas-manual"><i data-lucide="users"></i>¿Son más personas?</label>
-      <div class="fila-combo-input">
-        <input id="campo-personas-manual" type="number" min="1" inputmode="numeric" placeholder="Ej: 105" oninput="actualizarVistaPreviaCombo()">
-        <button id="btn-usar-combo" class="btn-usar-combo" disabled onclick="confirmarCombo()">Usar esta cantidad</button>
-      </div>
-      <div id="combo-preview"></div>
-      ${esComboMultiple ? `<div class="combo-aplicado"><span>${escaparHtml(descripcionCombo(t.moldes))} — ${personasTotalTorta(t)} personas</span><strong>${formatearBs(precioBaseTorta(t))}</strong></div>` : ""}
-    </div>
+    <label class="fila-checkbox" style="margin-bottom:18px;">
+      <input type="checkbox" ${sobrepuesta ? "checked" : ""} onchange="alternarModoSobrepuesta(this.checked)">
+      <span>${CONFIG.textos.preguntaSobrepuesta}</span>
+    </label>
+
+    ${contenido}
   `);
 }
-function elegirMoldeUnico(id){
+
+function elegirTamanoUnico(id){
   estado.tortaTemp.moldes = { [id]: 1 };
+  estado.tortaTemp.modoTorta = "simple";
+  armadosActuales = [];
   const campo = document.getElementById("campo-personas-manual");
   if(campo) campo.value = "";
   render();
 }
-// Texto legible de una combinación de moldes ya elegida, para mostrarla
-// confirmada debajo del campo (p.ej. "2 tortas de 60 personas (molde 50)
-// y 1 de 50 personas (molde 40)")
-function descripcionCombo(moldesElegidos){
-  const entradas = Object.entries(moldesElegidos);
-  return "Te armamos " + entradas.map(([id, cant]) => {
-    const m = buscarMolde(id);
-    return `${cant} ${cant === 1 ? "torta" : "tortas"} de ${m ? m.personas : "?"} personas (molde ${id})`;
-  }).join(" y ");
+
+function alternarModoSobrepuesta(activado){
+  estado.tortaTemp.modoTorta = activado ? "sobrepuesta" : "simple";
+  estado.tortaTemp.moldes = {}; // al cambiar de modo se reinicia la selección de tamaños
+  armadosActuales = [];
+  render();
 }
-// Actualiza solo el texto de previsualización del combo mientras se
-// escribe, SIN volver a dibujar toda la pantalla (si no, se perdería el
-// foco del campo en cada número escrito).
+
+function alternarPisoSobrepuesta(id){
+  const t = estado.tortaTemp;
+  if(t.moldes[id]) delete t.moldes[id]; else t.moldes[id] = 1;
+  render();
+}
+
+// Texto legible de un armado ya confirmado: "2 de 50 personas + 2 de 20 personas"
+function descripcionArmado(moldesElegidos){
+  return Object.entries(moldesElegidos).map(([id, cant]) => {
+    const m = buscarMolde(id);
+    return `${cant} de ${m ? m.personas : "?"} personas`;
+  }).join(" + ");
+}
+
+// Actualiza SOLO la vista previa de "¿son más personas?" mientras se
+// escribe, sin volver a dibujar toda la pantalla (si no, se perdería el
+// foco del campo en cada número escrito). Si alcanza una sola torta,
+// muestra esa tarjeta; si no, propone 2-3 armados de mesa para elegir.
 function actualizarVistaPreviaCombo(){
   const campo = document.getElementById("campo-personas-manual");
-  const btn = document.getElementById("btn-usar-combo");
   const preview = document.getElementById("combo-preview");
   const valor = parseInt(campo.value, 10);
+  armadosActuales = [];
+
   if(!valor || valor <= 0){
-    preview.textContent = "";
-    btn.disabled = true;
+    preview.innerHTML = "";
     return;
   }
-  const combo = calcularComboPersonas(valor);
-  const total = Object.entries(combo).reduce((s, [id, cant]) => s + buscarMolde(id).precio * cant, 0);
-  preview.textContent = descripcionCombo(combo) + " — Total estimado " + formatearBs(total);
-  btn.disabled = false;
+
+  const maximo = maxPersonasUnaTorta();
+  if(valor <= maximo){
+    const tamano = elegirMejorTamanoUnico(valor);
+    armadosActuales = [{ moldes: { [tamano.id]: 1 } }];
+    preview.innerHTML = `
+      <button type="button" class="opcion-texto opcion-seleccionable" onclick="confirmarArmado(0)">
+        <span class="texto-opcion-grande">${tamano.personas} personas</span>
+        <span class="subtexto-opcion">${formatearBs(tamano.precio)}</span>
+      </button>`;
+  } else {
+    armadosActuales = generarArmados(valor);
+    preview.innerHTML = `
+      <p class="ayuda-texto" style="text-align:left; margin:0 0 10px;">Elige cómo armamos la mesa:</p>
+      <div class="grid-opciones">${armadosActuales.map((armado, i) => {
+        const personasCubiertas = Object.entries(armado.moldes).reduce((s, [id, c]) => s + buscarMolde(id).personas * c, 0);
+        const totalTortas = Object.values(armado.moldes).reduce((s, c) => s + c, 0);
+        const precioTotal = Object.entries(armado.moldes).reduce((s, [id, c]) => s + buscarMolde(id).precio * c, 0);
+        return `
+        <button type="button" class="opcion-texto opcion-seleccionable" onclick="confirmarArmado(${i})">
+          <span class="texto-opcion">${totalTortas} tortas</span>
+          <span class="subtexto-opcion">${escaparHtml(descripcionArmado(armado.moldes))}</span>
+          <span class="subtexto-opcion">${personasCubiertas} personas &middot; ${formatearBs(precioTotal)}</span>
+        </button>`;
+      }).join("")}</div>`;
+  }
+  if(window.lucide) window.lucide.createIcons();
 }
-function confirmarCombo(){
-  const campo = document.getElementById("campo-personas-manual");
-  const valor = parseInt(campo.value, 10);
-  if(!valor || valor <= 0) return;
-  estado.tortaTemp.moldes = calcularComboPersonas(valor);
+
+function confirmarArmado(indice){
+  const armado = armadosActuales[indice];
+  if(!armado) return;
+  estado.tortaTemp.moldes = armado.moldes;
+  const piezas = Object.values(armado.moldes).reduce((s, c) => s + c, 0);
+  estado.tortaTemp.modoTorta = piezas > 1 ? "armado" : "simple";
+  armadosActuales = [];
   render();
 }
 
@@ -1117,9 +1379,9 @@ function vistaDecorado(){
     const activo = t.decoradoEstilo === e.id;
     const precioTxt = e.recargo === null ? "Precio a confirmar" : (e.recargo === 0 ? "Incluido" : "+ " + formatearBs(e.recargo));
     return `
-    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirEstiloDecorado('${e.id}')">
+    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""} ${e.foto ? "opcion-con-foto" : ""}" onclick="elegirEstiloDecorado('${e.id}')">
       ${activo ? insigniaSeleccion() : ""}
-      <span class="icono-opcion"><i data-lucide="${e.icono}"></i></span>
+      ${e.foto ? fotoReferencial(e.foto, e.nombre, "horizontal") : `<span class="icono-opcion"><i data-lucide="${e.icono}"></i></span>`}
       <span class="texto-opcion">${e.nombre}</span>
       <span class="subtexto-opcion">${e.descripcion}</span>
       <span class="subtexto-opcion">${precioTxt}</span>
@@ -1213,15 +1475,16 @@ function cambiarCantidadExtra(id, delta){
 }
 
 /* ================================================================
-   PASO 7: PRÉSTAMOS PARA EL DECORADO (OPCIONAL)
+   PASO 7: PRÉSTAMOS PARA EL DECORADO Y LA MESA (OPCIONAL)
    ================================================================ */
 function vistaPrestamos(){
   const t = estado.tortaTemp;
+  const nota = notaSugeridaPrestamo(t);
   const filas = CONFIG.tortaEspecial.prestamos.map(p => {
     const activo = !!t.prestamos[p.id];
     return `
     <div class="fila-extra tarjeta-prestamo ${activo ? "activo" : ""}" onclick="alternarPrestamo('${p.id}')">
-      ${fotoReservada(rutaFotoPrestamo(p.id), p.nombre, "gift")}
+      ${fotoPrestamo(p.id, p.nombre)}
       <div class="info-prestamo">
         <span class="nombre-extra">${p.nombre}</span>
         <span class="desc-prestamo">${p.descripcion}</span>
@@ -1235,6 +1498,7 @@ function vistaPrestamos(){
     ${barraProgreso(PASOS_TORTA, 6)}
     ${filaVolver("Préstamos para el decorado (opcional)", "irA('extras')")}
     <div class="nota-prestamos"><i data-lucide="info"></i><p>${CONFIG.textos.explicacionPrestamos}</p></div>
+    ${nota ? `<div class="aviso-destacado"><i data-lucide="sparkles"></i><span>${nota}</span></div>` : ""}
     <div class="seccion">${filas}</div>
     ${botonSiguiente(true, "irA('resumenTorta')")}
   `);
@@ -1246,7 +1510,6 @@ function alternarPrestamo(id){ estado.tortaTemp.prestamos[id] = !estado.tortaTem
    ================================================================ */
 function vistaResumenTorta(){
   const t = estado.tortaTemp;
-  const sabor = buscarSabor(t.sabor);
   const { lineas, total, aConfirmar } = calcularTorta(t);
   const garantia = calcularGarantiaTorta(t);
   const detalles = detalleTorta(t);
@@ -1268,7 +1531,7 @@ function vistaResumenTorta(){
 
     ${detalles.length ? `<div class="seccion">${detalles.map(l => `<p style="margin:0 0 6px;font-size:.85rem;color:var(--color-texto-suave);font-weight:600;">${escaparHtml(l)}</p>`).join("")}</div>` : ""}
 
-    ${aConfirmar ? `<div class="aviso-precio"><i data-lucide="info"></i><span>El precio de "${sabor ? "Diseño exclusivo" : ""}" queda a confirmar con la pastelería.</span></div>` : ""}
+    ${aConfirmar ? `<div class="aviso-precio"><i data-lucide="info"></i><span>El precio del decorado queda a confirmar con la pastelería.</span></div>` : ""}
     ${garantia > 0 ? `<div class="aviso-precio"><i data-lucide="shield-check"></i><span>Garantía de préstamos aparte (se devuelve): ${formatearBs(garantia)}.</span></div>` : ""}
     <p class="pie-tocar-editar" onclick="irA('ocasion')"><i data-lucide="pencil"></i>Toca cualquier paso de la barra de arriba para editarlo</p>
 
@@ -1574,8 +1837,12 @@ function construirMensajeWhatsapp(){
     const prestamosElegidos = CONFIG.tortaEspecial.prestamos.filter(p => t.prestamos[p.id]);
     const garantiaTorta = calcularGarantiaTorta(t);
 
+    let etiquetaModo = "";
+    if(t.modoTorta === "armado") etiquetaModo = " [MESA ARMADA]";
+    else if(t.modoTorta === "sobrepuesta") etiquetaModo = " [TORTA SOBREPUESTA]";
+
     lineas.push("");
-    lineas.push(`Torta especial ${sabor ? sabor.nombre : ""} - para ${personas} personas (${descripcionMoldes(t)})`);
+    lineas.push(`Torta especial ${sabor ? sabor.nombre : ""} - para ${personas} personas (${nombreInternoMoldes(t)})${etiquetaModo}`);
     if(ocasion) lineas.push(`Ocasion: ${ocasion.nombre}`);
     if(t.paraQuienEs) lineas.push(`Para quien es: ${t.paraQuienEs}`);
     if(t.textoTorta) lineas.push(`Texto en la torta: ${t.textoTorta}`);
