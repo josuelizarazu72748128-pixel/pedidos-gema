@@ -5,42 +5,42 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>Gema Pastelería | Pedidos</title>
 
-<!-- Google Fonts: Poppins (títulos) y Nunito (texto general) -->
+<!-- Google Fonts: Poppins (títulos grandes, estilo Crumbl) y Nunito (texto general) -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
   /* ======================================================
      VARIABLES DE DISEÑO
-     Paleta tomada del logo y de la app hermana "Despacho de
-     Tortas Gema" (despacho-tortas/src/app/globals.css), para
-     que ambas aplicaciones se vean de la misma marca.
+     El naranja principal (--color-naranja) y el chocolate de
+     títulos (--color-marca) son los valores EXACTOS tomados
+     del logo, según la app hermana "Despacho de Tortas Gema"
+     (despacho-tortas/src/app/globals.css: chocolate #512410,
+     terracota #D1531F), para que ambas apps compartan marca.
      ====================================================== */
   :root{
-    --color-fondo: #FDF6EA;         /* crema de fondo (igual al despacho) */
-    --color-acento: #EFC98E;        /* durazno/dorado pastel */
-    --color-acento-claro: #F6E2C2;  /* durazno muy suave */
-    --color-acento-fuerte: #D1531F; /* terracota: bordes seleccionados, CTA */
-    --color-acento-oscuro: #AD4118; /* terracota oscuro: texto sobre fondos claros */
-    --color-durazno: #F2DCB8;       /* fondo de opción seleccionada */
-    --color-borde-suave: #E6D3A4;   /* borde de opción no elegida */
-    --color-marca: #512410;         /* marrón chocolate del logo: títulos */
-    --color-texto: #3A2F28;         /* texto principal */
-    --color-texto-suave: #7D6049;   /* subtítulos / texto secundario */
-    --color-blanco: #FFFFFF;
+    --color-crema: #FFF9F3;         /* fondo general */
+    --color-blanco: #FFFFFF;        /* tarjetas */
+    --color-marca: #512410;         /* chocolate del logo: títulos */
+    --color-naranja: #D1531F;       /* naranja/terracota EXACTO del logo: marca y CTA */
+    --color-naranja-oscuro: #AD4118;/* terracota oscuro: texto sobre fondos claros */
+    --color-naranja-claro: #FBE4D5; /* fondo de opción seleccionada / placeholders de foto */
+    --color-naranja-claro2: #F6D2B8;/* un poco más intenso, para degradados */
+    --color-borde-suave: #F0DCC9;   /* borde de opción no elegida */
+    --color-texto: #3A2A20;         /* texto principal */
+    --color-texto-suave: #8A7260;   /* subtítulos / texto secundario */
     --color-exito: #D8F1DF;
     --color-exito-texto: #276B43;
     --color-error-texto: #B23B2E;
     --color-error-fondo: #FBEAE7;
-    --sombra-suave: 0 6px 18px rgba(46,42,38,0.08);
-    --sombra-hover: 0 14px 28px rgba(46,42,38,0.14);
+    --sombra-suave: 0 6px 18px rgba(81,36,16,0.08);
+    --sombra-hover: 0 14px 28px rgba(81,36,16,0.14);
     --sombra-boton: 0 10px 22px rgba(209,83,31,0.35);
-    --radio-grande: 20px;
+    --radio-grande: 24px;
     --radio-mediano: 16px;
     --radio-chico: 12px;
     --ancho-contenido: 1100px;
-    --gradiente-encabezado: linear-gradient(135deg, #EFC98E 0%, #E3A257 100%);
     --gradiente-boton: linear-gradient(135deg, #E2884F 0%, #C54A1A 100%);
   }
 
@@ -48,7 +48,7 @@
 
   html, body{
     margin:0; padding:0;
-    background: var(--color-fondo);
+    background: var(--color-crema);
     font-family: 'Nunito', sans-serif;
     color: var(--color-texto);
     font-size: 16px;
@@ -57,426 +57,312 @@
 
   h1,h2,h3,h4, .fuente-titulo{
     font-family: 'Poppins', sans-serif;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--color-marca);
+    margin: 0;
   }
 
   button{ font-family: inherit; cursor: pointer; border: none; outline: none; background:none; color:inherit; font-size: 1rem; }
   input, textarea, select{ font-family: inherit; font-size: 16px; }
   [data-lucide]{ width:1em; height:1em; }
-
-  /* ---------- Encabezado de marca (fijo arriba, ancho completo) ---------- */
-  .topbar{
-    background: var(--gradiente-encabezado);
-    padding: 16px 20px;
-  }
-  .topbar-inner{
-    max-width: var(--ancho-contenido);
-    margin: 0 auto;
-    display:flex;
-    align-items:center;
-    gap: 14px;
-  }
-  .logo-wrap{
-    width: 54px; height: 54px;
-    border-radius: 50%;
-    background: var(--color-blanco);
-    display:flex; align-items:center; justify-content:center;
-    position: relative;
-    overflow: hidden;
-    flex-shrink: 0;
-    box-shadow: var(--sombra-suave);
-  }
-  .logo-wrap i{ width:26px; height:26px; color: var(--color-acento-fuerte); stroke-width: 1.8; }
-  .logo-wrap img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:7px; }
-  .marca-texto h1{ margin:0; font-size:1.3rem; color: var(--color-marca); letter-spacing:.2px; }
-  .marca-texto p{ margin:2px 0 0; font-size:.82rem; font-weight:700; color: var(--color-marca); opacity:.8; }
+  a{ color: inherit; }
 
   /* ---------- Contenido principal, centrado y limitado en pantallas grandes ---------- */
   #app-content{
     max-width: var(--ancho-contenido);
     margin: 0 auto;
-    padding: 24px 20px 130px;
-    animation: fadeIn .3s ease;
+    padding: 20px 20px 140px;
+    animation: fadeIn .28s ease;
   }
-  @keyframes fadeIn{ from{ opacity:0; transform: translateY(8px); } to{ opacity:1; transform:none; } }
+  @keyframes fadeIn{ from{ opacity:0; transform: translateY(10px); } to{ opacity:1; transform:none; } }
 
   /* ---------- Fila "volver" (botón Atrás, siempre visible) ---------- */
-  .fila-volver{
-    display:flex; align-items:center; gap:14px;
-    margin-bottom: 20px;
-  }
+  .fila-volver{ display:flex; align-items:center; gap:14px; margin-bottom: 22px; }
   .btn-volver{
     display:flex; align-items:center; gap:6px;
-    background: var(--color-blanco);
-    color: var(--color-texto);
-    height: 44px;
-    padding: 0 16px 0 14px;
-    border-radius: 999px;
-    font-weight: 800;
-    font-size: .85rem;
-    box-shadow: var(--sombra-suave);
+    background: var(--color-blanco); color: var(--color-texto);
+    height: 44px; padding: 0 16px 0 14px; border-radius: 999px;
+    font-weight: 800; font-size: .85rem; box-shadow: var(--sombra-suave); flex-shrink:0;
     transition: transform .15s ease, box-shadow .15s ease;
   }
   .btn-volver i{ width:18px; height:18px; }
   @media (hover:hover){ .btn-volver:hover{ box-shadow: var(--sombra-hover); transform: translateY(-1px); } }
   .btn-volver:active{ transform: scale(0.94); }
-  .titulo-pantalla{ font-size: 1.25rem; margin: 0; }
-
-  /* ---------- HERO de inicio (logo + foto) ---------- */
-  .hero{ margin-bottom: 36px; }
-  .hero-foto{
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 8;
-    border-radius: var(--radio-grande);
-    overflow: hidden;
-    box-shadow: var(--sombra-suave);
-  }
-  .hero-foto img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  .hero-panel{
-    position: relative;
-    margin: -56px auto 0;
-    width: 90%;
-    max-width: 360px;
-    background: rgba(253,246,234,0.95);
-    border-radius: var(--radio-grande);
-    padding: 18px 22px;
-    box-shadow: 0 10px 26px rgba(81,36,16,0.18);
-    text-align: center;
-  }
-  .hero-logo{ display:block; width:100%; max-width:230px; height:auto; object-fit:contain; margin:0 auto; }
-  @media (min-width: 700px){ .hero-foto{ aspect-ratio: 16/6; } .hero-logo{ max-width: 260px; } }
-
-  .intro-categorias{ text-align:center; margin: 4px 0 22px; }
-  .intro-categorias h3{ margin:0 0 4px; font-size:1.15rem; }
-  .intro-categorias p{ margin:0; color: var(--color-texto-suave); font-weight:700; font-size:.88rem; }
-
-  /* ---------- Fotos con respaldo automático (ícono si no hay imagen) ---------- */
-  .foto-respaldo{
-    position: relative;
-    overflow: hidden;
-    background: var(--gradiente-encabezado);
-    display:flex; align-items:center; justify-content:center;
-  }
-  .foto-respaldo i{
-    width: 34%; height: 34%;
-    max-width: 48px; max-height: 48px;
-    color: #a65a28;
-    opacity: .85;
-    stroke-width: 1.5;
-  }
-  .foto-respaldo img{
-    position:absolute; inset:0;
-    width:100%; height:100%;
-    object-fit: cover;
-  }
-
-  /* ---------- Tarjetas de categoría (inicio): 1 col. móvil, 4 col. escritorio ---------- */
-  .grid-categorias{
-    display:grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
-  }
-  @media (min-width: 900px){ .grid-categorias{ grid-template-columns: repeat(4, 1fr); } }
-  @media (max-width: 639px){ .grid-categorias{ grid-template-columns: 1fr; } }
-  .tarjeta-categoria{
-    background: var(--color-blanco);
-    border-radius: var(--radio-grande);
-    box-shadow: var(--sombra-suave);
-    overflow: hidden;
-    text-align:left;
-    display:flex; flex-direction:column;
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  @media (hover:hover){ .tarjeta-categoria:hover{ transform: translateY(-5px); box-shadow: var(--sombra-hover); } }
-  .tarjeta-categoria:active{ transform: scale(0.97); }
-  .tarjeta-categoria .foto-respaldo{ aspect-ratio: 4/3; width:100%; }
-  .info-categoria{ padding: 14px 16px 18px; display:flex; flex-direction:column; gap:3px; }
-  .nombre-categoria{ font-weight:800; font-size:1rem; font-family:'Poppins',sans-serif; }
-  .desde-categoria{ font-size:.82rem; color: var(--color-acento-oscuro); font-weight:700; }
+  .titulo-pantalla{ font-size: 1.4rem; }
 
   /* ---------- Barra de progreso (pasos del armador / checkout) ---------- */
-  .progreso-pasos{
-    display:flex; align-items:flex-start;
-    margin-bottom: 24px;
-    overflow-x: auto;
-    padding-bottom: 4px;
-  }
-  .paso{ display:flex; flex-direction:column; align-items:center; gap:6px; min-width: 64px; }
+  .progreso-pasos{ display:flex; align-items:flex-start; margin-bottom: 26px; overflow-x: auto; padding-bottom: 4px; }
+  .paso{ display:flex; flex-direction:column; align-items:center; gap:6px; min-width: 58px; }
   .paso-circulo{
-    width: 30px; height: 30px;
-    border-radius: 50%;
-    background: var(--color-blanco);
-    border: 2px solid var(--color-borde-suave);
-    color: var(--color-texto-suave);
-    display:flex; align-items:center; justify-content:center;
-    font-weight:800; font-size:.82rem;
-    transition: all .2s ease;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--color-blanco); border: 2px solid var(--color-borde-suave);
+    color: var(--color-texto-suave); display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:.78rem; transition: all .2s ease; flex-shrink:0;
   }
-  .paso-circulo i{ width:14px; height:14px; }
-  .paso-nombre{ font-size:.72rem; font-weight:700; color: var(--color-texto-suave); white-space:nowrap; }
-  .paso.hecho .paso-circulo{ background: var(--color-acento-fuerte); border-color: var(--color-acento-fuerte); color:#fff; }
-  .paso.hecho .paso-nombre{ color: var(--color-acento-oscuro); }
-  .paso.actual .paso-circulo{ border-color: var(--color-acento-fuerte); box-shadow: 0 0 0 4px rgba(209,83,31,0.18); }
+  .paso-circulo i{ width:13px; height:13px; }
+  .paso-nombre{ font-size:.68rem; font-weight:700; color: var(--color-texto-suave); white-space:nowrap; }
+  .paso.hecho .paso-circulo{ background: var(--color-naranja); border-color: var(--color-naranja); color:#fff; }
+  .paso.hecho .paso-nombre{ color: var(--color-naranja-oscuro); }
+  .paso.actual .paso-circulo{ border-color: var(--color-naranja); box-shadow: 0 0 0 4px rgba(209,83,31,0.18); }
   .paso.actual .paso-nombre{ color: var(--color-texto); }
-  .paso-linea{ flex: 1; height: 2px; background: var(--color-borde-suave); margin: 14px 4px 0; min-width: 20px; }
+  .paso-linea{ flex: 1; height: 2px; background: var(--color-borde-suave); margin: 13px 4px 0; min-width: 16px; }
 
-  /* ---------- Secciones genéricas ---------- */
-  .seccion{
-    background: var(--color-blanco);
-    border-radius: var(--radio-grande);
-    box-shadow: var(--sombra-suave);
-    padding: 20px;
-    margin-bottom: 18px;
+  /* ======================================================
+     PORTADA
+     ====================================================== */
+  .portada{ text-align:center; padding-top: 18px; }
+  .portada-logo{ display:block; width: 92%; max-width: 480px; height:auto; object-fit:contain; margin: 0 auto 10px; }
+  .portada h1{ font-size: 2.1rem; line-height:1.15; margin: 6px 0 10px; }
+  .portada .subtitulo{ font-size: 1.05rem; font-weight: 700; color: var(--color-texto-suave); margin: 0 auto 28px; max-width: 480px; }
+  .btn-empezar{ max-width: 460px; margin: 0 auto 36px; font-size: 1.1rem; padding: 20px 24px; }
+  @media (min-width: 700px){
+    .portada h1{ font-size: 2.6rem; }
+    .portada .subtitulo{ font-size: 1.15rem; }
   }
-  .seccion h3{ margin: 0 0 14px; font-size: 1rem; display:flex; align-items:center; gap:10px; }
-  .seccion h3 i{ width:18px; height:18px; color: var(--color-acento-fuerte); }
+
+  .galeria-portada{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 640px; margin: 0 auto; }
+  .galeria-portada .foto-reservada{ border-radius: var(--radio-mediano); }
+  @media (max-width: 480px){ .galeria-portada{ gap:8px; } }
+
+  /* ---------- Bloque de foto reservada (placeholder elegante si no hay imagen) ---------- */
+  .foto-reservada{
+    position: relative; overflow: hidden;
+    background: linear-gradient(145deg, var(--color-naranja-claro) 0%, var(--color-naranja-claro2) 100%);
+    display:flex; align-items:center; justify-content:center;
+    aspect-ratio: 1 / 1; width:100%;
+  }
+  .foto-reservada.horizontal{ aspect-ratio: 4 / 3; }
+  .foto-reservada.ancha{ aspect-ratio: 16 / 9; }
+  .foto-reservada i{ width: 32%; height: 32%; max-width: 46px; max-height: 46px; color: var(--color-naranja-oscuro); opacity:.8; stroke-width: 1.5; }
+  .foto-reservada img{ position:absolute; inset:0; width:100%; height:100%; object-fit: cover; }
+
+  /* ======================================================
+     SECCIONES / TARJETAS GENÉRICAS
+     ====================================================== */
+  .seccion{ background: var(--color-blanco); border-radius: var(--radio-grande); box-shadow: var(--sombra-suave); padding: 22px; margin-bottom: 18px; }
+  .seccion h3{ margin: 0 0 14px; font-size: 1.05rem; display:flex; align-items:center; gap:10px; }
+  .seccion h3 i{ width:19px; height:19px; color: var(--color-naranja); }
+  .seccion p.ayuda{ margin: -8px 0 16px; font-size:.83rem; font-weight:700; color: var(--color-texto-suave); }
 
   /* ---------- Opción seleccionable genérica (botón / tarjeta) ---------- */
   .opcion-seleccionable{
-    position: relative;
-    background: var(--color-blanco);
-    border: 2px solid var(--color-borde-suave);
-    border-radius: var(--radio-mediano);
+    position: relative; background: var(--color-blanco);
+    border: 3px solid var(--color-borde-suave); border-radius: var(--radio-mediano);
     transition: border-color .15s ease, background .15s ease, transform .12s ease, box-shadow .15s ease;
   }
-  @media (hover:hover){ .opcion-seleccionable:hover{ border-color: var(--color-acento-fuerte); transform: translateY(-2px); } }
+  @media (hover:hover){ .opcion-seleccionable:hover{ border-color: var(--color-naranja); transform: translateY(-2px); } }
   .opcion-seleccionable:active{ transform: scale(0.96); }
-  .opcion-seleccionable.seleccionado{
-    background: var(--color-durazno);
-    border-color: var(--color-acento-fuerte);
-    box-shadow: var(--sombra-boton);
-  }
+  .opcion-seleccionable.seleccionado{ background: var(--color-naranja-claro); border-color: var(--color-naranja); box-shadow: var(--sombra-boton); animation: pop .22s ease; }
+  @keyframes pop{ 0%{ transform: scale(0.95); } 55%{ transform: scale(1.03); } 100%{ transform: scale(1); } }
   .check-badge{
-    position: absolute;
-    top: -8px; right: -8px;
-    width: 24px; height: 24px;
-    border-radius: 50%;
-    background: var(--color-acento-fuerte);
-    color: #fff;
-    display:flex; align-items:center; justify-content:center;
-    box-shadow: 0 3px 8px rgba(209,83,31,0.5);
-    animation: popIn .22s ease;
-    z-index: 2;
+    position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--color-naranja); color: #fff; display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 3px 8px rgba(209,83,31,0.5); animation: popIn .22s ease; z-index: 2;
   }
-  .check-badge i{ width:14px; height:14px; stroke-width:3; }
+  .check-badge i{ width:15px; height:15px; stroke-width:3; }
   @keyframes popIn{ from{ transform: scale(0); opacity:0; } to{ transform: scale(1); opacity:1; } }
 
-  /* ---------- Opción de solo texto/ícono (ocasión, personas, decorado, lugar) ---------- */
-  .grid-opciones{
-    display:grid;
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-    gap: 14px;
-  }
-  .grid-opciones-lugar{ grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+  /* ---------- Tarjetas grandes tipo píldora (ocasión, personas, decorado-estilo, lugar) ---------- */
+  .grid-opciones{ display:grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
+  .grid-opciones-lugar{ grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
   @media (max-width: 639px){ .grid-opciones{ grid-template-columns: 1fr; } }
-  .opcion-texto{
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    gap:6px; padding: 18px 14px; min-height: 88px; text-align:center;
-  }
-  .opcion-texto .icono-opcion{
-    width: 40px; height: 40px; border-radius: 50%;
-    background: var(--color-durazno);
-    display:flex; align-items:center; justify-content:center;
-    margin-bottom: 2px;
-  }
-  .opcion-texto .icono-opcion i{ width:20px; height:20px; color: var(--color-acento-fuerte); }
-  .opcion-texto .texto-opcion{ font-weight:800; font-size:.95rem; }
+  .opcion-texto{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding: 20px 14px; min-height: 96px; text-align:center; }
+  .opcion-texto .icono-opcion{ width: 42px; height: 42px; border-radius: 50%; background: var(--color-naranja-claro); display:flex; align-items:center; justify-content:center; margin-bottom: 2px; }
+  .opcion-texto .icono-opcion i{ width:21px; height:21px; color: var(--color-naranja); }
+  .opcion-texto .texto-opcion{ font-weight:800; font-size:1rem; font-family:'Poppins',sans-serif; }
   .opcion-texto .texto-opcion-grande{ font-weight:800; font-size:1.05rem; font-family:'Poppins',sans-serif; }
-  .opcion-texto .subtexto-opcion{ font-size:.78rem; color: var(--color-texto-suave); font-weight:700; }
-  .opcion-lugar{ align-items:flex-start; text-align:left; min-height:96px; }
-  .opcion-lugar .subtexto-opcion{ line-height:1.4; }
+  .opcion-texto .subtexto-opcion{ font-size:.8rem; color: var(--color-texto-suave); font-weight:700; }
+  .opcion-lugar{ align-items:flex-start; text-align:left; min-height:104px; }
+  .opcion-lugar .subtexto-opcion{ line-height:1.45; }
 
-  /* ---------- Tarjetas con foto (tipo de torta, categoría de inicio reutiliza otra clase) ---------- */
-  .grid-tipos{ display:grid; grid-template-columns: repeat(auto-fill, minmax(230px,1fr)); gap:16px; }
-  @media (max-width:639px){ .grid-tipos{ grid-template-columns:1fr; } }
-  .tarjeta-tipo{ display:flex; flex-direction:column; text-align:left; overflow:hidden; }
-  .tarjeta-tipo .foto-respaldo{ aspect-ratio: 16/10; border-radius: 13px 13px 0 0; }
-  .info-tipo{ padding: 12px 14px 14px; display:flex; flex-direction:column; gap:3px; }
-  .nombre-tipo{ font-weight:800; font-family:'Poppins',sans-serif; font-size:.95rem; }
-  .desc-tipo{ font-size:.78rem; color: var(--color-texto-suave); font-weight:600; }
-  .precio-tipo{ font-size:.85rem; color: var(--color-acento-oscuro); font-weight:800; margin-top:2px; }
+  /* ---------- Tarjetas de sabor (foto cuadrada 1:1 SIEMPRE reservada) ---------- */
+  .grid-sabores{ display:grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap:16px; }
+  @media (max-width:460px){ .grid-sabores{ grid-template-columns: repeat(2,1fr); } }
+  .tarjeta-sabor{ display:flex; flex-direction:column; text-align:left; overflow:hidden; padding:0; }
+  .tarjeta-sabor .foto-reservada{ border-radius: 13px 13px 0 0; }
+  .info-sabor{ padding: 12px 14px 15px; }
+  .nombre-sabor{ font-size:.95rem; font-weight:800; font-family:'Poppins',sans-serif; margin-bottom:3px; }
+  .desc-sabor{ font-size:.76rem; color: var(--color-texto-suave); font-weight:600; line-height:1.4; }
 
-  /* ---------- Tarjetas de sabor (foto pequeña) ---------- */
-  .grid-sabores{ display:grid; grid-template-columns: repeat(auto-fill, minmax(120px,1fr)); gap:12px; }
-  @media (max-width:420px){ .grid-sabores{ grid-template-columns: repeat(2,1fr); } }
-  .tarjeta-sabor{ display:flex; flex-direction:column; align-items:center; padding-bottom:10px; overflow:hidden; }
-  .tarjeta-sabor .foto-respaldo{ aspect-ratio: 4/3; width:100%; border-radius: 13px 13px 0 0; }
-  .tarjeta-sabor .foto-respaldo i{ max-width:28px; max-height:28px; }
-  .nombre-sabor{ font-size:.8rem; font-weight:700; margin-top:8px; padding:0 6px; text-align:center; }
-
-  /* ---------- Caja de precio base / resumen de torta ---------- */
-  .caja-precio{
-    background: var(--color-durazno);
-    border-radius: var(--radio-mediano);
-    padding: 14px 18px;
-    display:flex; justify-content:space-between; align-items:center;
-    margin: 2px 0 18px;
+  /* ---------- Grupos de ajustes (paso 4) ---------- */
+  .grupo-ajuste{ margin-bottom: 18px; }
+  .grupo-ajuste:last-child{ margin-bottom: 0; }
+  .grupo-ajuste .titulo-grupo{ font-weight:800; font-size:.88rem; margin-bottom:9px; color: var(--color-texto-suave); }
+  .pildoras-ajuste{ display:flex; flex-wrap:wrap; gap:10px; }
+  .pildora-ajuste{
+    background: var(--color-crema); border: 2px solid var(--color-borde-suave); border-radius: 999px;
+    padding: 11px 18px; font-weight:700; font-size:.88rem; display:flex; align-items:center; gap:8px;
+    transition: all .15s ease;
   }
-  .caja-precio span{ font-weight:700; font-size:.88rem; color: var(--color-acento-oscuro); }
+  .pildora-ajuste.seleccionado{ background: var(--color-naranja-claro); border-color: var(--color-naranja); color: var(--color-naranja-oscuro); }
+  .pildora-ajuste .precio-pildora{ font-size:.78rem; opacity:.8; }
+  .pildora-ajuste:active{ transform: scale(0.95); }
+
+  /* ---------- Caja de precio base / resumen parcial ---------- */
+  .caja-precio{ background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding: 15px 18px; display:flex; justify-content:space-between; align-items:center; margin: 2px 0 18px; }
+  .caja-precio span{ font-weight:700; font-size:.88rem; color: var(--color-naranja-oscuro); }
   .caja-precio strong{ font-size:1.3rem; font-family:'Poppins',sans-serif; }
 
-  /* ---------- Extras (switch) ---------- */
-  .fila-extra{
-    display:flex; align-items:center; justify-content:space-between;
-    gap: 12px; padding: 14px; background: var(--color-fondo);
-    border-radius: var(--radio-mediano); margin-bottom: 10px;
-    border: 2px solid transparent; transition: all .15s ease;
-    min-height: 56px;
-  }
-  @media (hover:hover){ .fila-extra:hover{ border-color: var(--color-acento-fuerte); } }
-  .fila-extra.activo{ background: var(--color-durazno); border-color: var(--color-acento-fuerte); }
+  /* ---------- Extras y préstamos (fila con stepper o switch) ---------- */
+  .fila-extra{ display:flex; align-items:center; justify-content:space-between; gap: 12px; padding: 15px; background: var(--color-crema); border-radius: var(--radio-mediano); margin-bottom: 12px; border: 2px solid transparent; transition: all .15s ease; min-height: 60px; flex-wrap:wrap; }
+  .fila-extra.activo{ background: var(--color-naranja-claro); border-color: var(--color-naranja); }
   .fila-extra .info-extra{ display:flex; align-items:center; gap:12px; min-width:0; }
-  .icono-extra{ width:38px; height:38px; border-radius:50%; background: var(--color-blanco); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
-  .icono-extra i{ width:18px; height:18px; color: var(--color-acento-fuerte); }
-  .nombre-extra{ font-weight:700; font-size:.92rem; }
-  .extra-derecha{ display:flex; align-items:center; gap:14px; flex-shrink:0; }
-  .precio-extra{ font-size:.85rem; color: var(--color-acento-oscuro); font-weight:800; white-space:nowrap; }
-  @media (max-width:460px){ .fila-extra{ flex-wrap:wrap; } .extra-derecha{ margin-left:50px; } }
+  .icono-extra{ width:40px; height:40px; border-radius:50%; background: var(--color-blanco); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .icono-extra i{ width:19px; height:19px; color: var(--color-naranja); }
+  .nombre-extra{ font-weight:800; font-size:.94rem; }
+  .precio-extra{ font-size:.82rem; color: var(--color-naranja-oscuro); font-weight:700; display:block; }
+  .extra-derecha{ display:flex; align-items:center; gap:16px; flex-shrink:0; margin-left:auto; }
 
-  .switch{ width:46px; height:26px; border-radius:20px; background:#DED2C3; position:relative; flex-shrink:0; transition:background .2s ease; }
-  .switch .bolita{ width:20px; height:20px; border-radius:50%; background: var(--color-blanco); position:absolute; top:3px; left:3px; box-shadow:0 2px 4px rgba(0,0,0,.15); transition:left .2s ease; }
-  .switch.on{ background: var(--color-acento-fuerte); }
+  .switch{ width:48px; height:28px; border-radius:20px; background:#E7D8C8; position:relative; flex-shrink:0; transition:background .2s ease; }
+  .switch .bolita{ width:22px; height:22px; border-radius:50%; background: var(--color-blanco); position:absolute; top:3px; left:3px; box-shadow:0 2px 4px rgba(0,0,0,.15); transition:left .2s ease; }
+  .switch.on{ background: var(--color-naranja); }
   .switch.on .bolita{ left:23px; }
+
+  .stepper{ display:flex; align-items:center; gap:12px; }
+  .stepper button{ width:38px; height:38px; border-radius:50%; background: var(--color-naranja); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow: var(--sombra-boton); transition: transform .12s ease, opacity .12s ease; flex-shrink:0; }
+  .stepper button i{ width:17px; height:17px; }
+  .stepper button:active{ transform: scale(0.88); }
+  .stepper button:disabled{ opacity:.35; box-shadow:none; }
+  .stepper .cantidad{ min-width:26px; text-align:center; font-weight:800; font-size:1.1rem; }
+  .precio-linea-extra{ font-weight:800; font-size:.95rem; min-width:70px; text-align:right; color: var(--color-naranja-oscuro); }
+
+  /* ---------- Préstamos: tarjeta con garantía aparte ---------- */
+  .tarjeta-prestamo{ display:flex; align-items:center; gap:14px; cursor:pointer; }
+  .tarjeta-prestamo .foto-reservada{ width:56px; height:56px; border-radius:16px; flex-shrink:0; }
+  .tarjeta-prestamo .foto-reservada i{ max-width:22px; max-height:22px; }
+  .info-prestamo{ flex:1; min-width:0; }
+  .info-prestamo .nombre-extra{ display:block; }
+  .info-prestamo .garantia-txt{ font-size:.8rem; color: var(--color-texto-suave); font-weight:700; }
+  .nota-prestamos{ display:flex; gap:10px; background: var(--color-blanco); box-shadow: var(--sombra-suave); border-radius: var(--radio-mediano); padding:14px 16px; margin-bottom:18px; }
+  .nota-prestamos i{ width:19px; height:19px; color: var(--color-naranja); flex-shrink:0; margin-top:1px; }
+  .nota-prestamos p{ margin:0; font-size:.83rem; font-weight:700; color: var(--color-texto-suave); line-height:1.5; }
 
   /* ---------- Campos de texto ---------- */
   textarea, input[type="text"], input[type="tel"], input[type="date"], input[type="time"]{
-    width:100%; border:2px solid var(--color-borde-suave); background: var(--color-fondo);
-    border-radius: var(--radio-mediano); padding:13px 14px; font-size:1rem; color: var(--color-texto);
-    resize:none; transition: border-color .15s ease; min-height:48px;
+    width:100%; border:2px solid var(--color-borde-suave); background: var(--color-crema);
+    border-radius: var(--radio-mediano); padding:14px 15px; font-size:1rem; color: var(--color-texto);
+    resize:none; transition: border-color .15s ease; min-height:50px;
   }
-  textarea:focus, input:focus{ border-color: var(--color-acento-fuerte); }
-  label.etiqueta{ display:flex; align-items:center; gap:7px; font-weight:700; font-size:.85rem; margin:16px 0 6px; }
-  label.etiqueta i{ width:15px; height:15px; color: var(--color-acento-fuerte); }
+  textarea:focus, input:focus{ border-color: var(--color-naranja); }
+  label.etiqueta{ display:flex; align-items:center; gap:7px; font-weight:700; font-size:.86rem; margin:18px 0 7px; }
+  label.etiqueta i{ width:15px; height:15px; color: var(--color-naranja); }
   label.etiqueta:first-child{ margin-top:0; }
-  .fila-checkbox{ display:flex; align-items:center; gap:10px; margin-top:16px; font-weight:700; font-size:.88rem; cursor:pointer; }
-  .fila-checkbox input{ width:22px; height:22px; accent-color: var(--color-acento-fuerte); flex-shrink:0; }
+  .fila-checkbox{ display:flex; align-items:center; gap:10px; margin-top:18px; font-weight:700; font-size:.88rem; cursor:pointer; }
+  .fila-checkbox input{ width:23px; height:23px; accent-color: var(--color-naranja); flex-shrink:0; }
 
   /* ---------- Avisos ---------- */
-  .aviso-error{ display:flex; align-items:center; gap:8px; color: var(--color-error-texto); background: var(--color-error-fondo); border-radius: var(--radio-chico); padding:12px 14px; font-weight:700; font-size:.85rem; margin-top:12px; }
+  .aviso-error{ display:flex; align-items:center; gap:8px; color: var(--color-error-texto); background: var(--color-error-fondo); border-radius: var(--radio-chico); padding:13px 15px; font-weight:700; font-size:.85rem; margin-top:14px; }
   .aviso-error i{ width:17px; height:17px; flex-shrink:0; }
-  .aviso-precio{ display:flex; align-items:flex-start; gap:8px; color: var(--color-texto-suave); font-weight:700; font-size:.82rem; margin:4px 2px 16px; }
-  .aviso-precio i{ width:16px; height:16px; color: var(--color-acento-fuerte); flex-shrink:0; margin-top:1px; }
-
-  /* ---------- Stepper de cantidad +/- ---------- */
-  .stepper{ display:flex; align-items:center; gap:10px; }
-  .stepper button{ width:36px; height:36px; border-radius:50%; background: var(--color-acento-fuerte); color:#fff; display:flex; align-items:center; justify-content:center; box-shadow: var(--sombra-boton); transition: transform .12s ease, opacity .12s ease; }
-  .stepper button i{ width:16px; height:16px; }
-  .stepper button:active{ transform: scale(0.88); }
-  .stepper button:disabled{ opacity:.35; box-shadow:none; }
-  .stepper .cantidad{ min-width:28px; text-align:center; font-weight:800; font-size:1.05rem; }
-
-  /* ---------- Lista de "otros productos" ---------- */
-  .lista-productos{ display:flex; flex-direction:column; gap:14px; margin-bottom:18px; }
-  .tarjeta-producto{
-    display:flex; align-items:center; gap:14px; background: var(--color-blanco);
-    border-radius: var(--radio-grande); box-shadow: var(--sombra-suave); padding:12px;
-    border: 2px solid transparent; transition: border-color .15s ease;
-  }
-  .tarjeta-producto.activo{ border-color: var(--color-acento-fuerte); }
-  .tarjeta-producto .foto-respaldo{ width:68px; height:68px; border-radius:16px; flex-shrink:0; }
-  .tarjeta-producto .foto-respaldo i{ max-width:26px; max-height:26px; }
-  .info-producto{ flex:1; min-width:0; }
-  .tarjeta-producto h4{ margin:0 0 3px; font-size:.95rem; }
-  .tarjeta-producto .precio-unit{ font-size:.82rem; color: var(--color-acento-oscuro); font-weight:800; }
+  .aviso-precio{ display:flex; align-items:flex-start; gap:8px; color: var(--color-texto-suave); font-weight:700; font-size:.82rem; margin:4px 2px 18px; }
+  .aviso-precio i{ width:16px; height:16px; color: var(--color-naranja); flex-shrink:0; margin-top:1px; }
 
   /* ---------- Botones grandes ---------- */
-  .btn-grande{
-    width:100%; padding:17px 20px; border-radius: var(--radio-mediano);
-    background: var(--gradiente-boton); color:#fff; font-weight:800; font-size:1.02rem;
-    box-shadow: var(--sombra-boton); transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease;
-    display:flex; align-items:center; justify-content:center; gap:10px; min-height:56px;
-  }
+  .btn-grande{ width:100%; padding:18px 20px; border-radius: 999px; background: var(--gradiente-boton); color:#fff; font-weight:800; font-size:1.04rem; box-shadow: var(--sombra-boton); transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease; display:flex; align-items:center; justify-content:center; gap:10px; min-height:58px; }
   @media (hover:hover){ .btn-grande:not(:disabled):hover{ transform: translateY(-2px); box-shadow: 0 14px 26px rgba(197,74,26,0.42); } }
   .btn-grande:active{ transform: scale(0.97); }
   .btn-grande:disabled{ opacity:.4; box-shadow:none; }
-  .btn-grande i{ width:18px; height:18px; }
+  .btn-grande i{ width:19px; height:19px; }
   .btn-total{ justify-content: space-between; }
   .btn-total-label{ display:flex; align-items:center; gap:9px; }
   .btn-total-monto{ background: rgba(255,255,255,.28); padding:5px 14px; border-radius:12px; font-family:'Poppins',sans-serif; font-weight:800; }
-  .btn-secundario{
-    width:100%; padding:14px; border-radius: var(--radio-mediano); background: var(--color-blanco);
-    color: var(--color-texto); font-weight:700; font-size:.94rem; box-shadow: var(--sombra-suave);
-    margin-top:10px; display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px;
-  }
+  .btn-secundario{ width:100%; padding:15px; border-radius: 999px; background: var(--color-blanco); color: var(--color-texto); font-weight:800; font-size:.95rem; box-shadow: var(--sombra-suave); margin-top:12px; display:flex; align-items:center; justify-content:center; gap:8px; min-height:50px; }
   .btn-secundario i{ width:16px; height:16px; }
   .btn-whatsapp{ background: var(--color-exito); color: var(--color-exito-texto); box-shadow: var(--sombra-suave); }
 
-  /* ---------- Barra inferior fija ---------- */
-  .barra-inferior{ position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; background: var(--color-blanco); box-shadow: 0 -8px 24px rgba(46,42,38,0.1); z-index:50; }
+  /* ---------- Barra inferior fija (ancho igual al contenido) ---------- */
+  .barra-inferior{ position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; background: var(--color-blanco); box-shadow: 0 -8px 24px rgba(81,36,16,0.1); z-index:50; }
   .barra-inferior-inner{ width:100%; max-width: var(--ancho-contenido); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
   .info-total{ line-height:1.1; }
-  .info-total span{ font-size:.72rem; color: var(--color-texto-suave); font-weight:800; letter-spacing:.3px; }
-  .info-total strong{ font-size:1.3rem; font-family:'Poppins',sans-serif; display:block; transition: color .2s ease; }
+  .info-total span{ font-size:.7rem; color: var(--color-texto-suave); font-weight:800; letter-spacing:.3px; }
+  .info-total strong{ font-size:1.35rem; font-family:'Poppins',sans-serif; display:block; transition: color .2s ease; }
   .info-total strong.pulso{ animation: pulso .4s ease; }
-  @keyframes pulso{ 0%{ transform: scale(1); } 40%{ transform: scale(1.16); color: var(--color-acento-fuerte); } 100%{ transform: scale(1); } }
-  #btn-ver-carrito{ background: var(--gradiente-boton); color:#fff; padding:13px 22px; border-radius:16px; font-weight:800; box-shadow: var(--sombra-boton); white-space:nowrap; display:flex; align-items:center; gap:8px; transition: transform .15s ease; min-height:48px; }
-  #btn-ver-carrito i{ width:17px; height:17px; }
-  #btn-ver-carrito:active{ transform: scale(0.95); }
+  @keyframes pulso{ 0%{ transform: scale(1); } 40%{ transform: scale(1.16); color: var(--color-naranja); } 100%{ transform: scale(1); } }
+  #btn-siguiente-fijo{ background: var(--gradiente-boton); color:#fff; padding:15px 26px; border-radius:999px; font-weight:800; box-shadow: var(--sombra-boton); white-space:nowrap; display:flex; align-items:center; gap:8px; transition: transform .15s ease, opacity .15s ease; min-height:50px; }
+  #btn-siguiente-fijo i{ width:18px; height:18px; }
+  #btn-siguiente-fijo:active{ transform: scale(0.95); }
+  #btn-siguiente-fijo:disabled{ opacity:.4; }
+
+  /* ======================================================
+     LAYOUT DE 2 COLUMNAS EN PC PARA EL ARMADOR
+     (foto + resumen de la torta fijos a la izquierda)
+     ====================================================== */
+  .armador-layout{ display:block; }
+  .armador-lateral{ display:none; }
+  @media (min-width: 900px){
+    .armador-layout{ display:grid; grid-template-columns: 340px 1fr; gap: 30px; align-items:start; }
+    .armador-lateral{ display:block; position: sticky; top: 20px; }
+  }
+  .lateral-tarjeta{ background: var(--color-blanco); border-radius: var(--radio-grande); box-shadow: var(--sombra-suave); overflow:hidden; }
+  .lateral-tarjeta .foto-reservada{ border-radius: 0; }
+  .lateral-info{ padding: 18px 20px 20px; }
+  .lateral-info h4{ font-size: 1.05rem; margin-bottom: 4px; }
+  .lateral-info .lateral-sub{ font-size:.82rem; color: var(--color-texto-suave); font-weight:700; margin-bottom:14px; }
+  .lateral-chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+  .lateral-chip{ background: var(--color-naranja-claro); color: var(--color-naranja-oscuro); font-size:.76rem; font-weight:800; padding:6px 12px; border-radius:999px; }
+  .lateral-precio{ display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--color-borde-suave); padding-top:14px; }
+  .lateral-precio span{ font-size:.78rem; font-weight:800; color: var(--color-texto-suave); }
+  .lateral-precio strong{ font-size:1.25rem; font-family:'Poppins',sans-serif; color: var(--color-naranja-oscuro); }
 
   /* ---------- Carrito ---------- */
   .item-carrito{ background: var(--color-blanco); border-radius: var(--radio-grande); box-shadow: var(--sombra-suave); padding:16px; margin-bottom:14px; }
   .item-carrito .fila-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-  .foto-carrito{ width:58px; height:58px; border-radius: var(--radio-chico); flex-shrink:0; }
-  .foto-carrito i{ max-width:22px; max-height:22px; }
+  .item-carrito .fila-top .foto-reservada{ width:62px; height:62px; border-radius: var(--radio-chico); flex-shrink:0; }
+  .item-carrito .fila-top .foto-reservada i{ max-width:24px; max-height:24px; }
   .info-carrito-texto{ flex:1; min-width:0; }
-  .item-carrito h4{ margin:0 0 4px; font-size:.98rem; }
+  .item-carrito h4{ margin:0 0 4px; font-size:1rem; }
   .item-carrito .detalle-item{ font-size:.8rem; color: var(--color-texto-suave); font-weight:600; line-height:1.5; }
-  .item-carrito .precio-item{ font-weight:800; font-family:'Poppins',sans-serif; white-space:nowrap; color: var(--color-acento-oscuro); }
+  .item-carrito .precio-item{ font-weight:800; font-family:'Poppins',sans-serif; white-space:nowrap; color: var(--color-naranja-oscuro); }
   .item-carrito .fila-acciones{ display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:12px; border-top:1px dashed var(--color-borde-suave); flex-wrap:wrap; gap:10px; }
   .botones-mini{ display:flex; gap:8px; }
-  .btn-mini{ background: var(--color-fondo); border-radius:10px; padding:10px 14px; font-size:.8rem; font-weight:700; color: var(--color-texto); display:flex; align-items:center; gap:6px; transition: background .15s ease; min-height:40px; }
+  .btn-mini{ background: var(--color-crema); border-radius:999px; padding:10px 16px; font-size:.8rem; font-weight:800; color: var(--color-texto); display:flex; align-items:center; gap:6px; transition: background .15s ease; min-height:40px; }
   .btn-mini i{ width:14px; height:14px; }
-  @media (hover:hover){ .btn-mini:hover{ background: var(--color-durazno); } }
+  @media (hover:hover){ .btn-mini:hover{ background: var(--color-naranja-claro); } }
   .btn-mini.eliminar{ color: var(--color-error-texto); }
 
-  .carrito-vacio{ text-align:center; padding:50px 10px; color: var(--color-texto-suave); }
-  .carrito-vacio i{ width:56px; height:56px; color: var(--color-acento); margin-bottom:14px; stroke-width:1.5; }
-  .carrito-vacio p{ font-weight:700; margin:0 0 20px; }
+  .carrito-vacio{ text-align:center; padding:60px 10px; color: var(--color-texto-suave); }
+  .carrito-vacio i{ width:58px; height:58px; color: var(--color-naranja); margin-bottom:16px; stroke-width:1.5; }
+  .carrito-vacio p{ font-weight:700; margin:0 0 22px; }
 
-  .resumen-total{ display:flex; justify-content:space-between; align-items:center; background: var(--color-durazno); border-radius: var(--radio-mediano); padding:16px 18px; margin:6px 0 16px; font-weight:800; }
-  .resumen-total strong{ font-size:1.3rem; font-family:'Poppins',sans-serif; color: var(--color-acento-oscuro); }
+  .resumen-total{ display:flex; justify-content:space-between; align-items:center; background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding:17px 18px; margin:6px 0 16px; font-weight:800; }
+  .resumen-total strong{ font-size:1.35rem; font-family:'Poppins',sans-serif; color: var(--color-naranja-oscuro); }
 
-  /* ---------- Filas de resumen (checkout final) ---------- */
-  .fila-resumen{ display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px dashed var(--color-borde-suave); font-size:.88rem; }
+  /* ---------- Filas de resumen (checkout final, orden de trabajo) ---------- */
+  .fila-resumen{ display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px dashed var(--color-borde-suave); font-size:.9rem; }
   .fila-resumen:last-child{ border-bottom:none; }
   .fila-resumen span{ color: var(--color-texto-suave); font-weight:700; }
   .fila-resumen strong{ text-align:right; font-weight:800; }
-  .fila-resumen.destacado{ background: var(--color-durazno); border-radius: var(--radio-mediano); padding:14px 16px; border-bottom:none; margin-top:6px; }
-  .fila-resumen.destacado strong{ color: var(--color-acento-oscuro); font-size:1.15rem; font-family:'Poppins',sans-serif; }
+  .fila-resumen.destacado{ background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding:15px 16px; border-bottom:none; margin-top:8px; }
+  .fila-resumen.destacado strong{ color: var(--color-naranja-oscuro); font-size:1.18rem; font-family:'Poppins',sans-serif; }
+  .fila-resumen.garantia{ background: var(--color-crema); border-radius: var(--radio-mediano); padding:13px 16px; border-bottom:none; margin-top:8px; }
 
-  .tarjeta-resumen{ display:flex; gap:16px; flex-wrap:wrap; }
-  .tarjeta-resumen .foto-resumen{ width:120px; height:120px; border-radius: var(--radio-mediano); flex-shrink:0; }
+  .tarjeta-resumen{ display:flex; gap:16px; flex-wrap:wrap; cursor:pointer; }
+  .tarjeta-resumen .foto-reservada{ width:120px; height:120px; border-radius: var(--radio-mediano); flex-shrink:0; }
   .filas-resumen{ flex:1; min-width:220px; }
   .bloque-resumen-item{ margin-bottom:14px; }
   .bloque-resumen-item:last-child{ margin-bottom:0; }
   .bloque-resumen-item h4{ margin:0 0 4px; font-size:.95rem; }
   .bloque-resumen-item p{ margin:0; font-size:.85rem; color: var(--color-texto-suave); font-weight:600; line-height:1.55; }
+  .pie-tocar-editar{ display:flex; align-items:center; gap:6px; margin-top:14px; font-size:.78rem; font-weight:800; color: var(--color-naranja); }
+  .pie-tocar-editar i{ width:14px; height:14px; }
 
   /* ---------- Bloque QR ---------- */
   .bloque-qr{ display:flex; flex-direction:column; align-items:center; gap:10px; background: var(--color-blanco); border-radius: var(--radio-grande); box-shadow: var(--sombra-suave); padding:22px; margin-bottom:18px; text-align:center; }
-  .bloque-qr img{ width:160px; height:160px; object-fit:contain; border-radius: var(--radio-chico); }
+  .bloque-qr img{ width:170px; height:170px; object-fit:contain; border-radius: var(--radio-chico); }
   .bloque-qr p{ font-weight:700; font-size:.85rem; color: var(--color-texto); margin:0; max-width:320px; }
 
   /* ---------- Pantalla de éxito (pedido listo) ---------- */
-  .pantalla-exito{ text-align:center; padding:40px 10px 20px; }
-  .icono-exito{ width:84px; height:84px; border-radius:50%; background: var(--color-exito); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; }
-  .icono-exito i{ width:44px; height:44px; color: var(--color-exito-texto); }
-  .pantalla-exito h2{ margin:0 0 10px; }
-  .pantalla-exito p{ color: var(--color-texto-suave); font-weight:700; margin:0 auto 24px; max-width:420px; }
-  .lista-recordatorios{ list-style:none; padding:0; margin:0 0 26px; display:flex; flex-direction:column; gap:10px; text-align:left; max-width:420px; margin-left:auto; margin-right:auto; }
-  .lista-recordatorios li{ display:flex; align-items:center; gap:10px; background: var(--color-durazno); border-radius: var(--radio-mediano); padding:13px 16px; font-weight:700; font-size:.85rem; color: var(--color-acento-oscuro); }
+  .pantalla-exito{ text-align:center; padding:44px 10px 20px; }
+  .icono-exito{ width:88px; height:88px; border-radius:50%; background: var(--color-exito); display:flex; align-items:center; justify-content:center; margin:0 auto 20px; }
+  .icono-exito i{ width:46px; height:46px; color: var(--color-exito-texto); }
+  .pantalla-exito h2{ margin:0 0 10px; font-size:1.6rem; }
+  .pantalla-exito p{ color: var(--color-texto-suave); font-weight:700; margin:0 auto 26px; max-width:420px; }
+  .lista-recordatorios{ list-style:none; padding:0; margin:0 0 28px; display:flex; flex-direction:column; gap:10px; text-align:left; max-width:420px; margin-left:auto; margin-right:auto; }
+  .lista-recordatorios li{ display:flex; align-items:center; gap:10px; background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding:14px 16px; font-weight:700; font-size:.85rem; color: var(--color-naranja-oscuro); }
   .lista-recordatorios i{ width:18px; height:18px; flex-shrink:0; }
-  .pantalla-exito .btn-grande{ max-width:420px; margin:0 auto; }
+  .pantalla-exito .btn-grande, .pantalla-exito .btn-secundario{ max-width:420px; margin-left:auto; margin-right:auto; }
 
   /* ---------- Toast de confirmación ---------- */
-  #toast{
-    position: fixed; top:18px; left:50%; transform: translateX(-50%) translateY(-70px);
-    background: var(--color-exito); color: var(--color-exito-texto); font-weight:800;
-    padding:13px 22px; border-radius:16px; box-shadow: var(--sombra-hover); z-index:200;
-    opacity:0; transition: all .3s ease; font-size:.88rem; max-width:90%; text-align:center;
-  }
+  #toast{ position: fixed; top:18px; left:50%; transform: translateX(-50%) translateY(-70px); background: var(--color-exito); color: var(--color-exito-texto); font-weight:800; padding:13px 22px; border-radius:16px; box-shadow: var(--sombra-hover); z-index:200; opacity:0; transition: all .3s ease; font-size:.88rem; max-width:90%; text-align:center; }
   #toast.mostrar{ transform: translateX(-50%) translateY(0); opacity:1; }
 
   .ayuda-texto{ font-size:.8rem; color: var(--color-texto-suave); font-weight:700; margin-top:10px; text-align:center; }
@@ -484,32 +370,12 @@
 </head>
 <body>
 
-  <!-- ===================== ENCABEZADO DE MARCA (ancho completo) ===================== -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="logo-wrap">
-        <i data-lucide="cake-slice"></i>
-        <img src="img/logo.png" alt="Logo Gema Pastelería" onerror="this.remove()">
-      </div>
-      <div class="marca-texto">
-        <h1>Gema Pastelería</h1>
-        <p>Te acompañamos en toda ocasión</p>
-      </div>
-    </div>
-  </header>
-
   <!-- ===================== CONTENIDO DINÁMICO ===================== -->
   <main id="app-content"></main>
 
-  <!-- ===================== BARRA INFERIOR FIJA (total + ver carrito) ===================== -->
+  <!-- ===================== BARRA INFERIOR FIJA ===================== -->
   <div class="barra-inferior" id="barra-inferior">
-    <div class="barra-inferior-inner">
-      <div class="info-total">
-        <span>TOTAL DEL PEDIDO</span>
-        <strong id="total-monto">Bs 0.00</strong>
-      </div>
-      <button id="btn-ver-carrito" onclick="irA('carrito')"><i data-lucide="shopping-cart"></i>Ver carrito</button>
-    </div>
+    <div class="barra-inferior-inner" id="barra-inferior-inner"></div>
   </div>
 
   <!-- ===================== TOAST ===================== -->
@@ -517,12 +383,12 @@
 
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
 <script>
-/* ============================================================
+/* ================================================================
    CONFIGURACIÓN GENERAL
-   Todo lo editable (precios, sabores, lugares, textos, moldes,
-   número de WhatsApp) vive en este único objeto para que sea
-   fácil de actualizar sin tocar el resto del código.
-   ============================================================ */
+   Todo lo editable por la pastelería (precios, sabores, opciones,
+   extras, préstamos, lugares, textos, número de WhatsApp) vive en
+   este único objeto. El resto del código solo LEE de aquí.
+   ================================================================ */
 const CONFIG = {
 
   nombreTienda: "Gema Pastelería",
@@ -530,208 +396,211 @@ const CONFIG = {
   // Número de WhatsApp de la tienda (formato internacional, sin "+")
   numeroWhatsapp: "59172748128",
 
-  // Horas mínimas de anticipación para poder elegir una fecha/hora de entrega
+  // Horas mínimas de anticipación para poder elegir fecha/hora de entrega
   anticipacionMinimaHoras: 24,
 
   // Porcentaje que se pide "a cuenta" al hacer el pedido (0.5 = 50%)
   porcentajeACuenta: 0.5,
 
-  // Colores de referencia (ya aplicados en el <style>; documentados aquí
-  // por si se quieren reutilizar desde JS. Paleta compartida con la app
-  // de despacho de Gema Pastelería.
+  // Colores de marca (ya aplicados en el <style>). El naranja y el
+  // chocolate son los valores EXACTOS tomados del logo de la pastelería
+  // (compartidos con la app de despacho). Documentados aquí por si se
+  // necesitan desde JS.
   colores: {
-    fondo: "#FDF6EA",
-    acento: "#EFC98E",
-    acentoFuerte: "#D1531F",
+    fondo: "#FFF9F3",
+    naranja: "#D1531F",
     marca: "#512410",
-    texto: "#3A2F28",
   },
 
   // Textos editables que aparecen en distintas pantallas
   textos: {
-    subtitulo: "Te acompañamos en toda ocasión",
-    introInicioTitulo: "¿Qué se te antoja hoy?",
-    introInicioTexto: "Elige una categoría para comenzar tu pedido",
+    tituloPortada: "Arma tu torta especial",
+    subtituloPortada: "Te acompañamos en toda ocasión",
+    botonEmpezar: "Empezar mi pedido",
+    avisoAlergia: "Avísanos y la pastelería te confirma si es posible.",
     avisoPrecioFinal: "El precio final lo confirma la pastelería según el decorado.",
     textoQr: "Paga tu adelanto con QR y envía el comprobante por WhatsApp",
+    explicacionPrestamos: "Te lo prestamos y dejas una garantía que se te devuelve al traerlo de vuelta.",
     carritoVacioTitulo: "Tu carrito está vacío todavía.",
-    carritoVacioTexto: "¡Elige algo rico para empezar!",
+    carritoVacioTexto: "¡Arma tu primera torta especial para empezar!",
     pedidoListoTitulo: "¡Pedido listo!",
     pedidoListoTexto: "Tu pedido se envió por WhatsApp. En breve la pastelería confirmará los detalles contigo.",
   },
 
-  // Categorías que se muestran en la pantalla de inicio
-  categorias: [
-    { id: "tortas",     nombre: "Tortas" },
-    { id: "pays",       nombre: "Pays" },
-    { id: "brazos",     nombre: "Brazos" },
-    { id: "masitas",    nombre: "Masitas" },
-    { id: "brownies",   nombre: "Brownies" },
-    { id: "vasos",      nombre: "Vasos" },
-    { id: "minitortas", nombre: "Mini tortas" },
-  ],
+  // Fotos reales que existen hoy en img/ para la galería de la portada
+  // (si algún archivo no existe, ese espacio se retira solo).
+  fotosGaleria: ["img/especial.jpg", "img/semi.jpg", "img/pay.jpg"],
 
-  // ---------------- ARMADOR DE TORTAS ----------------
-  tortas: {
+  // ------------------------------------------------------------
+  // CATEGORÍAS DE PRODUCTOS. Por ahora la app SOLO vende tortas
+  // especiales ("especiales": activo true). Para habilitar una
+  // categoría más adelante basta con cambiar su "activo" a true.
+  // ------------------------------------------------------------
+  categorias: {
+    especiales: { nombre: "Tortas especiales", activo: true },
+    normales:   { nombre: "Tortas normales",    activo: false },
+    semis:      { nombre: "Semi especiales",    activo: false },
+    pays:       { nombre: "Pays",               activo: false },
+    brazos:     { nombre: "Brazos de reina",    activo: false },
+    masitas:    { nombre: "Masitas",            activo: false },
+    brownies:   { nombre: "Brownies",           activo: false },
+    vasos:      { nombre: "Vasos",              activo: false },
+    minitortas: { nombre: "Mini tortas",        activo: false },
+  },
+
+  // ================= ARMADOR DE TORTAS ESPECIALES =================
+  tortaEspecial: {
 
     // Paso 1: ocasión del pedido
     ocasiones: [
-      { id: "cumpleanos",   nombre: "Cumpleaños",         icono: "cake" },
-      { id: "mujer",        nombre: "Para mujer",         icono: "flower-2" },
-      { id: "hombre",       nombre: "Para hombre",        icono: "user" },
-      { id: "nino",         nombre: "Para niño o niña",   icono: "baby" },
-      { id: "aniversario",  nombre: "Aniversario",        icono: "heart" },
-      { id: "otra",         nombre: "Otra ocasión",       icono: "sparkles" },
+      { id: "cumpleanos",  nombre: "Cumpleaños",       icono: "cake" },
+      { id: "mujer",       nombre: "Para mujer",       icono: "flower-2" },
+      { id: "hombre",      nombre: "Para hombre",      icono: "user" },
+      { id: "nino",        nombre: "Para niño o niña", icono: "baby" },
+      { id: "aniversario", nombre: "Aniversario",      icono: "heart" },
+      { id: "otra",        nombre: "Otra ocasión",     icono: "sparkles" },
     ],
 
-    // Paso 2: moldes disponibles y a cuántas personas rinde cada uno.
-    // "personasPorMolde" es editable: por ahora el número de personas
-    // es igual al número del molde, pero la pastelería puede ajustarlo.
-    moldes: ["8", "10", "15", "20", "25", "30", "40", "50"],
-    personasPorMolde: {
-      "8": 8, "10": 10, "15": 15, "20": 20,
-      "25": 25, "30": 30, "40": 40, "50": 50,
+    // Paso 2: moldes disponibles. "personas" es editable por separado
+    // de "precio": hoy la pastelería usa el mismo número que el molde,
+    // pero se puede ajustar esta relación sin tocar el resto del código.
+    moldes: [
+      { id: "8",  personas: 8,  precio: 52  },
+      { id: "10", personas: 10, precio: 75  },
+      { id: "15", personas: 15, precio: 104 },
+      { id: "20", personas: 20, precio: 116 },
+      { id: "25", personas: 25, precio: 128 },
+      { id: "30", personas: 30, precio: 220 },
+      { id: "40", personas: 40, precio: 244 },
+      { id: "50", personas: 50, precio: 290 },
+    ],
+
+    // Paso 3: sabores especiales disponibles (mínimo pedido por la
+    // pastelería; confirmado con los sabores "Matilda", "Moca" y
+    // "Selva" del catálogo real de Despacho de Tortas Gema).
+    // La foto se busca en img/sabores/[id].jpg
+    sabores: [
+      { id: "tres-leches",  nombre: "Tres leches",  descripcion: "Bizcocho húmedo bañado en tres leches, relleno clásico y suave." },
+      { id: "tres-sabores", nombre: "Tres sabores", descripcion: "Tres capas de sabor distinto en una sola torta, para no decidirse por uno solo." },
+      { id: "frutilla",     nombre: "Frutilla",     descripcion: "Bizcocho relleno de crema y frutilla fresca." },
+      { id: "moca",         nombre: "Moca",         descripcion: "Bizcocho de café y chocolate con crema moca." },
+      { id: "selva-negra",  nombre: "Selva negra",  descripcion: "Chocolate, cerezas y crema batida, el clásico alemán." },
+      { id: "maracuya",     nombre: "Maracuyá",     descripcion: "Relleno cremoso con el toque ácido y tropical del maracuyá." },
+      { id: "oreo",         nombre: "Oreo",         descripcion: "Crema y galleta Oreo triturada en cada capa." },
+      { id: "matilda",      nombre: "Matilda",      descripcion: "Chocolate bien intenso y generoso, para los más chocolateros." },
+      { id: "rosa-negra",   nombre: "Rosa negra",   descripcion: "Chocolate con un delicado toque de mermelada de mora." },
+    ],
+
+    // Paso 4: ajustes opcionales según el sabor elegido. Cada grupo
+    // puede ser de un solo toggle ("switch") o de una elección entre
+    // varias opciones ("opciones", tipo píldora). "recargo: null"
+    // significa "precio a confirmar" con la pastelería.
+    ajustesPorSabor: {
+      moca: [
+        { id: "relleno-moca", tipo: "opciones", titulo: "Relleno", opciones: [
+            { id: "con-cherry", nombre: "Con relleno de cherry", recargo: null },
+            { id: "sin-cherry", nombre: "Sin cherry",            recargo: 0 },
+          ] },
+      ],
+      matilda: [
+        { id: "ganache-matilda", tipo: "switch", titulo: "Extra", opciones: [
+            { id: "con-ganache", nombre: "Con ganache", recargo: 15 },
+          ] },
+      ],
+      "selva-negra": [
+        { id: "almendras-selva", tipo: "opciones", titulo: "Almendras", opciones: [
+            { id: "con-almendras", nombre: "Con almendras", recargo: 10 },
+            { id: "sin-almendras", nombre: "Sin almendras", recargo: 0 },
+          ] },
+      ],
     },
-
-    // Paso 3: tipo de torta
-    tipos: [
-      { id: "Normal",   nombre: "Normal",       descripcion: "Base de vainilla" },
-      { id: "Semi",     nombre: "Semiespecial", descripcion: "Vainilla con chocolate y raspado de crema" },
-      { id: "Especial", nombre: "Especial",     descripcion: "A elección de sabor" },
+    // Ajustes que se ofrecen para CUALQUIER sabor
+    ajustesGenerales: [
+      { id: "masa-brazo", tipo: "switch", titulo: "Masa", opciones: [
+          { id: "masa-brazo-gitano", nombre: "Masa de brazo gitano", recargo: null },
+        ] },
+      { id: "relleno-general", tipo: "switch", titulo: "Relleno (para cualquier sabor)", opciones: [
+          { id: "sin-relleno", nombre: "Sin relleno", recargo: 0 },
+        ] },
     ],
 
-    // Tabla de precios base: [molde][tipo] = precio en Bs
-    precios: {
-      "8":  { Normal: 27,  Semi: 35,  Especial: 52  },
-      "10": { Normal: 31,  Semi: 38,  Especial: 75  },
-      "15": { Normal: 41,  Semi: 52,  Especial: 104 },
-      "20": { Normal: 52,  Semi: 64,  Especial: 116 },
-      "25": { Normal: 75,  Semi: 87,  Especial: 128 },
-      "30": { Normal: 104, Semi: 116, Especial: 220 },
-      "40": { Normal: 116, Semi: 128, Especial: 244 },
-      "50": { Normal: 151, Semi: 162, Especial: 290 },
-    },
-
-    // Sabores disponibles solo para el tipo "Especial"
-    saboresEspecial: [
-      "Tres leches", "Tres sabores", "Frutilla", "Moca",
-      "Selva negra", "Maracuyá", "Oreo", "Matilda", "Rosa negra",
+    // Paso 5: estilo de decorado
+    estilosDecorado: [
+      { id: "sencillo",      nombre: "Sencillo",             recargo: 0,    icono: "brush" },
+      { id: "personalizado", nombre: "Personalizado",        recargo: 30,   icono: "palette" },
+      { id: "tematico",      nombre: "Temático o especial",  recargo: null, icono: "wand-2" },
+    ],
+    // Paso 5: imagen impresa sobre la torta
+    imagenesImpresas: [
+      { id: "ninguna", nombre: "Ninguna",           recargo: 0,  icono: "ban" },
+      { id: "foto",    nombre: "Papel fotográfico", recargo: 40, icono: "image" },
+      { id: "arroz",   nombre: "Papel de arroz",    recargo: 45, icono: "image" },
+      { id: "azucar",  nombre: "Papel de azúcar",   recargo: 50, icono: "image" },
     ],
 
-    // Paso 4: niveles de decorado. "recargo" en Bs; si es null, el
-    // precio queda "a confirmar" por la pastelería.
-    nivelesDecorado: [
-      { id: "sencillo",       nombre: "Sencillo",                      recargo: 0,    icono: "brush" },
-      { id: "personalizado",  nombre: "Personalizado",                 recargo: 30,   icono: "palette" },
-      { id: "foto",           nombre: "Con foto en papel de azúcar",    recargo: 50,   icono: "image" },
-      { id: "tematico",       nombre: "Temático o especial",            recargo: null, icono: "wand-2" },
-    ],
-
-    // Paso 5: extras aplicables a cualquier torta
+    // Paso 6: extras con cantidad (+ / -)
     extras: [
-      { id: "velitas",       nombre: "Velitas",             precio: 5, icono: "flame" },
-      { id: "masaChocolate", nombre: "Masa de chocolate",   precio: 5, icono: "cookie" },
-      { id: "manjar",        nombre: "Relleno de manjar",   precio: 8, icono: "milk" },
+      { id: "velitas",     nombre: "Velitas",                precio: 5,  icono: "flame" },
+      { id: "perlas",      nombre: "Perlas",                 precio: 10, icono: "sparkle" },
+      { id: "mariposas",   nombre: "Mariposas",              precio: 15, icono: "bug" },
+      { id: "letrero-hb",  nombre: "Letrero Happy Birthday", precio: 15, icono: "type" },
+      { id: "nombre-deco", nombre: "Nombre decorativo",      precio: 20, icono: "pen-line" },
+    ],
+
+    // Paso 7: préstamos para el decorado. La garantía NO se suma al
+    // precio de la torta, se muestra y se devuelve aparte.
+    prestamos: [
+      { id: "pedestal",       nombre: "Pedestal",        garantia: 50 },
+      { id: "tul",             nombre: "Tul",             garantia: 30 },
+      { id: "flores-eternas", nombre: "Flores eternas",  garantia: 40 },
     ],
   },
 
-  // ---------------- OTROS PRODUCTOS (con cantidad +/-) ----------------
-  // "categoria" conecta cada producto con el id de CONFIG.categorias
-  otrosProductos: [
-    { id: "payGrande",         categoria: "pays",       nombre: "Pay grande",            precio: 70  },
-    { id: "payPequeno",        categoria: "pays",       nombre: "Pay pequeño",           precio: 35  },
-    { id: "payMousseGrande",   categoria: "pays",       nombre: "Pay de mousse grande",  precio: 75  },
-    { id: "payMoussePequeno",  categoria: "pays",       nombre: "Pay de mousse pequeño", precio: 41  },
-
-    { id: "brazoGrande",       categoria: "brazos",     nombre: "Brazo grande",          precio: 81  },
-    { id: "brazoPequeno",      categoria: "brazos",     nombre: "Brazo pequeño",         precio: 44  },
-
-    { id: "masitas",           categoria: "masitas",    nombre: "Masitas",               precio: 2.9, unidad: "c/u" },
-    { id: "masitasEspeciales", categoria: "masitas",    nombre: "Masitas especiales",    precio: 3.5, unidad: "c/u" },
-
-    { id: "brownie",           categoria: "brownies",   nombre: "Brownie",               precio: 5.8 },
-
-    { id: "vaso20",            categoria: "vasos",      nombre: "Vaso 20 oz",            precio: 70  },
-    { id: "vaso25",            categoria: "vasos",      nombre: "Vaso 25 oz",            precio: 87  },
-
-    { id: "miniTortaNormal",   categoria: "minitortas", nombre: "Mini torta normal",     precio: 17  },
-    { id: "miniTortaEspecial", categoria: "minitortas", nombre: "Mini torta especial",   precio: 19  },
-  ],
-
   // Lugares de recojo (direcciones editables)
   lugaresRecojo: [
-    { id: "casaMatriz",       nombre: "Casa matriz",              direccion: "Dirección por completar" },
-    { id: "panaderiaEdificio",nombre: "Panadería - Edificio",      direccion: "Dirección por completar" },
-    { id: "heladeriaTrue",    nombre: "Heladería True",            direccion: "Av. Capitán Ustariz entre Confederación y General Campero" },
-    { id: "casetaMercado",    nombre: "Caseta - Mercado Fidel Aranibar", direccion: "Punata y 25 de Mayo, casetas 404-405" },
+    { id: "casaMatriz",        nombre: "Casa matriz",                      direccion: "Dirección por completar" },
+    { id: "panaderiaEdificio", nombre: "Panadería - Edificio",             direccion: "Dirección por completar" },
+    { id: "heladeriaTrue",     nombre: "Heladería True",                   direccion: "Av. Capitán Ustariz entre Confederación y General Campero" },
+    { id: "casetaMercado",     nombre: "Caseta - Mercado Fidel Aranibar",  direccion: "Punata y 25 de Mayo, casetas 404-405" },
   ],
 };
 
-/* ============================================================
-   ÍCONOS E IMÁGENES DE INTERFAZ
-   CONFIG no se modifica: estos mapas solo indican qué ícono de
-   línea (Lucide) y qué foto usar para cada id.
-   ============================================================ */
-const ICONOS_CATEGORIA = {
-  tortas: "cake-slice", pays: "pie-chart", brazos: "disc",
-  masitas: "cookie", brownies: "square", vasos: "cup-soda", minitortas: "cake-slice",
-};
-const ICONOS_TIPO_TORTA = { Normal: "circle", Semi: "layers", Especial: "sparkles" };
+/* ================================================================
+   NOMBRES DE PASOS (barras de progreso) Y CONSTANTES DE PANTALLA
+   ================================================================ */
+const PASOS_TORTA = ["Ocasión", "Personas", "Sabor", "Ajustes", "Decorado", "Extras", "Préstamos", "Resumen"];
+const PANTALLAS_TORTA = ["ocasion", "personas", "sabor", "ajustes", "decorado", "extras", "prestamos", "resumenTorta"];
+const PASOS_CHECKOUT = ["Datos", "Fecha", "Lugar", "Resumen"];
 
-/* Solo hay 3 fotos reales de producto por ahora (más el logo). Las
-   categorías/sabores sin foto propia reciclan estas mismas fotos para
-   que ninguna tarjeta quede vacía (es una demo). */
-const FOTOS_DEMO = ["img/especial.jpg", "img/semi.jpg", "img/pay.jpg"];
-function fotoDemo(indice){ return FOTOS_DEMO[indice % FOTOS_DEMO.length]; }
+// Pantallas en las que se oculta la barra inferior fija
+const PANTALLAS_SIN_BARRA = ["inicio", "datosCliente", "fechaHora", "lugarRecojo", "resumenFinal", "pedidoListo"];
 
-const FOTOS_CATEGORIA = {
-  tortas: "img/especial.jpg",
-  pays: "img/pay.jpg",
-  brazos: "img/semi.jpg",
-  masitas: "img/pay.jpg",
-  brownies: "img/especial.jpg",
-  vasos: "img/semi.jpg",
-  minitortas: "img/pay.jpg",
-};
-const FOTOS_TIPO_TORTA = { Normal: "img/pay.jpg", Semi: "img/semi.jpg", Especial: "img/especial.jpg" };
-
-// Nombres de los pasos de cada asistente (barra de progreso)
-const TORTA_PASOS = ["Ocasión", "Personas", "Tipo", "Decorado", "Extras", "Resumen"];
-const CHECKOUT_PASOS = ["Datos", "Fecha", "Lugar", "Resumen"];
-
-// Pantallas que forman parte del armador de tortas (para saber cuándo
-// conservar o descartar una edición de carrito en curso)
-const PANTALLAS_TORTA = ["ocasion", "personas", "tipoTorta", "saborTorta", "decorado", "extrasTorta", "resumenTorta"];
-
-// Pantallas en las que se oculta la barra inferior fija de total
-const PANTALLAS_SIN_BARRA = ["datosCliente", "fechaHora", "lugarRecojo", "resumenFinal", "pedidoListo"];
-
-/* ============================================================
+/* ================================================================
    ESTADO DE LA APLICACIÓN
-   ============================================================ */
-function tortaTempVacia(){
+   ================================================================ */
+function tortaVacia(){
   return {
-    ocasion: null, molde: null, tipo: null, sabor: null,
-    decoradoNivel: null, textoTorta: "", decoradoDescripcion: "",
-    enviaraFotoReferencia: false, extras: {},
+    id: null, ocasion: null, molde: null, sabor: null,
+    ajustes: {}, alergia: "",
+    decoradoEstilo: null, imagenImpresa: null,
+    textoTorta: "", decoradoDescripcion: "", enviaraFoto: false,
+    extras: {}, prestamos: {},
   };
 }
 
 const estado = {
   pantalla: "inicio",
-  categoriaActual: null,
   carrito: [],
-  indiceEdicionCarrito: null,
-  cantidadesTemp: {},
-  tortaTemp: tortaTempVacia(),
+  tortaTemp: tortaVacia(),
+  indiceEdicion: null, // índice en el carrito que se está editando, o null si es nueva
   checkout: { nombre: "", telefono: "", fecha: "", hora: "", lugarId: null },
-  numeroOrdenActual: null,
+  numeroOrden: null,
   pedidoEnviado: false,
 };
 
-/* ============================================================
+/* ================================================================
    PERSISTENCIA EN localStorage (para no perder el avance)
-   ============================================================ */
+   ================================================================ */
 const CLAVE_ALMACENAMIENTO = "gemaPasteleriaPedido";
 function guardarEstado(){
   try{ localStorage.setItem(CLAVE_ALMACENAMIENTO, JSON.stringify(estado)); }catch(e){}
@@ -743,108 +612,199 @@ function cargarEstado(){
   }catch(e){}
 }
 
-/* ============================================================
+/* ================================================================
    UTILIDADES
-   ============================================================ */
-
-// Formatea un número como moneda en bolivianos, ej: 151 -> "Bs 151.00"
+   ================================================================ */
 function formatearBs(numero){ return "Bs " + numero.toFixed(2); }
+function generarIdCarrito(){ return "torta_" + Date.now() + "_" + Math.floor(Math.random() * 1000); }
 
-// Genera un id único simple para cada línea del carrito
-function generarIdCarrito(){ return "item_" + Date.now() + "_" + Math.floor(Math.random() * 1000); }
-
-// Evita que texto escrito por el cliente rompa los atributos/HTML donde se inserta
 function escaparHtml(texto){
   return String(texto == null ? "" : texto)
     .replace(/&/g, "&amp;").replace(/"/g, "&quot;")
     .replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
 
-// Genera el bloque de foto con respaldo automático: si la imagen no existe,
-// se elimina sola (onerror) y queda visible el ícono de línea de fondo.
-function foto(ruta, alt, icono){
-  return `<i data-lucide="${icono}"></i><img src="${ruta}" alt="${alt}" loading="lazy" onerror="this.remove()">`;
+// Bloque de foto con espacio SIEMPRE reservado: si la imagen no existe,
+// "onerror" la retira sola y queda el ícono de línea sobre fondo naranja
+// muy claro (placeholder elegante, nunca una imagen rota).
+function fotoReservada(ruta, alt, icono, clase){
+  clase = clase || "";
+  return `<div class="foto-reservada ${clase}">
+    <i data-lucide="${icono}"></i>
+    ${ruta ? `<img src="${escaparHtml(ruta)}" alt="${escaparHtml(alt)}" loading="lazy" onerror="this.remove()">` : ""}
+  </div>`;
 }
 
-// Insignia de "check" para la esquina de una opción seleccionada
+function rutaFotoSabor(idSabor){ return idSabor ? `img/sabores/${idSabor}.jpg` : ""; }
+
 function insigniaSeleccion(){ return `<span class="check-badge"><i data-lucide="check"></i></span>`; }
 
-// Precio más bajo disponible dentro de una categoría (para el "desde Bs X" del inicio)
-function precioDesdeCategoria(idCategoria){
-  if(idCategoria === "tortas"){
-    let minimo = Infinity;
-    Object.values(CONFIG.tortas.precios).forEach(porTipo => {
-      Object.values(porTipo).forEach(precio => { if(precio < minimo) minimo = precio; });
-    });
-    return minimo;
-  }
-  const productos = CONFIG.otrosProductos.filter(p => p.categoria === idCategoria);
-  return productos.length ? Math.min(...productos.map(p => p.precio)) : 0;
+function buscarSabor(id){ return CONFIG.tortaEspecial.sabores.find(s => s.id === id); }
+function buscarMolde(id){ return CONFIG.tortaEspecial.moldes.find(m => m.id === id); }
+function buscarOcasion(id){ return CONFIG.tortaEspecial.ocasiones.find(o => o.id === id); }
+function buscarLugar(id){ return CONFIG.lugaresRecojo.find(l => l.id === id); }
+
+// Todos los grupos de ajuste que aplican a una torta: los propios del
+// sabor elegido + los generales para cualquier sabor.
+function gruposAjusteDisponibles(sabor){
+  const propios = (sabor && CONFIG.tortaEspecial.ajustesPorSabor[sabor]) || [];
+  return propios.concat(CONFIG.tortaEspecial.ajustesGenerales);
 }
 
-// Muestra un mensaje flotante breve (confirmaciones de "agregado", etc.)
+// Busca a qué opción de ajuste corresponde un id ya elegido
+function buscarOpcionAjuste(idOpcion){
+  const grupos = []
+    .concat(...Object.values(CONFIG.tortaEspecial.ajustesPorSabor))
+    .concat(CONFIG.tortaEspecial.ajustesGenerales);
+  for(const grupo of grupos){
+    const opcion = grupo.opciones.find(o => o.id === idOpcion);
+    if(opcion) return opcion;
+  }
+  return null;
+}
+
+// Calcula el precio estimado de una torta y junta los conceptos que
+// quedan "a confirmar" con la pastelería (no se suman al total).
+function calcularTorta(t){
+  let total = 0;
+  const aConfirmar = [];
+  const molde = buscarMolde(t.molde);
+  if(molde) total += molde.precio;
+
+  Object.keys(t.ajustes).forEach(idOpcion => {
+    if(!t.ajustes[idOpcion]) return;
+    const opcion = buscarOpcionAjuste(idOpcion);
+    if(!opcion) return;
+    if(opcion.recargo === null) aConfirmar.push(opcion.nombre);
+    else total += opcion.recargo;
+  });
+
+  const estilo = CONFIG.tortaEspecial.estilosDecorado.find(e => e.id === t.decoradoEstilo);
+  if(estilo){
+    if(estilo.recargo === null) aConfirmar.push("Decorado " + estilo.nombre);
+    else total += estilo.recargo;
+  }
+  const imagen = CONFIG.tortaEspecial.imagenesImpresas.find(i => i.id === t.imagenImpresa);
+  if(imagen) total += imagen.recargo;
+
+  CONFIG.tortaEspecial.extras.forEach(extra => {
+    const cantidad = t.extras[extra.id] || 0;
+    total += cantidad * extra.precio;
+  });
+
+  return { total, aConfirmar };
+}
+
+// Suma de garantías de los préstamos elegidos en una torta (aparte del precio)
+function calcularGarantiaTorta(t){
+  return CONFIG.tortaEspecial.prestamos.reduce((suma, p) => suma + (t.prestamos[p.id] ? p.garantia : 0), 0);
+}
+
+function calcularTotalCarrito(){ return estado.carrito.reduce((s, t) => s + calcularTorta(t).total, 0); }
+function calcularGarantiaCarrito(){ return estado.carrito.reduce((s, t) => s + calcularGarantiaTorta(t), 0); }
+
+// Texto corto "15 personas (molde 15) - Especial Moca" para carrito/resumen
+function resumenCortoTorta(t){
+  const molde = buscarMolde(t.molde);
+  const sabor = buscarSabor(t.sabor);
+  const personas = molde ? molde.personas : "?";
+  return `${personas} personas (molde ${t.molde || "?"}) - Especial ${sabor ? sabor.nombre : ""}`;
+}
+
+function nombresAjustesElegidos(t){
+  const nombres = [];
+  Object.keys(t.ajustes).forEach(idOpcion => {
+    if(!t.ajustes[idOpcion]) return;
+    const opcion = buscarOpcionAjuste(idOpcion);
+    if(opcion) nombres.push(opcion.nombre + (opcion.recargo === null ? " (a confirmar)" : ""));
+  });
+  return nombres;
+}
+
+// Lista de líneas de detalle (ajustes, decorado, extras, préstamos) para
+// mostrar en tarjetas de resumen / carrito.
+function detalleTorta(t){
+  const lineas = [];
+  const ocasion = buscarOcasion(t.ocasion);
+  if(ocasion) lineas.push("Ocasión: " + ocasion.nombre);
+
+  const nombresAjustes = nombresAjustesElegidos(t);
+  if(nombresAjustes.length) lineas.push("Ajustes: " + nombresAjustes.join(", "));
+
+  if(t.textoTorta) lineas.push('Texto: "' + t.textoTorta + '"');
+
+  const estilo = CONFIG.tortaEspecial.estilosDecorado.find(e => e.id === t.decoradoEstilo);
+  const imagen = CONFIG.tortaEspecial.imagenesImpresas.find(i => i.id === t.imagenImpresa);
+  if(estilo || imagen){
+    let txt = "Decorado: " + (estilo ? estilo.nombre : "");
+    if(imagen) txt += " - " + imagen.nombre;
+    lineas.push(txt);
+  }
+
+  const extrasElegidos = CONFIG.tortaEspecial.extras.filter(e => t.extras[e.id] > 0);
+  if(extrasElegidos.length) lineas.push("Extras: " + extrasElegidos.map(e => `${e.nombre} x${t.extras[e.id]}`).join(", "));
+
+  const prestamosElegidos = CONFIG.tortaEspecial.prestamos.filter(p => t.prestamos[p.id]);
+  if(prestamosElegidos.length) lineas.push("Préstamos: " + prestamosElegidos.map(p => p.nombre).join(", "));
+
+  return lineas;
+}
+
+// Muestra un mensaje flotante breve
 let toastTimeout = null;
 function mostrarToast(mensaje){
   const toast = document.getElementById("toast");
   toast.textContent = mensaje;
   toast.classList.add("mostrar");
   clearTimeout(toastTimeout);
-  toastTimeout = setTimeout(() => toast.classList.remove("mostrar"), 1800);
+  toastTimeout = setTimeout(() => toast.classList.remove("mostrar"), 1900);
 }
 
-// Nombre legible de una ocasión guardada por su id
-function nombreOcasion(id){
-  const oc = CONFIG.tortas.ocasiones.find(o => o.id === id);
-  return oc ? oc.nombre : "";
-}
-
-// "Especial - Tres leches" / "Semiespecial" según corresponda
-function textoTipoYSabor(t){
-  const tipoInfo = CONFIG.tortas.tipos.find(x => x.id === t.tipo);
-  if(!tipoInfo) return "";
-  return (t.tipo === "Especial" && t.sabor) ? `${tipoInfo.nombre} - ${t.sabor}` : tipoInfo.nombre;
-}
-
-// Calcula el precio de una torta según molde, tipo, decorado y extras
-function calcularPrecioTorta(t){
-  if(!t.molde || !t.tipo) return 0;
-  let total = CONFIG.tortas.precios[t.molde][t.tipo];
-  const nivel = CONFIG.tortas.nivelesDecorado.find(n => n.id === t.decoradoNivel);
-  if(nivel && typeof nivel.recargo === "number") total += nivel.recargo;
-  CONFIG.tortas.extras.forEach(extra => { if(t.extras[extra.id]) total += extra.precio; });
-  return total;
-}
-
-// Calcula el total general del carrito
-function calcularTotalCarrito(){
-  return estado.carrito.reduce((suma, item) => suma + item.precioTotal, 0);
-}
-
-// Actualiza el monto visible en la barra inferior fija (con pequeña animación al cambiar)
-function actualizarBarraInferior(){
-  const montoEl = document.getElementById("total-monto");
-  const textoNuevo = formatearBs(calcularTotalCarrito());
-  if(montoEl.textContent !== textoNuevo){
-    montoEl.textContent = textoNuevo;
-    montoEl.classList.remove("pulso");
-    void montoEl.offsetWidth; // reinicia la animación
-    montoEl.classList.add("pulso");
-  }
-  const barra = document.getElementById("barra-inferior");
-  barra.style.display = PANTALLAS_SIN_BARRA.includes(estado.pantalla) ? "none" : "flex";
-}
-
-// Cambia de pantalla y vuelve a renderizar
-function irA(pantalla, extra){
-  if(!PANTALLAS_TORTA.includes(pantalla)) estado.indiceEdicionCarrito = null;
+/* ================================================================
+   NAVEGACIÓN
+   ================================================================ */
+function irA(pantalla){
   estado.pantalla = pantalla;
-  if(pantalla === "categoria") estado.categoriaActual = extra;
-  if(pantalla === "resumenFinal" && !estado.numeroOrdenActual) estado.numeroOrdenActual = generarNumeroOrden();
+  if(pantalla === "resumenFinal" && !estado.numeroOrden) estado.numeroOrden = generarNumeroOrden();
   window.scrollTo(0, 0);
   render();
 }
 
-// Componente reutilizable: barra de progreso genérica
+function empezarPedido(){
+  estado.tortaTemp = tortaVacia();
+  estado.indiceEdicion = null;
+  irA("ocasion");
+}
+
+function cancelarArmador(){
+  estado.tortaTemp = tortaVacia();
+  estado.indiceEdicion = null;
+  irA(estado.carrito.length ? "carrito" : "inicio");
+}
+
+// Reabre el armador con los datos de una torta ya en el carrito
+function editarTortaCarrito(indice){
+  estado.tortaTemp = JSON.parse(JSON.stringify(estado.carrito[indice]));
+  estado.indiceEdicion = indice;
+  irA("ocasion");
+}
+
+function eliminarTortaCarrito(indice){
+  estado.carrito.splice(indice, 1);
+  render();
+  mostrarToast("Torta eliminada del pedido");
+}
+
+function generarNumeroOrden(){
+  const hoy = new Date();
+  const fecha = hoy.getFullYear().toString() + String(hoy.getMonth() + 1).padStart(2, "0") + String(hoy.getDate()).padStart(2, "0");
+  const digitos = String(Math.floor(Math.random() * 1000)).padStart(3, "0");
+  return fecha + digitos;
+}
+
+/* ================================================================
+   COMPONENTES REUTILIZABLES
+   ================================================================ */
 function barraProgreso(pasos, indiceActual){
   return `<div class="progreso-pasos">${pasos.map((nombre, i) => {
     const hecho = i < indiceActual;
@@ -857,9 +817,7 @@ function barraProgreso(pasos, indiceActual){
     ${i < pasos.length - 1 ? '<span class="paso-linea"></span>' : ""}`;
   }).join("")}</div>`;
 }
-function barraProgresoCheckout(indice){ return barraProgreso(CHECKOUT_PASOS, indice); }
 
-// Componente reutilizable: fila superior con botón "Atrás" + título
 function filaVolver(titulo, destinoOnclick){
   return `
   <div class="fila-volver">
@@ -868,112 +826,148 @@ function filaVolver(titulo, destinoOnclick){
   </div>`;
 }
 
-// Componente reutilizable: botón grande "Siguiente" (deshabilitado hasta elegir algo)
 function botonSiguiente(habilitado, onclick, texto){
   texto = texto || "Siguiente";
   return `<button id="btn-siguiente" class="btn-grande" ${habilitado ? "" : "disabled"} onclick="${onclick}"><span>${texto}</span><i data-lucide="arrow-right"></i></button>`;
 }
 
-// Componente reutilizable: fila de extra con switch (torta)
-function filaExtraToggle(extra, activo, onclick){
+// Panel lateral fijo (solo visible en PC) con la foto y el resumen
+// parcial de la torta que se está armando.
+function panelLateralTorta(){
+  const t = estado.tortaTemp;
+  const sabor = buscarSabor(t.sabor);
+  const molde = buscarMolde(t.molde);
+  const ocasion = buscarOcasion(t.ocasion);
+  const { total } = calcularTorta(t);
+
+  const chips = [];
+  if(ocasion) chips.push(ocasion.nombre);
+  if(molde) chips.push(`${molde.personas} personas (molde ${molde.id})`);
+  if(sabor) chips.push(sabor.nombre);
+
   return `
-  <div class="fila-extra ${activo ? "activo" : ""}" onclick="${onclick}">
-    <div class="info-extra">
-      <span class="icono-extra"><i data-lucide="${extra.icono}"></i></span>
-      <span class="nombre-extra">${extra.nombre}</span>
+  <aside class="armador-lateral">
+    <div class="lateral-tarjeta">
+      ${fotoReservada(sabor ? rutaFotoSabor(sabor.id) : "", sabor ? sabor.nombre : "Torta especial", "cake-slice", "horizontal")}
+      <div class="lateral-info">
+        <h4>${sabor ? "Torta " + sabor.nombre : "Tu torta especial"}</h4>
+        <p class="lateral-sub">${sabor ? sabor.descripcion : "Ve eligiendo cada paso y aquí verás el resumen."}</p>
+        ${chips.length ? `<div class="lateral-chips">${chips.map(c => `<span class="lateral-chip">${escaparHtml(c)}</span>`).join("")}</div>` : ""}
+        <div class="lateral-precio"><span>ESTIMADO</span><strong>${formatearBs(total)}</strong></div>
+      </div>
     </div>
-    <div class="extra-derecha">
-      <span class="precio-extra">+ ${formatearBs(extra.precio)}</span>
-      <div class="switch ${activo ? "on" : ""}"><div class="bolita"></div></div>
-    </div>
-  </div>`;
+  </aside>`;
 }
 
-// Etiqueta de precio para un nivel de decorado
-function etiquetaDecorado(nivel){
-  if(nivel.recargo === null) return "Precio a confirmar";
-  if(nivel.recargo === 0) return "Incluido";
-  return `+ ${formatearBs(nivel.recargo)}`;
+function envolverArmador(contenidoHtml){
+  return `<div class="armador-layout">${panelLateralTorta()}<div class="armador-principal">${contenidoHtml}</div></div>`;
 }
 
-/* ============================================================
+/* ================================================================
+   VALIDEZ DE CADA PASO (para habilitar "Siguiente")
+   ================================================================ */
+function pasoValido(pantalla){
+  const t = estado.tortaTemp;
+  switch(pantalla){
+    case "ocasion":   return !!t.ocasion;
+    case "personas":  return !!t.molde;
+    case "sabor":     return !!t.sabor;
+    case "ajustes":   return true;
+    case "decorado":  return !!t.decoradoEstilo && !!t.imagenImpresa;
+    case "extras":    return true;
+    case "prestamos": return true;
+    default: return true;
+  }
+}
+
+/* ================================================================
    RENDERIZADO PRINCIPAL
-   ============================================================ */
+   ================================================================ */
 function render(){
   const contenedor = document.getElementById("app-content");
-
   switch(estado.pantalla){
     case "inicio":        contenedor.innerHTML = vistaInicio(); break;
-    case "ocasion":       contenedor.innerHTML = vistaOcasion(); break;
-    case "personas":      contenedor.innerHTML = vistaPersonas(); break;
-    case "tipoTorta":     contenedor.innerHTML = vistaTipoTorta(); break;
-    case "saborTorta":    contenedor.innerHTML = vistaSaborTorta(); break;
-    case "decorado":      contenedor.innerHTML = vistaDecorado(); break;
-    case "extrasTorta":   contenedor.innerHTML = vistaExtrasTorta(); break;
-    case "resumenTorta":  contenedor.innerHTML = vistaResumenTorta(); break;
-    case "categoria":     contenedor.innerHTML = vistaCategoria(); break;
-    case "carrito":       contenedor.innerHTML = vistaCarrito(); break;
-    case "datosCliente":  contenedor.innerHTML = vistaDatosCliente(); break;
-    case "fechaHora":      contenedor.innerHTML = vistaFechaHora(); break;
-    case "lugarRecojo":   contenedor.innerHTML = vistaLugarRecojo(); break;
-    case "resumenFinal":  contenedor.innerHTML = vistaResumenFinal(); break;
-    case "pedidoListo":   contenedor.innerHTML = vistaPedidoListo(); break;
-    default:              contenedor.innerHTML = vistaInicio();
+    case "ocasion":        contenedor.innerHTML = vistaOcasion(); break;
+    case "personas":       contenedor.innerHTML = vistaPersonas(); break;
+    case "sabor":           contenedor.innerHTML = vistaSabor(); break;
+    case "ajustes":         contenedor.innerHTML = vistaAjustes(); break;
+    case "decorado":        contenedor.innerHTML = vistaDecorado(); break;
+    case "extras":          contenedor.innerHTML = vistaExtras(); break;
+    case "prestamos":       contenedor.innerHTML = vistaPrestamos(); break;
+    case "resumenTorta":    contenedor.innerHTML = vistaResumenTorta(); break;
+    case "carrito":        contenedor.innerHTML = vistaCarrito(); break;
+    case "datosCliente":   contenedor.innerHTML = vistaDatosCliente(); break;
+    case "fechaHora":       contenedor.innerHTML = vistaFechaHora(); break;
+    case "lugarRecojo":    contenedor.innerHTML = vistaLugarRecojo(); break;
+    case "resumenFinal":    contenedor.innerHTML = vistaResumenFinal(); break;
+    case "pedidoListo":     contenedor.innerHTML = vistaPedidoListo(); break;
+    default:               contenedor.innerHTML = vistaInicio();
   }
-
   actualizarBarraInferior();
   if(window.lucide) window.lucide.createIcons();
   guardarEstado();
 }
 
-/* ============================================================
-   VISTA: INICIO (hero + categorías en tarjetas con foto)
-   ============================================================ */
+function actualizarBarraInferior(){
+  const barra = document.getElementById("barra-inferior");
+  const inner = document.getElementById("barra-inferior-inner");
+
+  if(PANTALLAS_SIN_BARRA.includes(estado.pantalla)){
+    barra.style.display = "none";
+    return;
+  }
+
+  if(PANTALLAS_TORTA.includes(estado.pantalla) && estado.pantalla !== "resumenTorta"){
+    barra.style.display = "flex";
+    const { total } = calcularTorta(estado.tortaTemp);
+    const habilitado = pasoValido(estado.pantalla);
+    inner.innerHTML = `
+      <div class="info-total"><span>ESTIMADO DE ESTA TORTA</span><strong id="total-monto">${formatearBs(total)}</strong></div>
+      ${botonSiguienteFijo(habilitado)}
+    `;
+  } else if(estado.pantalla === "carrito" && estado.carrito.length){
+    barra.style.display = "flex";
+    inner.innerHTML = `
+      <div class="info-total"><span>TOTAL DEL PEDIDO</span><strong id="total-monto">${formatearBs(calcularTotalCarrito())}</strong></div>
+      <button id="btn-siguiente-fijo" onclick="irA('datosCliente')"><span>Continuar</span><i data-lucide="arrow-right"></i></button>
+    `;
+  } else {
+    barra.style.display = "none";
+  }
+  if(window.lucide) window.lucide.createIcons();
+}
+
+function botonSiguienteFijo(habilitado){
+  const siguientes = { ocasion:"personas", personas:"sabor", sabor:"ajustes", ajustes:"decorado", decorado:"extras", extras:"prestamos", prestamos:"resumenTorta" };
+  const destino = siguientes[estado.pantalla];
+  return `<button id="btn-siguiente-fijo" ${habilitado ? "" : "disabled"} onclick="irA('${destino}')"><span>Siguiente</span><i data-lucide="arrow-right"></i></button>`;
+}
+
+/* ================================================================
+   PORTADA
+   ================================================================ */
 function vistaInicio(){
-  const tarjetas = CONFIG.categorias.map((cat, i) => `
-    <button class="tarjeta-categoria" onclick="seleccionarCategoria('${cat.id}')">
-      <div class="foto-respaldo">${foto(FOTOS_CATEGORIA[cat.id] || fotoDemo(i), cat.nombre, ICONOS_CATEGORIA[cat.id] || "image")}</div>
-      <div class="info-categoria">
-        <span class="nombre-categoria">${cat.nombre}</span>
-        <span class="desde-categoria">desde ${formatearBs(precioDesdeCategoria(cat.id))}</span>
-      </div>
-    </button>
-  `).join("");
+  const galeria = CONFIG.fotosGaleria.map(ruta =>
+    fotoReservada(ruta, "Tortas de " + CONFIG.nombreTienda, "cake-slice")
+  ).join("");
 
   return `
-    <section class="hero">
-      <div class="hero-foto">${foto(FOTOS_CATEGORIA.tortas, "Gema Pastelería", "cake-slice")}</div>
-      <div class="hero-panel">
-        <img class="hero-logo" src="img/logo.png" alt="Gema Pastelería" loading="lazy">
-      </div>
-    </section>
-
-    <div class="intro-categorias">
-      <h3>${CONFIG.textos.introInicioTitulo}</h3>
-      <p>${CONFIG.textos.introInicioTexto}</p>
+    <div class="portada">
+      <img class="portada-logo" src="img/logo.png" alt="${CONFIG.nombreTienda}" loading="lazy">
+      <h1>${CONFIG.textos.tituloPortada}</h1>
+      <p class="subtitulo">${CONFIG.textos.subtituloPortada}</p>
+      <button class="btn-grande btn-empezar" onclick="empezarPedido()"><span>${CONFIG.textos.botonEmpezar}</span><i data-lucide="arrow-right"></i></button>
+      <div class="galeria-portada">${galeria}</div>
     </div>
-    <div class="grid-categorias">${tarjetas}</div>
   `;
 }
 
-// Decide a qué pantalla ir según la categoría elegida desde el inicio
-function seleccionarCategoria(id){
-  if(id === "tortas"){
-    estado.tortaTemp = tortaTempVacia();
-    estado.indiceEdicionCarrito = null;
-    irA("ocasion");
-  } else {
-    estado.cantidadesTemp = {};
-    irA("categoria", id);
-  }
-}
-
-/* ============================================================
-   ARMADOR DE TORTAS — PASO 1: OCASIÓN
-   ============================================================ */
+/* ================================================================
+   PASO 1: OCASIÓN
+   ================================================================ */
 function vistaOcasion(){
   const t = estado.tortaTemp;
-  const tarjetas = CONFIG.tortas.ocasiones.map(oc => {
+  const tarjetas = CONFIG.tortaEspecial.ocasiones.map(oc => {
     const activo = t.ocasion === oc.id;
     return `
     <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirOcasion('${oc.id}')">
@@ -983,651 +977,611 @@ function vistaOcasion(){
     </button>`;
   }).join("");
 
-  return `
-    ${filaVolver("¿Para qué ocasión?", "irA('inicio')")}
-    ${barraProgreso(TORTA_PASOS, 0)}
-    <div class="seccion"><div class="grid-opciones">${tarjetas}</div></div>
-    ${botonSiguiente(!!t.ocasion, "irA('personas')")}
-  `;
+  return envolverArmador(`
+    ${barraProgreso(PASOS_TORTA, 0)}
+    ${filaVolver("¿Para qué ocasión?", "cancelarArmador()")}
+    <div class="grid-opciones">${tarjetas}</div>
+  `);
 }
 function elegirOcasion(id){ estado.tortaTemp.ocasion = id; render(); }
 
-/* ============================================================
-   ARMADOR DE TORTAS — PASO 2: PERSONAS / MOLDE
-   ============================================================ */
+/* ================================================================
+   PASO 2: PERSONAS / MOLDE
+   ================================================================ */
 function vistaPersonas(){
   const t = estado.tortaTemp;
-  const tarjetas = CONFIG.tortas.moldes.map(molde => {
-    const activo = t.molde === molde;
-    const personas = CONFIG.tortas.personasPorMolde[molde];
+  const tarjetas = CONFIG.tortaEspecial.moldes.map(m => {
+    const activo = t.molde === m.id;
     return `
-    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirMolde('${molde}')">
+    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirMolde('${m.id}')">
       ${activo ? insigniaSeleccion() : ""}
-      <span class="texto-opcion-grande">Para ${personas} personas</span>
-      <span class="subtexto-opcion">Molde N° ${molde}</span>
+      <span class="texto-opcion texto-opcion-grande">Para ${m.personas} personas</span>
+      <span class="subtexto-opcion">Molde ${m.id} &middot; ${formatearBs(m.precio)}</span>
     </button>`;
   }).join("");
 
-  return `
+  return envolverArmador(`
+    ${barraProgreso(PASOS_TORTA, 1)}
     ${filaVolver("¿Para cuántas personas?", "irA('ocasion')")}
-    ${barraProgreso(TORTA_PASOS, 1)}
-    <div class="seccion"><div class="grid-opciones">${tarjetas}</div></div>
-    ${botonSiguiente(!!t.molde, "irA('tipoTorta')")}
-  `;
+    <div class="grid-opciones">${tarjetas}</div>
+  `);
 }
-function elegirMolde(molde){ estado.tortaTemp.molde = molde; render(); }
+function elegirMolde(id){ estado.tortaTemp.molde = id; render(); }
 
-/* ============================================================
-   ARMADOR DE TORTAS — PASO 3: TIPO (y sabor si es Especial)
-   ============================================================ */
-function vistaTipoTorta(){
+/* ================================================================
+   PASO 3: SABOR
+   ================================================================ */
+function vistaSabor(){
   const t = estado.tortaTemp;
-  const tarjetas = CONFIG.tortas.tipos.map(tipo => {
-    const activo = t.tipo === tipo.id;
-    const precio = t.molde ? CONFIG.tortas.precios[t.molde][tipo.id] : null;
+  const tarjetas = CONFIG.tortaEspecial.sabores.map(s => {
+    const activo = t.sabor === s.id;
     return `
-    <button class="tarjeta-tipo opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirTipoTorta('${tipo.id}')">
+    <button class="tarjeta-sabor opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirSabor('${s.id}')">
       ${activo ? insigniaSeleccion() : ""}
-      <div class="foto-respaldo">${foto(FOTOS_TIPO_TORTA[tipo.id], tipo.nombre, ICONOS_TIPO_TORTA[tipo.id])}</div>
-      <div class="info-tipo">
-        <span class="nombre-tipo">${tipo.nombre}</span>
-        <span class="desc-tipo">${tipo.descripcion}</span>
-        ${precio !== null ? `<span class="precio-tipo">${formatearBs(precio)}</span>` : ""}
+      ${fotoReservada(rutaFotoSabor(s.id), s.nombre, "cake-slice")}
+      <div class="info-sabor">
+        <div class="nombre-sabor">${s.nombre}</div>
+        <div class="desc-sabor">${s.descripcion}</div>
       </div>
     </button>`;
   }).join("");
 
-  return `
-    ${filaVolver("Elige el tipo de torta", "irA('personas')")}
-    ${barraProgreso(TORTA_PASOS, 2)}
-    <div class="seccion"><div class="grid-tipos">${tarjetas}</div></div>
-    ${botonSiguiente(!!t.tipo, "siguienteDesdeTipo()")}
-  `;
+  return envolverArmador(`
+    ${barraProgreso(PASOS_TORTA, 2)}
+    ${filaVolver("Elige tu sabor", "irA('personas')")}
+    <div class="grid-sabores">${tarjetas}</div>
+  `);
 }
-function elegirTipoTorta(tipo){
-  estado.tortaTemp.tipo = tipo;
-  if(tipo !== "Especial") estado.tortaTemp.sabor = null;
+function elegirSabor(id){
+  const t = estado.tortaTemp;
+  if(t.sabor !== id) t.ajustes = {}; // los ajustes dependen del sabor: se reinician al cambiarlo
+  t.sabor = id;
   render();
 }
-function siguienteDesdeTipo(){
-  const t = estado.tortaTemp;
-  if(!t.tipo) return;
-  irA(t.tipo === "Especial" ? "saborTorta" : "decorado");
-}
 
-function vistaSaborTorta(){
+/* ================================================================
+   PASO 4: AJUSTES (OPCIONAL)
+   ================================================================ */
+function vistaAjustes(){
   const t = estado.tortaTemp;
-  const tarjetas = CONFIG.tortas.saboresEspecial.map((sabor, i) => {
-    const activo = t.sabor === sabor;
-    return `
-    <button class="tarjeta-sabor opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirSaborTorta('${sabor}')">
-      ${activo ? insigniaSeleccion() : ""}
-      <div class="foto-respaldo">${foto(fotoDemo(i), sabor, "sparkles")}</div>
-      <span class="nombre-sabor">${sabor}</span>
-    </button>`;
+  const grupos = gruposAjusteDisponibles(t.sabor);
+
+  const bloques = grupos.map(grupo => {
+    const pildoras = grupo.opciones.map(op => {
+      const activo = !!t.ajustes[op.id];
+      const precioTxt = op.recargo === null ? "a confirmar" : (op.recargo === 0 ? "incluido" : "+ " + formatearBs(op.recargo));
+      return `
+      <button class="pildora-ajuste ${activo ? "seleccionado" : ""}" onclick="alternarAjuste('${grupo.id}','${op.id}','${grupo.tipo}')">
+        <span>${op.nombre}</span><span class="precio-pildora">${precioTxt}</span>
+      </button>`;
+    }).join("");
+    return `<div class="grupo-ajuste"><div class="titulo-grupo">${grupo.titulo}</div><div class="pildoras-ajuste">${pildoras}</div></div>`;
   }).join("");
 
-  return `
-    ${filaVolver("Elige el sabor", "irA('tipoTorta')")}
-    ${barraProgreso(TORTA_PASOS, 2)}
-    <div class="seccion"><div class="grid-sabores">${tarjetas}</div></div>
-    ${botonSiguiente(!!t.sabor, "irA('decorado')")}
-  `;
+  return envolverArmador(`
+    ${barraProgreso(PASOS_TORTA, 3)}
+    ${filaVolver("Ajusta tu torta (opcional)", "irA('sabor')")}
+    <div class="seccion">${bloques}</div>
+    <div class="seccion">
+      <label class="etiqueta" for="campo-alergia"><i data-lucide="alert-circle"></i>¿Alguna alergia o algo que debamos saber?</label>
+      <textarea id="campo-alergia" rows="3" placeholder="Ej: alergia a frutos secos..." oninput="estado.tortaTemp.alergia=this.value">${escaparHtml(t.alergia)}</textarea>
+      <p class="ayuda-texto" style="text-align:left; margin-top:8px;">${CONFIG.textos.avisoAlergia}</p>
+    </div>
+    ${botonSiguiente(true, "irA('decorado')")}
+  `);
 }
-function elegirSaborTorta(sabor){ estado.tortaTemp.sabor = sabor; render(); }
+function alternarAjuste(idGrupo, idOpcion, tipo){
+  const t = estado.tortaTemp;
+  const grupo = gruposAjusteDisponibles(t.sabor).find(g => g.id === idGrupo);
+  if(tipo === "opciones"){
+    // Selección única dentro del grupo: apaga las demás opciones del mismo grupo
+    grupo.opciones.forEach(op => { if(op.id !== idOpcion) delete t.ajustes[op.id]; });
+    t.ajustes[idOpcion] = !t.ajustes[idOpcion];
+  } else {
+    t.ajustes[idOpcion] = !t.ajustes[idOpcion];
+  }
+  render();
+}
 
-/* ============================================================
-   ARMADOR DE TORTAS — PASO 4: DECORADO
-   ============================================================ */
+/* ================================================================
+   PASO 5: DECORADO
+   ================================================================ */
 function vistaDecorado(){
   const t = estado.tortaTemp;
-  const destinoAtras = t.tipo === "Especial" ? "saborTorta" : "tipoTorta";
-  const tarjetas = CONFIG.tortas.nivelesDecorado.map(nivel => {
-    const activo = t.decoradoNivel === nivel.id;
+  const estilos = CONFIG.tortaEspecial.estilosDecorado.map(e => {
+    const activo = t.decoradoEstilo === e.id;
+    const precioTxt = e.recargo === null ? "Precio a confirmar" : (e.recargo === 0 ? "Incluido" : "+ " + formatearBs(e.recargo));
     return `
-    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirDecoradoNivel('${nivel.id}')">
+    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirEstiloDecorado('${e.id}')">
       ${activo ? insigniaSeleccion() : ""}
-      <span class="icono-opcion"><i data-lucide="${nivel.icono}"></i></span>
-      <span class="texto-opcion">${nivel.nombre}</span>
-      <span class="subtexto-opcion">${etiquetaDecorado(nivel)}</span>
+      <span class="icono-opcion"><i data-lucide="${e.icono}"></i></span>
+      <span class="texto-opcion">${e.nombre}</span>
+      <span class="subtexto-opcion">${precioTxt}</span>
     </button>`;
   }).join("");
 
-  return `
-    ${filaVolver("¿Cómo quieres el decorado?", `irA('${destinoAtras}')`)}
-    ${barraProgreso(TORTA_PASOS, 3)}
+  const imagenes = CONFIG.tortaEspecial.imagenesImpresas.map(im => {
+    const activo = t.imagenImpresa === im.id;
+    const precioTxt = im.recargo === 0 ? "Incluido" : "+ " + formatearBs(im.recargo);
+    return `
+    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirImagenImpresa('${im.id}')">
+      ${activo ? insigniaSeleccion() : ""}
+      <span class="icono-opcion"><i data-lucide="${im.icono}"></i></span>
+      <span class="texto-opcion">${im.nombre}</span>
+      <span class="subtexto-opcion">${precioTxt}</span>
+    </button>`;
+  }).join("");
+
+  return envolverArmador(`
+    ${barraProgreso(PASOS_TORTA, 4)}
+    ${filaVolver("Decorado", "irA('ajustes')")}
+
     <div class="seccion">
-      <h3><i data-lucide="palette"></i>Nivel de decorado</h3>
-      <div class="grid-opciones">${tarjetas}</div>
+      <h3><i data-lucide="brush"></i>Estilo</h3>
+      <div class="grid-opciones">${estilos}</div>
     </div>
+
     <div class="seccion">
-      <label class="etiqueta"><i data-lucide="type"></i>Texto en la torta</label>
-      <input type="text" placeholder="Ej: Felicidades Danielita" value="${escaparHtml(t.textoTorta)}" oninput="actualizarTextoTorta(this.value)">
-      <label class="etiqueta"><i data-lucide="palette"></i>¿Cómo quieres el decorado?</label>
-      <textarea rows="3" placeholder="Escribe aquí colores, temática o detalles..." oninput="actualizarDescripcionDecorado(this.value)">${escaparHtml(t.decoradoDescripcion)}</textarea>
+      <h3><i data-lucide="image"></i>Imagen impresa</h3>
+      <div class="grid-opciones">${imagenes}</div>
+    </div>
+
+    <div class="seccion">
+      <label class="etiqueta" for="campo-texto-torta"><i data-lucide="type"></i>Texto en la torta</label>
+      <input id="campo-texto-torta" type="text" placeholder="Ej: Felicidades Danielita" value="${escaparHtml(t.textoTorta)}" oninput="estado.tortaTemp.textoTorta=this.value">
+
+      <label class="etiqueta" for="campo-descripcion-decorado"><i data-lucide="pen-line"></i>¿Cómo quieres el decorado?</label>
+      <textarea id="campo-descripcion-decorado" rows="3" placeholder="Escribe aquí colores, temática o detalles..." oninput="estado.tortaTemp.decoradoDescripcion=this.value">${escaparHtml(t.decoradoDescripcion)}</textarea>
+
       <label class="fila-checkbox">
-        <input type="checkbox" ${t.enviaraFotoReferencia ? "checked" : ""} onchange="alternarFotoReferencia(this.checked)">
+        <input type="checkbox" ${t.enviaraFoto ? "checked" : ""} onchange="estado.tortaTemp.enviaraFoto=this.checked">
         <span>Mandaré una foto de referencia por WhatsApp</span>
       </label>
     </div>
-    ${botonSiguiente(!!t.decoradoNivel, "irA('extrasTorta')")}
-  `;
-}
-function elegirDecoradoNivel(id){ estado.tortaTemp.decoradoNivel = id; render(); }
-function actualizarTextoTorta(valor){ estado.tortaTemp.textoTorta = valor; guardarEstado(); }
-function actualizarDescripcionDecorado(valor){ estado.tortaTemp.decoradoDescripcion = valor; guardarEstado(); }
-function alternarFotoReferencia(valor){ estado.tortaTemp.enviaraFotoReferencia = valor; guardarEstado(); }
 
-/* ============================================================
-   ARMADOR DE TORTAS — PASO 5: EXTRAS
-   ============================================================ */
-function vistaExtrasTorta(){
+    ${botonSiguiente(pasoValido("decorado"), "irA('extras')")}
+  `);
+}
+function elegirEstiloDecorado(id){ estado.tortaTemp.decoradoEstilo = id; render(); }
+function elegirImagenImpresa(id){ estado.tortaTemp.imagenImpresa = id; render(); }
+
+/* ================================================================
+   PASO 6: EXTRAS (OPCIONAL, con stepper +/-)
+   ================================================================ */
+function vistaExtras(){
   const t = estado.tortaTemp;
-  const filas = CONFIG.tortas.extras.map(extra => {
-    const activo = !!t.extras[extra.id];
-    return filaExtraToggle(extra, activo, `alternarExtraTorta('${extra.id}')`);
+  const filas = CONFIG.tortaEspecial.extras.map(extra => {
+    const cantidad = t.extras[extra.id] || 0;
+    return `
+    <div class="fila-extra ${cantidad > 0 ? "activo" : ""}">
+      <div class="info-extra">
+        <span class="icono-extra"><i data-lucide="${extra.icono}"></i></span>
+        <div>
+          <span class="nombre-extra">${extra.nombre}</span>
+          <span class="precio-extra">+ ${formatearBs(extra.precio)} c/u</span>
+        </div>
+      </div>
+      <div class="extra-derecha">
+        <div class="stepper">
+          <button onclick="cambiarCantidadExtra('${extra.id}', -1)" ${cantidad === 0 ? "disabled" : ""}><i data-lucide="minus"></i></button>
+          <span class="cantidad">${cantidad}</span>
+          <button onclick="cambiarCantidadExtra('${extra.id}', 1)"><i data-lucide="plus"></i></button>
+        </div>
+        <span class="precio-linea-extra">${formatearBs(cantidad * extra.precio)}</span>
+      </div>
+    </div>`;
   }).join("");
 
-  return `
-    ${filaVolver("Extras para tu torta", "irA('decorado')")}
-    ${barraProgreso(TORTA_PASOS, 4)}
+  return envolverArmador(`
+    ${barraProgreso(PASOS_TORTA, 5)}
+    ${filaVolver("Extras (opcional)", "irA('decorado')")}
+    <div class="seccion">${filas}</div>
+    ${botonSiguiente(true, "irA('prestamos')")}
+  `);
+}
+function cambiarCantidadExtra(id, delta){
+  const t = estado.tortaTemp;
+  const actual = t.extras[id] || 0;
+  t.extras[id] = Math.max(0, actual + delta);
+  render();
+}
+
+/* ================================================================
+   PASO 7: PRÉSTAMOS PARA EL DECORADO (OPCIONAL)
+   ================================================================ */
+function vistaPrestamos(){
+  const t = estado.tortaTemp;
+  const filas = CONFIG.tortaEspecial.prestamos.map(p => {
+    const activo = !!t.prestamos[p.id];
+    return `
+    <div class="fila-extra tarjeta-prestamo ${activo ? "activo" : ""}" onclick="alternarPrestamo('${p.id}')">
+      ${fotoReservada("", p.nombre, "gift")}
+      <div class="info-prestamo">
+        <span class="nombre-extra">${p.nombre}</span>
+        <span class="garantia-txt">Garantía: ${formatearBs(p.garantia)} (se devuelve)</span>
+      </div>
+      <div class="extra-derecha"><div class="switch ${activo ? "on" : ""}"><div class="bolita"></div></div></div>
+    </div>`;
+  }).join("");
+
+  return envolverArmador(`
+    ${barraProgreso(PASOS_TORTA, 6)}
+    ${filaVolver("Préstamos para el decorado (opcional)", "irA('extras')")}
+    <div class="nota-prestamos"><i data-lucide="info"></i><p>${CONFIG.textos.explicacionPrestamos}</p></div>
     <div class="seccion">${filas}</div>
     ${botonSiguiente(true, "irA('resumenTorta')")}
-  `;
+  `);
 }
-function alternarExtraTorta(id){ estado.tortaTemp.extras[id] = !estado.tortaTemp.extras[id]; render(); }
+function alternarPrestamo(id){ estado.tortaTemp.prestamos[id] = !estado.tortaTemp.prestamos[id]; render(); }
 
-/* ============================================================
-   ARMADOR DE TORTAS — PASO 6: RESUMEN Y AGREGAR AL CARRITO
-   ============================================================ */
+/* ================================================================
+   PASO 8: RESUMEN DE LA TORTA
+   ================================================================ */
 function vistaResumenTorta(){
   const t = estado.tortaTemp;
-  const editando = estado.indiceEdicionCarrito !== null;
-  const personas = CONFIG.tortas.personasPorMolde[t.molde];
-  const nivel = CONFIG.tortas.nivelesDecorado.find(n => n.id === t.decoradoNivel);
-  const extrasElegidos = CONFIG.tortas.extras.filter(e => t.extras[e.id]);
-  const precioFinal = calcularPrecioTorta(t);
+  const sabor = buscarSabor(t.sabor);
+  const { total, aConfirmar } = calcularTorta(t);
+  const garantia = calcularGarantiaTorta(t);
+  const lineas = detalleTorta(t);
+  const editando = estado.indiceEdicion !== null;
 
-  return `
-    ${filaVolver("Resumen de tu torta", "irA('extrasTorta')")}
-    ${barraProgreso(TORTA_PASOS, 5)}
-    <div class="seccion tarjeta-resumen">
-      <div class="foto-respaldo foto-resumen">${foto(FOTOS_TIPO_TORTA[t.tipo], "Torta", ICONOS_TIPO_TORTA[t.tipo])}</div>
-      <div class="filas-resumen">
-        <div class="fila-resumen"><span>Ocasión</span><strong>${nombreOcasion(t.ocasion)}</strong></div>
-        <div class="fila-resumen"><span>Tamaño</span><strong>${personas} personas (molde ${t.molde})</strong></div>
-        <div class="fila-resumen"><span>Tipo</span><strong>${textoTipoYSabor(t)}</strong></div>
-        ${t.textoTorta.trim() ? `<div class="fila-resumen"><span>Texto en la torta</span><strong>${escaparHtml(t.textoTorta.trim())}</strong></div>` : ""}
-        <div class="fila-resumen"><span>Decorado</span><strong>${nivel.nombre}${t.decoradoDescripcion.trim() ? ` - ${escaparHtml(t.decoradoDescripcion.trim())}` : ""}</strong></div>
-        ${t.enviaraFotoReferencia ? `<div class="fila-resumen"><span>Foto de referencia</span><strong>La enviarás por WhatsApp</strong></div>` : ""}
-        <div class="fila-resumen"><span>Extras</span><strong>${extrasElegidos.length ? extrasElegidos.map(e => e.nombre).join(", ") : "Ninguno"}</strong></div>
+  return envolverArmador(`
+    ${barraProgreso(PASOS_TORTA, 7)}
+    ${filaVolver("Resumen de tu torta", "irA('prestamos')")}
+
+    <div class="seccion">
+      <div class="tarjeta-resumen" onclick="irA('sabor')">
+        ${fotoReservada(sabor ? rutaFotoSabor(sabor.id) : "", sabor ? sabor.nombre : "Torta", "cake-slice")}
+        <div class="filas-resumen">
+          <div class="bloque-resumen-item">
+            <h4>${resumenCortoTorta(t)}</h4>
+            ${lineas.map(l => `<p>${escaparHtml(l)}</p>`).join("")}
+          </div>
+        </div>
       </div>
+      <p class="pie-tocar-editar"><i data-lucide="pencil"></i>Toca cualquier paso de la barra de arriba para editarlo</p>
     </div>
-    ${nivel.recargo === null ? `<p class="aviso-precio"><i data-lucide="info"></i>El precio del decorado temático lo confirma la pastelería.</p>` : ""}
-    <button class="btn-grande btn-total" onclick="agregarTortaAlCarrito()">
-      <span class="btn-total-label"><i data-lucide="${editando ? "save" : "shopping-cart"}"></i>${editando ? "Guardar cambios" : "Agregar al carrito"}</span>
-      <span class="btn-total-monto">${formatearBs(precioFinal)}</span>
+
+    <div class="caja-precio"><span>PRECIO ESTIMADO</span><strong>${formatearBs(total)}</strong></div>
+    ${aConfirmar.length ? `<div class="aviso-precio"><i data-lucide="info"></i><span>A confirmar con la pastelería: ${aConfirmar.join(", ")}.</span></div>` : ""}
+    ${garantia > 0 ? `<div class="aviso-precio"><i data-lucide="shield-check"></i><span>Garantía de préstamos aparte (se devuelve): ${formatearBs(garantia)}.</span></div>` : ""}
+
+    <button class="btn-grande btn-total" onclick="agregarAlPedido()">
+      <span class="btn-total-label"><i data-lucide="${editando ? "save" : "plus"}"></i>${editando ? "Guardar cambios" : "Agregar al pedido"}</span>
+      <span class="btn-total-monto">${formatearBs(total)}</span>
     </button>
-  `;
+  `);
 }
 
-// Arma la descripción legible de una torta (para el carrito y el resumen final)
-function describirTorta(t){
-  const personas = CONFIG.tortas.personasPorMolde[t.molde];
-  const nivel = CONFIG.tortas.nivelesDecorado.find(n => n.id === t.decoradoNivel);
-  const partes = [
-    `${nombreOcasion(t.ocasion)} · ${personas} personas (molde ${t.molde})`,
-    textoTipoYSabor(t),
-  ];
-  if(t.textoTorta.trim()) partes.push(`Texto: "${escaparHtml(t.textoTorta.trim())}"`);
-  partes.push(`Decorado: ${nivel.nombre}${t.decoradoDescripcion.trim() ? ` - ${escaparHtml(t.decoradoDescripcion.trim())}` : ""}`);
-  const extrasElegidos = CONFIG.tortas.extras.filter(e => t.extras[e.id]).map(e => e.nombre);
-  if(extrasElegidos.length) partes.push(`Extras: ${extrasElegidos.join(", ")}`);
-  return partes.join("\n");
-}
-
-// Agrega (o guarda edición de) la torta armada al carrito
-function agregarTortaAlCarrito(){
-  const t = estado.tortaTemp;
-  const precio = calcularPrecioTorta(t);
-  const item = {
-    idCarrito: estado.indiceEdicionCarrito !== null
-      ? estado.carrito[estado.indiceEdicionCarrito].idCarrito
-      : generarIdCarrito(),
-    tipoItem: "torta",
-    nombre: "Torta " + textoTipoYSabor(t),
-    foto: FOTOS_TIPO_TORTA[t.tipo],
-    icono: ICONOS_TIPO_TORTA[t.tipo],
-    detalle: describirTorta(t),
-    cantidad: 1,
-    precioUnitario: precio,
-    precioTotal: precio,
-    datosTorta: JSON.parse(JSON.stringify(t)),
-  };
-
-  if(estado.indiceEdicionCarrito !== null){
-    estado.carrito[estado.indiceEdicionCarrito] = item;
-    mostrarToast("Torta actualizada en el carrito");
+function agregarAlPedido(){
+  const t = JSON.parse(JSON.stringify(estado.tortaTemp));
+  if(estado.indiceEdicion !== null){
+    estado.carrito[estado.indiceEdicion] = t;
   } else {
-    estado.carrito.push(item);
-    mostrarToast("Torta agregada al carrito");
+    t.id = generarIdCarrito();
+    estado.carrito.push(t);
   }
+  estado.tortaTemp = tortaVacia();
+  estado.indiceEdicion = null;
   irA("carrito");
+  mostrarToast("Torta agregada al pedido");
 }
 
-/* ============================================================
-   VISTA: CATEGORÍA DE PRODUCTOS SIMPLES (pays, brazos, masitas...)
-   ============================================================ */
-function vistaCategoria(){
-  const cat = CONFIG.categorias.find(c => c.id === estado.categoriaActual);
-  const productos = CONFIG.otrosProductos.filter(p => p.categoria === estado.categoriaActual);
-  const fotoCategoria = FOTOS_CATEGORIA[cat.id] || fotoDemo(0);
-
-  const filasProductos = productos.map(prod => {
-    const cantidad = estado.cantidadesTemp[prod.id] || 0;
-    return `
-      <div class="tarjeta-producto ${cantidad > 0 ? "activo" : ""}">
-        <div class="foto-respaldo">${foto(fotoCategoria, prod.nombre, ICONOS_CATEGORIA[cat.id] || "image")}</div>
-        <div class="info-producto">
-          <h4>${prod.nombre}</h4>
-          <div class="precio-unit">${formatearBs(prod.precio)} ${prod.unidad ? prod.unidad : "c/u"}</div>
-        </div>
-        <div class="stepper">
-          <button onclick="cambiarCantidadTemp('${prod.id}', -1)" ${cantidad <= 0 ? "disabled" : ""}><i data-lucide="minus"></i></button>
-          <span class="cantidad">${cantidad}</span>
-          <button onclick="cambiarCantidadTemp('${prod.id}', 1)"><i data-lucide="plus"></i></button>
-        </div>
-      </div>
-    `;
-  }).join("");
-
-  const totalParcial = productos.reduce((suma, prod) => {
-    const cantidad = estado.cantidadesTemp[prod.id] || 0;
-    return suma + (cantidad * prod.precio);
-  }, 0);
-  const hayAlgoSeleccionado = productos.some(p => (estado.cantidadesTemp[p.id] || 0) > 0);
-
-  return `
-    ${filaVolver(cat.nombre, "irA('inicio')")}
-    <div class="lista-productos">${filasProductos}</div>
-    <button class="btn-grande btn-total" ${hayAlgoSeleccionado ? "" : "disabled"} onclick="agregarProductosDeCategoria()">
-      <span class="btn-total-label"><i data-lucide="shopping-cart"></i>Agregar al carrito</span>
-      <span class="btn-total-monto">${formatearBs(totalParcial)}</span>
-    </button>
-  `;
-}
-
-function cambiarCantidadTemp(idProducto, delta){
-  const actual = estado.cantidadesTemp[idProducto] || 0;
-  estado.cantidadesTemp[idProducto] = Math.max(0, actual + delta);
-  render();
-}
-
-// Agrega todos los productos con cantidad > 0 de la categoría actual como líneas separadas del carrito
-function agregarProductosDeCategoria(){
-  const productos = CONFIG.otrosProductos.filter(p => p.categoria === estado.categoriaActual);
-  let algoAgregado = false;
-
-  productos.forEach(prod => {
-    const cantidad = estado.cantidadesTemp[prod.id] || 0;
-    if(cantidad > 0){
-      estado.carrito.push({
-        idCarrito: generarIdCarrito(),
-        tipoItem: "simple",
-        idProducto: prod.id,
-        nombre: prod.nombre,
-        foto: FOTOS_CATEGORIA[prod.categoria],
-        icono: ICONOS_CATEGORIA[prod.categoria] || "image",
-        detalle: `${formatearBs(prod.precio)} ${prod.unidad ? prod.unidad : "c/u"}`,
-        cantidad: cantidad,
-        precioUnitario: prod.precio,
-        precioTotal: prod.precio * cantidad,
-      });
-      algoAgregado = true;
-    }
-  });
-
-  if(algoAgregado){
-    estado.cantidadesTemp = {};
-    mostrarToast("Agregado al carrito");
-    irA("carrito");
-  }
-}
-
-/* ============================================================
-   VISTA: CARRITO
-   ============================================================ */
+/* ================================================================
+   CARRITO
+   ================================================================ */
 function vistaCarrito(){
-  if(estado.carrito.length === 0){
+  if(!estado.carrito.length){
     return `
-      ${filaVolver("Tu carrito", "irA('inicio')")}
-      <div class="carrito-vacio">
-        <i data-lucide="shopping-bag"></i>
-        <p>${CONFIG.textos.carritoVacioTitulo}<br>${CONFIG.textos.carritoVacioTexto}</p>
-      </div>
-      <button class="btn-grande" onclick="irA('inicio')"><i data-lucide="arrow-left"></i>Ver categorías</button>
-    `;
+    ${filaVolver("Tu pedido", "irA('inicio')")}
+    <div class="carrito-vacio">
+      <i data-lucide="shopping-cart"></i>
+      <h3>${CONFIG.textos.carritoVacioTitulo}</h3>
+      <p>${CONFIG.textos.carritoVacioTexto}</p>
+      <button class="btn-grande" style="max-width:320px;margin:0 auto;" onclick="empezarPedido()"><span>Armar una torta</span><i data-lucide="arrow-right"></i></button>
+    </div>`;
   }
 
-  const filas = estado.carrito.map((item, index) => `
+  const items = estado.carrito.map((t, i) => {
+    const sabor = buscarSabor(t.sabor);
+    const { total } = calcularTorta(t);
+    const lineas = detalleTorta(t);
+    return `
     <div class="item-carrito">
       <div class="fila-top">
-        <div class="foto-respaldo foto-carrito">${foto(item.foto || fotoDemo(0), item.nombre, item.icono || "image")}</div>
+        ${fotoReservada(sabor ? rutaFotoSabor(sabor.id) : "", sabor ? sabor.nombre : "Torta", "cake-slice")}
         <div class="info-carrito-texto">
-          <h4>${item.nombre} ${item.tipoItem === "simple" ? `× ${item.cantidad}` : ""}</h4>
-          <div class="detalle-item">${item.detalle.replace(/\n/g, "<br>")}</div>
+          <h4>${resumenCortoTorta(t)}</h4>
+          <div class="detalle-item">${lineas.map(escaparHtml).join("<br>")}</div>
         </div>
-        <div class="precio-item">${formatearBs(item.precioTotal)}</div>
+        <span class="precio-item">${formatearBs(total)}</span>
       </div>
       <div class="fila-acciones">
-        <div class="stepper">
-          <button onclick="cambiarCantidadCarrito(${index}, -1)"><i data-lucide="minus"></i></button>
-          <span class="cantidad">${item.cantidad}</span>
-          <button onclick="cambiarCantidadCarrito(${index}, 1)"><i data-lucide="plus"></i></button>
-        </div>
         <div class="botones-mini">
-          ${item.tipoItem === "torta" ? `<button class="btn-mini" onclick="editarTortaDelCarrito(${index})"><i data-lucide="pencil"></i>Editar</button>` : ""}
-          <button class="btn-mini eliminar" onclick="eliminarDelCarrito(${index})"><i data-lucide="trash-2"></i>Eliminar</button>
+          <button class="btn-mini" onclick="editarTortaCarrito(${i})"><i data-lucide="pencil"></i>Editar</button>
+          <button class="btn-mini eliminar" onclick="eliminarTortaCarrito(${i})"><i data-lucide="trash-2"></i>Eliminar</button>
         </div>
       </div>
-    </div>
-  `).join("");
+    </div>`;
+  }).join("");
 
   return `
-    ${filaVolver("Tu carrito", "irA('inicio')")}
-    ${filas}
-    <div class="resumen-total">
-      <span>Total del pedido</span>
-      <strong>${formatearBs(calcularTotalCarrito())}</strong>
-    </div>
-    <button class="btn-grande" onclick="irA('datosCliente')"><i data-lucide="check"></i>Finalizar pedido</button>
-    <button class="btn-secundario" onclick="irA('inicio')"><i data-lucide="plus"></i>Seguir comprando</button>
+    ${filaVolver("Tu pedido", "irA('inicio')")}
+    <div class="lista-productos">${items}</div>
+    <div class="resumen-total"><span>Total</span><strong>${formatearBs(calcularTotalCarrito())}</strong></div>
+    <button class="btn-secundario" onclick="empezarPedido()"><i data-lucide="plus"></i>Agregar otra torta</button>
   `;
 }
 
-// Cambia cantidad directamente desde el carrito (recalcula el total de la línea)
-function cambiarCantidadCarrito(index, delta){
-  const item = estado.carrito[index];
-  const nuevaCantidad = item.cantidad + delta;
-  if(nuevaCantidad <= 0){ eliminarDelCarrito(index); return; }
-  item.cantidad = nuevaCantidad;
-  item.precioTotal = item.precioUnitario * item.cantidad;
-  render();
-}
-
-function eliminarDelCarrito(index){
-  estado.carrito.splice(index, 1);
-  mostrarToast("Producto eliminado");
-  render();
-}
-
-// Reabre el armador de tortas cargado con los datos de esa línea del carrito
-function editarTortaDelCarrito(index){
-  const item = estado.carrito[index];
-  estado.tortaTemp = JSON.parse(JSON.stringify(item.datosTorta));
-  estado.indiceEdicionCarrito = index;
-  irA("resumenTorta");
-}
-
-/* ============================================================
-   UTILIDADES DE FECHA (anticipación mínima y formato en español)
-   ============================================================ */
-const DIAS_SEMANA = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
-const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
-
-// Fecha/hora más temprana permitida según CONFIG.anticipacionMinimaHoras
-function fechaHoraMinima(){
-  const limite = new Date();
-  limite.setHours(limite.getHours() + CONFIG.anticipacionMinimaHoras);
-  return limite;
-}
-// Valor para el atributo "min" del <input type="date">
-function fechaMinimaInputStr(){
-  const l = fechaHoraMinima();
-  const yyyy = l.getFullYear(), mm = String(l.getMonth() + 1).padStart(2, "0"), dd = String(l.getDate()).padStart(2, "0");
-  return `${yyyy}-${mm}-${dd}`;
-}
-// true si la fecha+hora elegidas cumplen la anticipación mínima
-function fechaHoraEsValida(fechaStr, horaStr){
-  if(!fechaStr || !horaStr) return false;
-  const elegida = new Date(`${fechaStr}T${horaStr}`);
-  if(isNaN(elegida.getTime())) return false;
-  return elegida.getTime() >= fechaHoraMinima().getTime();
-}
-// "miércoles, 24 de diciembre de 2026"
-function formatearFechaLarga(fechaStr){
-  const [y, m, d] = fechaStr.split("-").map(Number);
-  const fecha = new Date(y, m - 1, d);
-  return `${DIAS_SEMANA[fecha.getDay()]}, ${d} de ${MESES[m - 1]} de ${y}`;
-}
-// Número de orden: fecha compacta + 3 dígitos
-function generarNumeroOrden(){
-  const hoy = new Date();
-  const yyyy = hoy.getFullYear(), mm = String(hoy.getMonth() + 1).padStart(2, "0"), dd = String(hoy.getDate()).padStart(2, "0");
-  const tresDigitos = String(Math.floor(Math.random() * 900) + 100);
-  return `${yyyy}${mm}${dd}-${tresDigitos}`;
-}
-
-/* ============================================================
-   FINALIZAR PEDIDO — PASO 1: DATOS DEL CLIENTE
-   ============================================================ */
+/* ================================================================
+   CHECKOUT — PASO 1: DATOS DEL CLIENTE
+   ================================================================ */
 function vistaDatosCliente(){
   const c = estado.checkout;
-  const puedeSeguir = !!(c.nombre.trim() && c.telefono.trim());
+  const valido = c.nombre.trim().length > 0 && c.telefono.trim().length >= 6;
   return `
+    ${barraProgreso(PASOS_CHECKOUT, 0)}
     ${filaVolver("Tus datos", "irA('carrito')")}
-    ${barraProgresoCheckout(0)}
     <div class="seccion">
-      <label class="etiqueta"><i data-lucide="user"></i>Nombre completo</label>
-      <input type="text" placeholder="Ej: María Pérez" value="${escaparHtml(c.nombre)}" oninput="actualizarCheckout('nombre', this.value); actualizarValidezDatosCliente();">
-      <label class="etiqueta"><i data-lucide="phone"></i>Número de teléfono</label>
-      <input type="tel" placeholder="Ej: 70012345" value="${escaparHtml(c.telefono)}" oninput="actualizarCheckout('telefono', this.value); actualizarValidezDatosCliente();">
+      <label class="etiqueta" for="campo-nombre"><i data-lucide="user"></i>Nombre</label>
+      <input id="campo-nombre" type="text" placeholder="Tu nombre completo" value="${escaparHtml(c.nombre)}" oninput="actualizarDatosCliente()">
+
+      <label class="etiqueta" for="campo-telefono"><i data-lucide="phone"></i>Teléfono</label>
+      <input id="campo-telefono" type="tel" placeholder="Ej: 70012345" value="${escaparHtml(c.telefono)}" oninput="actualizarDatosCliente()">
     </div>
-    ${botonSiguiente(puedeSeguir, "irA('fechaHora')")}
+    ${botonSiguiente(valido, "irA('fechaHora')")}
   `;
 }
-function actualizarCheckout(campo, valor){ estado.checkout[campo] = valor; guardarEstado(); }
-function actualizarValidezDatosCliente(){
+// Actualiza nombre/teléfono y habilita "Siguiente" SIN volver a dibujar
+// toda la pantalla (eso perdería el foco del campo en cada letra escrita).
+function actualizarDatosCliente(){
   const c = estado.checkout;
+  c.nombre = document.getElementById("campo-nombre").value;
+  c.telefono = document.getElementById("campo-telefono").value;
   const btn = document.getElementById("btn-siguiente");
-  if(btn) btn.disabled = !(c.nombre.trim() && c.telefono.trim());
+  if(btn) btn.disabled = !(c.nombre.trim().length > 0 && c.telefono.trim().length >= 6);
+  guardarEstado();
 }
 
-/* ============================================================
-   FINALIZAR PEDIDO — PASO 2: FECHA Y HORA
-   ============================================================ */
+/* ================================================================
+   CHECKOUT — PASO 2: FECHA Y HORA
+   ================================================================ */
+function minimoFechaHora(){ return new Date(Date.now() + CONFIG.anticipacionMinimaHoras * 3600000); }
+function fechaMinimaInput(){ return minimoFechaHora().toISOString().slice(0, 10); }
+
+function fechaHoraValida(fecha, hora){
+  if(!fecha || !hora) return false;
+  const elegido = new Date(fecha + "T" + hora);
+  if(isNaN(elegido.getTime())) return false;
+  return elegido.getTime() >= minimoFechaHora().getTime();
+}
+
 function vistaFechaHora(){
   const c = estado.checkout;
-  const valido = fechaHoraEsValida(c.fecha, c.hora);
-  const puedeSeguir = !!(c.fecha && c.hora && valido);
+  const valido = fechaHoraValida(c.fecha, c.hora);
+  const muestraError = c.fecha && c.hora && !valido;
+
   return `
+    ${barraProgreso(PASOS_CHECKOUT, 1)}
     ${filaVolver("¿Cuándo lo necesitas?", "irA('datosCliente')")}
-    ${barraProgresoCheckout(1)}
     <div class="seccion">
-      <label class="etiqueta"><i data-lucide="calendar"></i>Fecha de entrega</label>
-      <input type="date" min="${fechaMinimaInputStr()}" value="${c.fecha}" oninput="actualizarFechaHora('fecha', this.value)">
-      <label class="etiqueta"><i data-lucide="clock"></i>Hora de entrega</label>
-      <input type="time" value="${c.hora}" oninput="actualizarFechaHora('hora', this.value)">
-      <p id="aviso-anticipacion" class="aviso-error" style="display:${(c.fecha && c.hora && !valido) ? "flex" : "none"}">
-        <i data-lucide="alert-circle"></i>Elige una fecha y hora con al menos ${CONFIG.anticipacionMinimaHoras} horas de anticipación.
-      </p>
+      <label class="etiqueta" for="campo-fecha"><i data-lucide="calendar"></i>Fecha de entrega</label>
+      <input id="campo-fecha" type="date" min="${fechaMinimaInput()}" value="${escaparHtml(c.fecha)}" oninput="actualizarFechaHoraCheckout()">
+
+      <label class="etiqueta" for="campo-hora"><i data-lucide="clock"></i>Hora de entrega</label>
+      <input id="campo-hora" type="time" value="${escaparHtml(c.hora)}" oninput="actualizarFechaHoraCheckout()">
+
+      <div id="aviso-anticipacion">${muestraError ? avisoAnticipacion() : ""}</div>
     </div>
-    ${botonSiguiente(puedeSeguir, "irA('lugarRecojo')")}
+    ${botonSiguiente(valido, "irA('lugarRecojo')")}
   `;
 }
-function actualizarFechaHora(campo, valor){
-  estado.checkout[campo] = valor;
-  guardarEstado();
+function avisoAnticipacion(){
+  return `<div class="aviso-error"><i data-lucide="alert-triangle"></i><span>Necesitamos al menos ${CONFIG.anticipacionMinimaHoras} horas de anticipación. Elige una fecha u hora más adelante.</span></div>`;
+}
+// Igual que actualizarDatosCliente(): actualiza estado y habilita
+// "Siguiente" / el aviso de error SIN volver a dibujar toda la pantalla.
+function actualizarFechaHoraCheckout(){
   const c = estado.checkout;
-  const valido = fechaHoraEsValida(c.fecha, c.hora);
-  const aviso = document.getElementById("aviso-anticipacion");
-  if(aviso) aviso.style.display = (c.fecha && c.hora && !valido) ? "flex" : "none";
+  c.fecha = document.getElementById("campo-fecha").value;
+  c.hora = document.getElementById("campo-hora").value;
+  const valido = fechaHoraValida(c.fecha, c.hora);
+  const muestraError = c.fecha && c.hora && !valido;
   const btn = document.getElementById("btn-siguiente");
-  if(btn) btn.disabled = !(c.fecha && c.hora && valido);
+  if(btn) btn.disabled = !valido;
+  const aviso = document.getElementById("aviso-anticipacion");
+  if(aviso){ aviso.innerHTML = muestraError ? avisoAnticipacion() : ""; if(window.lucide) window.lucide.createIcons(); }
+  guardarEstado();
 }
 
-/* ============================================================
-   FINALIZAR PEDIDO — PASO 3: LUGAR DE RECOJO
-   ============================================================ */
+/* ================================================================
+   CHECKOUT — PASO 3: LUGAR DE RECOJO
+   ================================================================ */
 function vistaLugarRecojo(){
   const c = estado.checkout;
-  const tarjetas = CONFIG.lugaresRecojo.map(lugar => {
-    const activo = c.lugarId === lugar.id;
+  const tarjetas = CONFIG.lugaresRecojo.map(l => {
+    const activo = c.lugarId === l.id;
     return `
-    <button class="opcion-texto opcion-lugar opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirLugar('${lugar.id}')">
+    <button class="opcion-texto opcion-lugar opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirLugar('${l.id}')">
       ${activo ? insigniaSeleccion() : ""}
-      <span class="icono-opcion"><i data-lucide="map-pin"></i></span>
-      <span class="texto-opcion">${lugar.nombre}</span>
-      <span class="subtexto-opcion">${lugar.direccion}</span>
+      <span class="texto-opcion">${l.nombre}</span>
+      <span class="subtexto-opcion">${l.direccion}</span>
     </button>`;
   }).join("");
 
   return `
+    ${barraProgreso(PASOS_CHECKOUT, 2)}
     ${filaVolver("¿Dónde lo recoges?", "irA('fechaHora')")}
-    ${barraProgresoCheckout(2)}
-    <div class="seccion"><div class="grid-opciones grid-opciones-lugar">${tarjetas}</div></div>
+    <div class="grid-opciones grid-opciones-lugar">${tarjetas}</div>
     ${botonSiguiente(!!c.lugarId, "irA('resumenFinal')")}
   `;
 }
 function elegirLugar(id){ estado.checkout.lugarId = id; render(); }
 
-/* ============================================================
-   FINALIZAR PEDIDO — PASO 4: RESUMEN FINAL + ENVÍO POR WHATSAPP
-   ============================================================ */
+/* ================================================================
+   CHECKOUT — PASO 4: RESUMEN FINAL (orden de trabajo)
+   ================================================================ */
 function vistaResumenFinal(){
-  const c = estado.checkout;
-  const lugar = CONFIG.lugaresRecojo.find(l => l.id === c.lugarId);
   const total = calcularTotalCarrito();
   const aCuenta = total * CONFIG.porcentajeACuenta;
   const saldo = total - aCuenta;
-  const tortas = estado.carrito.filter(i => i.tipoItem === "torta");
-  const otros = estado.carrito.filter(i => i.tipoItem !== "torta");
-
-  const bloquesTorta = tortas.map(item => `
-    <div class="bloque-resumen-item">
-      <h4>${item.nombre}</h4>
-      <p>${item.detalle.replace(/\n/g, "<br>")}</p>
-    </div>`).join("");
-
-  const bloqueOtros = otros.length ? `
-    <div class="bloque-resumen-item">
-      <h4>Otros productos</h4>
-      <p>${otros.map(o => `${o.nombre} × ${o.cantidad} — ${formatearBs(o.precioTotal)}`).join("<br>")}</p>
-    </div>` : "";
+  const garantia = calcularGarantiaCarrito();
+  const lugar = buscarLugar(estado.checkout.lugarId);
 
   return `
+    ${barraProgreso(PASOS_CHECKOUT, 3)}
     ${filaVolver("Resumen de tu pedido", "irA('lugarRecojo')")}
-    ${barraProgresoCheckout(3)}
 
     <div class="seccion">
-      <div class="fila-resumen"><span>Orden</span><strong>N° ${estado.numeroOrdenActual}</strong></div>
-      <div class="fila-resumen"><span>Cliente</span><strong>${escaparHtml(c.nombre)}</strong></div>
-      <div class="fila-resumen"><span>Teléfono</span><strong>${escaparHtml(c.telefono)}</strong></div>
-      <div class="fila-resumen"><span>Para el día</span><strong>${formatearFechaLarga(c.fecha)} a hrs: ${c.hora}</strong></div>
-      <div class="fila-resumen"><span>Lugar de entrega</span><strong>${lugar.nombre} — ${lugar.direccion}</strong></div>
+      <h3><i data-lucide="receipt"></i>Orden de trabajo N° ${estado.numeroOrden}</h3>
+      <div class="fila-resumen"><span>Cliente</span><strong>${escaparHtml(estado.checkout.nombre)}</strong></div>
+      <div class="fila-resumen"><span>Teléfono</span><strong>${escaparHtml(estado.checkout.telefono)}</strong></div>
+      <div class="fila-resumen"><span>Entrega</span><strong>${formatearFechaLarga(estado.checkout.fecha)} &middot; ${escaparHtml(estado.checkout.hora)}</strong></div>
+      <div class="fila-resumen"><span>Lugar</span><strong>${lugar ? escaparHtml(lugar.nombre) : ""}</strong></div>
     </div>
 
-    <div class="seccion">${bloquesTorta}${bloqueOtros}</div>
+    <div class="seccion">
+      <h3><i data-lucide="cake-slice"></i>Tortas (${estado.carrito.length})</h3>
+      ${estado.carrito.map(t => `<div class="fila-resumen"><span>${escaparHtml(resumenCortoTorta(t))}</span><strong>${formatearBs(calcularTorta(t).total)}</strong></div>`).join("")}
+    </div>
 
     <div class="seccion">
       <div class="fila-resumen"><span>Total estimado</span><strong>${formatearBs(total)}</strong></div>
-      <div class="fila-resumen"><span>A cuenta (${Math.round(CONFIG.porcentajeACuenta * 100)}%)</span><strong>${formatearBs(aCuenta)}</strong></div>
-      <div class="fila-resumen destacado"><span>Saldo a pagar al recoger</span><strong>${formatearBs(saldo)}</strong></div>
+      <div class="fila-resumen destacado"><span>A cuenta (${Math.round(CONFIG.porcentajeACuenta * 100)}%)</span><strong>${formatearBs(aCuenta)}</strong></div>
+      <div class="fila-resumen"><span>Saldo a pagar al recoger</span><strong>${formatearBs(saldo)}</strong></div>
+      ${garantia > 0 ? `<div class="fila-resumen garantia"><span>Garantía de préstamos (aparte, se devuelve)</span><strong>${formatearBs(garantia)}</strong></div>` : ""}
+      <div class="aviso-precio"><i data-lucide="info"></i><span>${CONFIG.textos.avisoPrecioFinal}</span></div>
     </div>
 
-    <p class="aviso-precio"><i data-lucide="info"></i>${CONFIG.textos.avisoPrecioFinal}</p>
+    ${bloqueQr()}
 
-    <div class="bloque-qr" id="bloque-qr">
-      <img src="img/qr.png" alt="Código QR para pagar el adelanto" onerror="document.getElementById('bloque-qr').style.display='none'">
-      <p>${CONFIG.textos.textoQr}</p>
-    </div>
-
-    <button class="btn-grande btn-whatsapp" onclick="enviarPedidoPorWhatsapp()">
-      <i data-lucide="send"></i>Enviar pedido por WhatsApp
-    </button>
+    <button class="btn-grande btn-whatsapp" onclick="enviarPedidoWhatsapp()"><i data-lucide="send"></i><span>Enviar pedido por WhatsApp</span></button>
   `;
 }
 
-// Construye el texto de la "orden de trabajo" para WhatsApp
-function generarMensajePedido(){
+function bloqueQr(){
+  // Si img/qr.png no existe, "onerror" retira toda la tarjeta: no se
+  // muestra nada (ni imagen rota ni texto suelto).
+  return `
+  <div class="bloque-qr" id="bloque-qr">
+    <img src="img/qr.png" alt="QR de pago" loading="lazy" onerror="document.getElementById('bloque-qr').remove()">
+    <p>${CONFIG.textos.textoQr}</p>
+  </div>`;
+}
+
+/* ================================================================
+   UTILIDADES DE FECHA EN ESPAÑOL (sin depender de Intl/locale del navegador)
+   ================================================================ */
+const DIAS_SEMANA = ["domingo","lunes","martes","miércoles","jueves","viernes","sábado"];
+const MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+// "jueves 24 de diciembre de 2026"
+function formatearFechaLarga(fechaStr){
+  if(!fechaStr) return "";
+  const [y, m, d] = fechaStr.split("-").map(Number);
+  const fecha = new Date(y, m - 1, d);
+  return `${DIAS_SEMANA[fecha.getDay()]} ${d} de ${MESES[m - 1]} de ${y}`;
+}
+
+/* ================================================================
+   MENSAJE DE WHATSAPP
+   ================================================================ */
+function construirMensajeWhatsapp(){
   const c = estado.checkout;
-  const lugar = CONFIG.lugaresRecojo.find(l => l.id === c.lugarId);
   const total = calcularTotalCarrito();
   const aCuenta = total * CONFIG.porcentajeACuenta;
   const saldo = total - aCuenta;
-  const tortas = estado.carrito.filter(i => i.tipoItem === "torta");
-  const otros = estado.carrito.filter(i => i.tipoItem !== "torta");
+  const garantia = calcularGarantiaCarrito();
+  const lugar = buscarLugar(c.lugarId);
 
-  let m = `ORDEN DE TRABAJO N° ${estado.numeroOrdenActual}\n`;
-  m += `Cliente: ${c.nombre.trim()}  /  Teléfono: ${c.telefono.trim()}\n`;
+  const lineas = [];
+  lineas.push(`ORDEN DE TRABAJO N° ${estado.numeroOrden}`);
 
-  tortas.forEach(item => {
-    const t = item.datosTorta;
-    const personas = CONFIG.tortas.personasPorMolde[t.molde];
-    const nivel = CONFIG.tortas.nivelesDecorado.find(n => n.id === t.decoradoNivel);
-    let decoradoLinea = `${nivel.nombre}${t.decoradoDescripcion.trim() ? ` - ${t.decoradoDescripcion.trim()}` : ""}`;
-    if(t.enviaraFotoReferencia) decoradoLinea += " - Enviaré foto de referencia";
-    const extrasElegidos = CONFIG.tortas.extras.filter(e => t.extras[e.id]);
+  const alergias = estado.carrito.map(t => t.alergia).filter(Boolean);
+  if(alergias.length) lineas.push(`ALERGIAS / IMPORTANTE: ${alergias.join(" | ")}`);
 
-    m += `Trabajo: ${personas} personas (molde ${t.molde}) - ${textoTipoYSabor(t)}\n`;
-    m += `Ocasión: ${nombreOcasion(t.ocasion)}\n`;
-    m += `Para el día: ${formatearFechaLarga(c.fecha)} a hrs: ${c.hora}\n`;
-    m += `Lugar de entrega: ${lugar.nombre} - ${lugar.direccion}\n`;
-    m += `Texto en la torta: ${t.textoTorta.trim() || "(sin texto)"}\n`;
-    m += `Decorado: ${decoradoLinea}\n`;
-    m += `Extras: ${extrasElegidos.length ? extrasElegidos.map(e => `${e.nombre} (+${formatearBs(e.precio)})`).join(", ") : "Ninguno"}\n`;
+  lineas.push(`Cliente: ${c.nombre} / Teléfono: ${c.telefono}`);
+
+  estado.carrito.forEach(t => {
+    const ocasion = buscarOcasion(t.ocasion);
+    const estilo = CONFIG.tortaEspecial.estilosDecorado.find(e => e.id === t.decoradoEstilo);
+    const imagen = CONFIG.tortaEspecial.imagenesImpresas.find(i => i.id === t.imagenImpresa);
+    const ajustesNombres = nombresAjustesElegidos(t);
+    const extrasElegidos = CONFIG.tortaEspecial.extras.filter(e => t.extras[e.id] > 0);
+    const prestamosElegidos = CONFIG.tortaEspecial.prestamos.filter(p => t.prestamos[p.id]);
+    const garantiaTorta = calcularGarantiaTorta(t);
+
+    lineas.push("");
+    lineas.push(`Trabajo: ${resumenCortoTorta(t)}`);
+    lineas.push(`Ajustes: ${ajustesNombres.length ? ajustesNombres.join(", ") : "Ninguno"}`);
+    lineas.push(`Ocasión: ${ocasion ? ocasion.nombre : ""}`);
+    if(t.textoTorta) lineas.push(`Texto en la torta: ${t.textoTorta}`);
+
+    let decoradoTxt = estilo ? (estilo.nombre + (estilo.recargo === null ? " (a confirmar)" : "")) : "";
+    decoradoTxt += ` - ${imagen ? imagen.nombre : ""}`;
+    decoradoTxt += ` - ${t.decoradoDescripcion || "sin detalles"}`;
+    if(t.enviaraFoto) decoradoTxt += " (Enviaré foto de referencia)";
+    lineas.push(`Decorado: ${decoradoTxt}`);
+
+    lineas.push(`Extras: ${extrasElegidos.length ? extrasElegidos.map(e => `${e.nombre} x${t.extras[e.id]}`).join(", ") : "Ninguno"}`);
+
+    let prestamosTxt = prestamosElegidos.length ? prestamosElegidos.map(p => p.nombre).join(", ") : "Ninguno";
+    if(garantiaTorta > 0) prestamosTxt += ` (garantía Bs ${garantiaTorta.toFixed(2)})`;
+    lineas.push(`Préstamos: ${prestamosTxt}`);
   });
 
-  if(otros.length){
-    m += `Otros productos: ${otros.map(o => `${o.nombre} x${o.cantidad} (${formatearBs(o.precioTotal)})`).join(", ")}\n`;
-  }
+  lineas.push("");
+  lineas.push(`Para el día: ${formatearFechaLarga(c.fecha)} a hrs: ${c.hora}`);
+  lineas.push(`Lugar de entrega: ${lugar ? lugar.nombre + " - " + lugar.direccion : ""}`);
+  lineas.push("");
+  lineas.push(`TOTAL ESTIMADO Bs ${total.toFixed(2)} / A CUENTA Bs ${aCuenta.toFixed(2)} / SALDO Bs ${saldo.toFixed(2)}`);
+  if(garantia > 0) lineas.push(`GARANTÍA (se devuelve) Bs ${garantia.toFixed(2)}`);
 
-  m += `TOTAL ESTIMADO Bs ${total.toFixed(2)} / A CUENTA Bs ${aCuenta.toFixed(2)} / SALDO Bs ${saldo.toFixed(2)}`;
-  return m;
+  return lineas.join("\n");
 }
 
-function enviarPedidoPorWhatsapp(){
-  const mensaje = generarMensajePedido();
+function enviarPedidoWhatsapp(){
+  const mensaje = construirMensajeWhatsapp();
   const url = `https://wa.me/${CONFIG.numeroWhatsapp}?text=${encodeURIComponent(mensaje)}`;
   window.open(url, "_blank");
   estado.pedidoEnviado = true;
   irA("pedidoListo");
 }
 
-/* ============================================================
-   PANTALLA FINAL: "¡PEDIDO LISTO!"
-   ============================================================ */
+/* ================================================================
+   PANTALLA DE ÉXITO
+   ================================================================ */
 function vistaPedidoListo(){
-  const tieneFotoReferencia = estado.carrito.some(i => i.tipoItem === "torta" && i.datosTorta.enviaraFotoReferencia);
+  const hayFotoReferencia = estado.carrito.some(t => t.enviaraFoto);
   return `
-    <div class="pantalla-exito">
-      <div class="icono-exito"><i data-lucide="check-circle-2"></i></div>
-      <h2>${CONFIG.textos.pedidoListoTitulo}</h2>
-      <p>${CONFIG.textos.pedidoListoTexto}</p>
-      <ul class="lista-recordatorios">
-        ${tieneFotoReferencia ? `<li><i data-lucide="image"></i>Recuerda enviar la foto de referencia del decorado.</li>` : ""}
-        <li><i data-lucide="qr-code"></i>Si pagaste con QR, envía el comprobante por WhatsApp.<img src="img/qr.png" alt="" style="display:none;width:0;height:0;" onerror="this.parentElement.remove()"></li>
-      </ul>
-      <button class="btn-grande" onclick="reiniciarPedido()"><i data-lucide="home"></i>Volver al inicio</button>
-    </div>
-  `;
+  <div class="pantalla-exito">
+    <div class="icono-exito"><i data-lucide="check-circle-2"></i></div>
+    <h2>${CONFIG.textos.pedidoListoTitulo}</h2>
+    <p>${CONFIG.textos.pedidoListoTexto}</p>
+    <ul class="lista-recordatorios">
+      ${hayFotoReferencia ? `<li><i data-lucide="image"></i>Recuerda enviar la foto de referencia del decorado por WhatsApp.</li>` : ""}
+      <li><i data-lucide="qr-code"></i>Si pagaste el adelanto con QR, envía el comprobante por WhatsApp.</li>
+      <li><i data-lucide="clock"></i>La pastelería confirmará tu pedido y el precio final a la brevedad.</li>
+    </ul>
+    <button class="btn-grande" onclick="hacerOtroPedido()"><span>Hacer otro pedido</span><i data-lucide="arrow-right"></i></button>
+  </div>`;
 }
 
-function reiniciarPedido(){
+function hacerOtroPedido(){
   estado.carrito = [];
+  estado.tortaTemp = tortaVacia();
+  estado.indiceEdicion = null;
   estado.checkout = { nombre: "", telefono: "", fecha: "", hora: "", lugarId: null };
-  estado.tortaTemp = tortaTempVacia();
-  estado.cantidadesTemp = {};
-  estado.numeroOrdenActual = null;
+  estado.numeroOrden = null;
   estado.pedidoEnviado = false;
-  estado.indiceEdicionCarrito = null;
   irA("inicio");
 }
 
-/* ============================================================
-   INICIO DE LA APLICACIÓN
-   ============================================================ */
+/* ================================================================
+   INICIO DE LA APP
+   ================================================================ */
 cargarEstado();
+if(estado.pantalla === "pedidoListo") estado.pantalla = "inicio"; // nunca arrancar en la pantalla de éxito
 render();
 </script>
 </body>
