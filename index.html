@@ -13,16 +13,16 @@
 <style>
   /* ======================================================
      VARIABLES DE DISEÑO
-     El naranja principal (--color-naranja) y el chocolate de
-     títulos (--color-marca) son los valores EXACTOS tomados
-     del logo, según la app hermana "Despacho de Tortas Gema"
-     (despacho-tortas/src/app/globals.css: chocolate #512410,
-     terracota #D1531F), para que ambas apps compartan marca.
+     --color-naranja es el naranja EXACTO tomado del logo real
+     de la pastelería, según la app hermana "Despacho de Tortas
+     Gema" (despacho-tortas/src/app/globals.css: terracota
+     #D1531F, el mismo valor que ahí se usa como color de marca).
+     --color-marca usa el chocolate indicado para este proyecto.
      ====================================================== */
   :root{
     --color-crema: #FFF9F3;         /* fondo general */
     --color-blanco: #FFFFFF;        /* tarjetas */
-    --color-marca: #512410;         /* chocolate del logo: títulos */
+    --color-marca: #5C3A21;         /* chocolate: títulos */
     --color-naranja: #D1531F;       /* naranja/terracota EXACTO del logo: marca y CTA */
     --color-naranja-oscuro: #AD4118;/* terracota oscuro: texto sobre fondos claros */
     --color-naranja-claro: #FBE4D5; /* fondo de opción seleccionada / placeholders de foto */
@@ -34,8 +34,8 @@
     --color-exito-texto: #276B43;
     --color-error-texto: #B23B2E;
     --color-error-fondo: #FBEAE7;
-    --sombra-suave: 0 6px 18px rgba(81,36,16,0.08);
-    --sombra-hover: 0 14px 28px rgba(81,36,16,0.14);
+    --sombra-suave: 0 6px 18px rgba(92,58,33,0.08);
+    --sombra-hover: 0 14px 28px rgba(92,58,33,0.14);
     --sombra-boton: 0 10px 22px rgba(209,83,31,0.35);
     --radio-grande: 24px;
     --radio-mediano: 16px;
@@ -65,7 +65,7 @@
   button{ font-family: inherit; cursor: pointer; border: none; outline: none; background:none; color:inherit; font-size: 1rem; }
   input, textarea, select{ font-family: inherit; font-size: 16px; }
   [data-lucide]{ width:1em; height:1em; }
-  a{ color: inherit; }
+  a{ color: inherit; text-decoration: none; }
 
   /* ---------- Contenido principal, centrado y limitado en pantallas grandes ---------- */
   #app-content{
@@ -114,15 +114,11 @@
   .portada-logo{ display:block; width: 92%; max-width: 480px; height:auto; object-fit:contain; margin: 0 auto 10px; }
   .portada h1{ font-size: 2.1rem; line-height:1.15; margin: 6px 0 10px; }
   .portada .subtitulo{ font-size: 1.05rem; font-weight: 700; color: var(--color-texto-suave); margin: 0 auto 28px; max-width: 480px; }
-  .btn-empezar{ max-width: 460px; margin: 0 auto 36px; font-size: 1.1rem; padding: 20px 24px; }
+  .btn-empezar{ max-width: 460px; margin: 0 auto; font-size: 1.1rem; padding: 20px 24px; }
   @media (min-width: 700px){
     .portada h1{ font-size: 2.6rem; }
     .portada .subtitulo{ font-size: 1.15rem; }
   }
-
-  .galeria-portada{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 640px; margin: 0 auto; }
-  .galeria-portada .foto-reservada{ border-radius: var(--radio-mediano); }
-  @media (max-width: 480px){ .galeria-portada{ gap:8px; } }
 
   /* ---------- Bloque de foto reservada (placeholder elegante si no hay imagen) ---------- */
   .foto-reservada{
@@ -164,18 +160,25 @@
 
   /* ---------- Tarjetas grandes tipo píldora (ocasión, personas, decorado-estilo, lugar) ---------- */
   .grid-opciones{ display:grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 14px; }
-  .grid-opciones-lugar{ grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+  .grid-opciones-lugar{ grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
   @media (max-width: 639px){ .grid-opciones{ grid-template-columns: 1fr; } }
   .opcion-texto{ display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; padding: 20px 14px; min-height: 96px; text-align:center; }
   .opcion-texto .icono-opcion{ width: 42px; height: 42px; border-radius: 50%; background: var(--color-naranja-claro); display:flex; align-items:center; justify-content:center; margin-bottom: 2px; }
   .opcion-texto .icono-opcion i{ width:21px; height:21px; color: var(--color-naranja); }
   .opcion-texto .texto-opcion{ font-weight:800; font-size:1rem; font-family:'Poppins',sans-serif; }
-  .opcion-texto .texto-opcion-grande{ font-weight:800; font-size:1.05rem; font-family:'Poppins',sans-serif; }
+  .opcion-texto .texto-opcion-grande{ font-weight:800; font-size:1.3rem; font-family:'Poppins',sans-serif; }
   .opcion-texto .subtexto-opcion{ font-size:.8rem; color: var(--color-texto-suave); font-weight:700; }
-  .opcion-lugar{ align-items:flex-start; text-align:left; min-height:104px; }
+  .opcion-lugar{ align-items:flex-start; text-align:left; min-height:104px; cursor:pointer; gap:10px; }
   .opcion-lugar .subtexto-opcion{ line-height:1.45; }
+  .btn-como-llegar{
+    display:inline-flex; align-items:center; gap:6px; margin-top:6px;
+    background: var(--color-crema); color: var(--color-naranja-oscuro); font-weight:800; font-size:.78rem;
+    padding:9px 14px; border-radius:999px; transition: background .15s ease;
+  }
+  .btn-como-llegar i{ width:14px; height:14px; }
+  @media (hover:hover){ .btn-como-llegar:hover{ background: var(--color-naranja-claro); } }
 
-  /* ---------- Tarjetas de sabor (foto cuadrada 1:1 SIEMPRE reservada) ---------- */
+  /* ---------- Tarjetas de sabor / préstamo (foto cuadrada 1:1 SIEMPRE reservada) ---------- */
   .grid-sabores{ display:grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap:16px; }
   @media (max-width:460px){ .grid-sabores{ grid-template-columns: repeat(2,1fr); } }
   .tarjeta-sabor{ display:flex; flex-direction:column; text-align:left; overflow:hidden; padding:0; }
@@ -184,19 +187,17 @@
   .nombre-sabor{ font-size:.95rem; font-weight:800; font-family:'Poppins',sans-serif; margin-bottom:3px; }
   .desc-sabor{ font-size:.76rem; color: var(--color-texto-suave); font-weight:600; line-height:1.4; }
 
-  /* ---------- Grupos de ajustes (paso 4) ---------- */
-  .grupo-ajuste{ margin-bottom: 18px; }
-  .grupo-ajuste:last-child{ margin-bottom: 0; }
-  .grupo-ajuste .titulo-grupo{ font-weight:800; font-size:.88rem; margin-bottom:9px; color: var(--color-texto-suave); }
-  .pildoras-ajuste{ display:flex; flex-wrap:wrap; gap:10px; }
-  .pildora-ajuste{
-    background: var(--color-crema); border: 2px solid var(--color-borde-suave); border-radius: 999px;
-    padding: 11px 18px; font-weight:700; font-size:.88rem; display:flex; align-items:center; gap:8px;
-    transition: all .15s ease;
-  }
-  .pildora-ajuste.seleccionado{ background: var(--color-naranja-claro); border-color: var(--color-naranja); color: var(--color-naranja-oscuro); }
-  .pildora-ajuste .precio-pildora{ font-size:.78rem; opacity:.8; }
-  .pildora-ajuste:active{ transform: scale(0.95); }
+  /* ---------- Paso 2: combinación para más personas ---------- */
+  .caja-combo{ background: var(--color-crema); border-radius: var(--radio-mediano); padding: 18px; margin-top: 6px; }
+  .caja-combo label.etiqueta{ margin-top:0; }
+  .fila-combo-input{ display:flex; gap:10px; align-items:stretch; }
+  .fila-combo-input input{ flex:1; }
+  .btn-usar-combo{ background: var(--color-naranja); color:#fff; font-weight:800; font-size:.85rem; padding:0 18px; border-radius: var(--radio-mediano); white-space:nowrap; transition: opacity .15s ease, transform .12s ease; }
+  .btn-usar-combo:disabled{ opacity:.4; }
+  .btn-usar-combo:not(:disabled):active{ transform: scale(0.95); }
+  #combo-preview{ margin-top:12px; font-size:.85rem; font-weight:700; color: var(--color-naranja-oscuro); line-height:1.5; }
+  .combo-aplicado{ display:flex; justify-content:space-between; align-items:center; gap:10px; background: var(--color-naranja-claro); border: 2px solid var(--color-naranja); border-radius: var(--radio-mediano); padding:14px 16px; margin-top:14px; }
+  .combo-aplicado span{ font-weight:800; font-size:.9rem; color: var(--color-naranja-oscuro); }
 
   /* ---------- Caja de precio base / resumen parcial ---------- */
   .caja-precio{ background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding: 15px 18px; display:flex; justify-content:space-between; align-items:center; margin: 2px 0 18px; }
@@ -228,17 +229,18 @@
 
   /* ---------- Préstamos: tarjeta con garantía aparte ---------- */
   .tarjeta-prestamo{ display:flex; align-items:center; gap:14px; cursor:pointer; }
-  .tarjeta-prestamo .foto-reservada{ width:56px; height:56px; border-radius:16px; flex-shrink:0; }
-  .tarjeta-prestamo .foto-reservada i{ max-width:22px; max-height:22px; }
+  .tarjeta-prestamo .foto-reservada{ width:62px; height:62px; border-radius:16px; flex-shrink:0; }
+  .tarjeta-prestamo .foto-reservada i{ max-width:24px; max-height:24px; }
   .info-prestamo{ flex:1; min-width:0; }
   .info-prestamo .nombre-extra{ display:block; }
+  .info-prestamo .desc-prestamo{ font-size:.78rem; color: var(--color-texto-suave); font-weight:600; margin:2px 0; }
   .info-prestamo .garantia-txt{ font-size:.8rem; color: var(--color-texto-suave); font-weight:700; }
   .nota-prestamos{ display:flex; gap:10px; background: var(--color-blanco); box-shadow: var(--sombra-suave); border-radius: var(--radio-mediano); padding:14px 16px; margin-bottom:18px; }
   .nota-prestamos i{ width:19px; height:19px; color: var(--color-naranja); flex-shrink:0; margin-top:1px; }
   .nota-prestamos p{ margin:0; font-size:.83rem; font-weight:700; color: var(--color-texto-suave); line-height:1.5; }
 
   /* ---------- Campos de texto ---------- */
-  textarea, input[type="text"], input[type="tel"], input[type="date"], input[type="time"]{
+  textarea, input[type="text"], input[type="tel"], input[type="date"], input[type="time"], input[type="number"]{
     width:100%; border:2px solid var(--color-borde-suave); background: var(--color-crema);
     border-radius: var(--radio-mediano); padding:14px 15px; font-size:1rem; color: var(--color-texto);
     resize:none; transition: border-color .15s ease; min-height:50px;
@@ -249,12 +251,17 @@
   label.etiqueta:first-child{ margin-top:0; }
   .fila-checkbox{ display:flex; align-items:center; gap:10px; margin-top:18px; font-weight:700; font-size:.88rem; cursor:pointer; }
   .fila-checkbox input{ width:23px; height:23px; accent-color: var(--color-naranja); flex-shrink:0; }
+  .grid-dos-campos{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  @media (max-width:520px){ .grid-dos-campos{ grid-template-columns: 1fr; } }
+  .hora-elegida{ margin-top:10px; font-size:.85rem; font-weight:800; color: var(--color-naranja-oscuro); }
 
   /* ---------- Avisos ---------- */
   .aviso-error{ display:flex; align-items:center; gap:8px; color: var(--color-error-texto); background: var(--color-error-fondo); border-radius: var(--radio-chico); padding:13px 15px; font-weight:700; font-size:.85rem; margin-top:14px; }
   .aviso-error i{ width:17px; height:17px; flex-shrink:0; }
   .aviso-precio{ display:flex; align-items:flex-start; gap:8px; color: var(--color-texto-suave); font-weight:700; font-size:.82rem; margin:4px 2px 18px; }
   .aviso-precio i{ width:16px; height:16px; color: var(--color-naranja); flex-shrink:0; margin-top:1px; }
+  .aviso-destacado{ display:flex; align-items:center; gap:10px; background: var(--color-naranja); color:#fff; border-radius: var(--radio-mediano); padding:16px 18px; margin-bottom:18px; font-weight:800; font-size:.92rem; }
+  .aviso-destacado i{ width:20px; height:20px; flex-shrink:0; }
 
   /* ---------- Botones grandes ---------- */
   .btn-grande{ width:100%; padding:18px 20px; border-radius: 999px; background: var(--gradiente-boton); color:#fff; font-weight:800; font-size:1.04rem; box-shadow: var(--sombra-boton); transition: transform .15s ease, opacity .15s ease, box-shadow .15s ease; display:flex; align-items:center; justify-content:center; gap:10px; min-height:58px; }
@@ -270,7 +277,7 @@
   .btn-whatsapp{ background: var(--color-exito); color: var(--color-exito-texto); box-shadow: var(--sombra-suave); }
 
   /* ---------- Barra inferior fija (ancho igual al contenido) ---------- */
-  .barra-inferior{ position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; background: var(--color-blanco); box-shadow: 0 -8px 24px rgba(81,36,16,0.1); z-index:50; }
+  .barra-inferior{ position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; background: var(--color-blanco); box-shadow: 0 -8px 24px rgba(92,58,33,0.1); z-index:50; }
   .barra-inferior-inner{ width:100%; max-width: var(--ancho-contenido); padding:14px 20px; display:flex; align-items:center; justify-content:space-between; gap:14px; }
   .info-total{ line-height:1.1; }
   .info-total span{ font-size:.7rem; color: var(--color-texto-suave); font-weight:800; letter-spacing:.3px; }
@@ -284,7 +291,7 @@
 
   /* ======================================================
      LAYOUT DE 2 COLUMNAS EN PC PARA EL ARMADOR
-     (foto + resumen de la torta fijos a la izquierda)
+     (resumen de la torta fijo a la izquierda)
      ====================================================== */
   .armador-layout{ display:block; }
   .armador-lateral{ display:none; }
@@ -302,6 +309,20 @@
   .lateral-precio{ display:flex; justify-content:space-between; align-items:center; border-top:1px dashed var(--color-borde-suave); padding-top:14px; }
   .lateral-precio span{ font-size:.78rem; font-weight:800; color: var(--color-texto-suave); }
   .lateral-precio strong{ font-size:1.25rem; font-family:'Poppins',sans-serif; color: var(--color-naranja-oscuro); }
+
+  /* ---------- Boleta (resumen de torta / resumen final) ---------- */
+  .boleta{ background: var(--color-blanco); border-radius: var(--radio-grande); box-shadow: var(--sombra-suave); padding:22px; margin-bottom:18px; }
+  .boleta-titulo{ font-size:.78rem; font-weight:800; color: var(--color-texto-suave); letter-spacing:.4px; text-transform:uppercase; margin-bottom:14px; }
+  .boleta-linea{ display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px dashed var(--color-borde-suave); font-size:.9rem; }
+  .boleta-linea:last-child{ border-bottom:none; }
+  .boleta-linea span.concepto{ color: var(--color-texto); font-weight:700; }
+  .boleta-linea span.monto{ font-weight:800; white-space:nowrap; }
+  .boleta-linea span.monto.confirmar{ color: var(--color-naranja-oscuro); font-size:.82rem; }
+  .boleta-total{ display:flex; justify-content:space-between; align-items:center; background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding:16px 18px; margin-top:12px; }
+  .boleta-total span{ font-weight:800; font-size:.9rem; color: var(--color-naranja-oscuro); }
+  .boleta-total strong{ font-size:1.4rem; font-family:'Poppins',sans-serif; color: var(--color-naranja-oscuro); }
+  .pie-tocar-editar{ display:flex; align-items:center; gap:6px; margin-top:14px; font-size:.78rem; font-weight:800; color: var(--color-naranja); cursor:pointer; }
+  .pie-tocar-editar i{ width:14px; height:14px; }
 
   /* ---------- Carrito ---------- */
   .item-carrito{ background: var(--color-blanco); border-radius: var(--radio-grande); box-shadow: var(--sombra-suave); padding:16px; margin-bottom:14px; }
@@ -326,7 +347,7 @@
   .resumen-total{ display:flex; justify-content:space-between; align-items:center; background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding:17px 18px; margin:6px 0 16px; font-weight:800; }
   .resumen-total strong{ font-size:1.35rem; font-family:'Poppins',sans-serif; color: var(--color-naranja-oscuro); }
 
-  /* ---------- Filas de resumen (checkout final, orden de trabajo) ---------- */
+  /* ---------- Filas de resumen (checkout final) ---------- */
   .fila-resumen{ display:flex; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px dashed var(--color-borde-suave); font-size:.9rem; }
   .fila-resumen:last-child{ border-bottom:none; }
   .fila-resumen span{ color: var(--color-texto-suave); font-weight:700; }
@@ -334,16 +355,6 @@
   .fila-resumen.destacado{ background: var(--color-naranja-claro); border-radius: var(--radio-mediano); padding:15px 16px; border-bottom:none; margin-top:8px; }
   .fila-resumen.destacado strong{ color: var(--color-naranja-oscuro); font-size:1.18rem; font-family:'Poppins',sans-serif; }
   .fila-resumen.garantia{ background: var(--color-crema); border-radius: var(--radio-mediano); padding:13px 16px; border-bottom:none; margin-top:8px; }
-
-  .tarjeta-resumen{ display:flex; gap:16px; flex-wrap:wrap; cursor:pointer; }
-  .tarjeta-resumen .foto-reservada{ width:120px; height:120px; border-radius: var(--radio-mediano); flex-shrink:0; }
-  .filas-resumen{ flex:1; min-width:220px; }
-  .bloque-resumen-item{ margin-bottom:14px; }
-  .bloque-resumen-item:last-child{ margin-bottom:0; }
-  .bloque-resumen-item h4{ margin:0 0 4px; font-size:.95rem; }
-  .bloque-resumen-item p{ margin:0; font-size:.85rem; color: var(--color-texto-suave); font-weight:600; line-height:1.55; }
-  .pie-tocar-editar{ display:flex; align-items:center; gap:6px; margin-top:14px; font-size:.78rem; font-weight:800; color: var(--color-naranja); }
-  .pie-tocar-editar i{ width:14px; height:14px; }
 
   /* ---------- Bloque QR ---------- */
   .bloque-qr{ display:flex; flex-direction:column; align-items:center; gap:10px; background: var(--color-blanco); border-radius: var(--radio-grande); box-shadow: var(--sombra-suave); padding:22px; margin-bottom:18px; text-align:center; }
@@ -402,14 +413,12 @@ const CONFIG = {
   // Porcentaje que se pide "a cuenta" al hacer el pedido (0.5 = 50%)
   porcentajeACuenta: 0.5,
 
-  // Colores de marca (ya aplicados en el <style>). El naranja y el
-  // chocolate son los valores EXACTOS tomados del logo de la pastelería
-  // (compartidos con la app de despacho). Documentados aquí por si se
-  // necesitan desde JS.
+  // Colores de marca (ya aplicados en el <style>). Documentados aquí
+  // por si se necesitan desde JS.
   colores: {
     fondo: "#FFF9F3",
     naranja: "#D1531F",
-    marca: "#512410",
+    marca: "#5C3A21",
   },
 
   // Textos editables que aparecen en distintas pantallas
@@ -419,6 +428,8 @@ const CONFIG = {
     botonEmpezar: "Empezar mi pedido",
     avisoAlergia: "Avísanos y la pastelería te confirma si es posible.",
     avisoPrecioFinal: "El precio final lo confirma la pastelería según el decorado.",
+    avisoConfirmacionAdelanto: "Tu pedido se confirma al pagar el 50% de adelanto.",
+    avisoConfirmaPorWhatsapp: "La pastelería te confirma el precio y el adelanto por WhatsApp.",
     textoQr: "Paga tu adelanto con QR y envía el comprobante por WhatsApp",
     explicacionPrestamos: "Te lo prestamos y dejas una garantía que se te devuelve al traerlo de vuelta.",
     carritoVacioTitulo: "Tu carrito está vacío todavía.",
@@ -426,10 +437,6 @@ const CONFIG = {
     pedidoListoTitulo: "¡Pedido listo!",
     pedidoListoTexto: "Tu pedido se envió por WhatsApp. En breve la pastelería confirmará los detalles contigo.",
   },
-
-  // Fotos reales que existen hoy en img/ para la galería de la portada
-  // (si algún archivo no existe, ese espacio se retira solo).
-  fotosGaleria: ["img/especial.jpg", "img/semi.jpg", "img/pay.jpg"],
 
   // ------------------------------------------------------------
   // CATEGORÍAS DE PRODUCTOS. Por ahora la app SOLO vende tortas
@@ -453,32 +460,34 @@ const CONFIG = {
 
     // Paso 1: ocasión del pedido
     ocasiones: [
-      { id: "cumpleanos",  nombre: "Cumpleaños",       icono: "cake" },
-      { id: "mujer",       nombre: "Para mujer",       icono: "flower-2" },
-      { id: "hombre",      nombre: "Para hombre",      icono: "user" },
-      { id: "nino",        nombre: "Para niño o niña", icono: "baby" },
-      { id: "aniversario", nombre: "Aniversario",      icono: "heart" },
-      { id: "otra",        nombre: "Otra ocasión",     icono: "sparkles" },
+      { id: "cumpleanos",   nombre: "Cumpleaños",    icono: "cake" },
+      { id: "aniversario",  nombre: "Aniversario",   icono: "heart" },
+      { id: "boda",         nombre: "Boda",          icono: "gem" },
+      { id: "bautizo",      nombre: "Bautizo",       icono: "droplet" },
+      { id: "graduacion",   nombre: "Graduación",    icono: "graduation-cap" },
+      { id: "baby-shower",  nombre: "Baby shower",   icono: "baby" },
+      { id: "otra",         nombre: "Otra ocasión",  icono: "sparkles" },
     ],
 
-    // Paso 2: moldes disponibles. "personas" es editable por separado
-    // de "precio": hoy la pastelería usa el mismo número que el molde,
-    // pero se puede ajustar esta relación sin tocar el resto del código.
+    // Paso 2: moldes disponibles. "personas" es la equivalencia real
+    // molde -> personas que rinde (editable por la pastelería sin
+    // tocar el resto del código).
     moldes: [
-      { id: "8",  personas: 8,  precio: 52  },
-      { id: "10", personas: 10, precio: 75  },
-      { id: "15", personas: 15, precio: 104 },
-      { id: "20", personas: 20, precio: 116 },
-      { id: "25", personas: 25, precio: 128 },
-      { id: "30", personas: 30, precio: 220 },
-      { id: "40", personas: 40, precio: 244 },
-      { id: "50", personas: 50, precio: 290 },
+      { id: "8",  personas: 10, precio: 52  },
+      { id: "10", personas: 15, precio: 75  },
+      { id: "15", personas: 20, precio: 104 },
+      { id: "20", personas: 25, precio: 116 },
+      { id: "25", personas: 30, precio: 128 },
+      { id: "30", personas: 40, precio: 220 },
+      { id: "40", personas: 50, precio: 244 },
+      { id: "50", personas: 60, precio: 290 },
     ],
 
     // Paso 3: sabores especiales disponibles (mínimo pedido por la
     // pastelería; confirmado con los sabores "Matilda", "Moca" y
     // "Selva" del catálogo real de Despacho de Tortas Gema).
-    // La foto se busca en img/sabores/[id].jpg
+    // La foto (una tajada cortada, no la torta decorada) se busca en
+    // img/sabores/[id].jpg
     sabores: [
       { id: "tres-leches",  nombre: "Tres leches",  descripcion: "Bizcocho húmedo bañado en tres leches, relleno clásico y suave." },
       { id: "tres-sabores", nombre: "Tres sabores", descripcion: "Tres capas de sabor distinto en una sola torta, para no decidirse por uno solo." },
@@ -491,44 +500,11 @@ const CONFIG = {
       { id: "rosa-negra",   nombre: "Rosa negra",   descripcion: "Chocolate con un delicado toque de mermelada de mora." },
     ],
 
-    // Paso 4: ajustes opcionales según el sabor elegido. Cada grupo
-    // puede ser de un solo toggle ("switch") o de una elección entre
-    // varias opciones ("opciones", tipo píldora). "recargo: null"
-    // significa "precio a confirmar" con la pastelería.
-    ajustesPorSabor: {
-      moca: [
-        { id: "relleno-moca", tipo: "opciones", titulo: "Relleno", opciones: [
-            { id: "con-cherry", nombre: "Con relleno de cherry", recargo: null },
-            { id: "sin-cherry", nombre: "Sin cherry",            recargo: 0 },
-          ] },
-      ],
-      matilda: [
-        { id: "ganache-matilda", tipo: "switch", titulo: "Extra", opciones: [
-            { id: "con-ganache", nombre: "Con ganache", recargo: 15 },
-          ] },
-      ],
-      "selva-negra": [
-        { id: "almendras-selva", tipo: "opciones", titulo: "Almendras", opciones: [
-            { id: "con-almendras", nombre: "Con almendras", recargo: 10 },
-            { id: "sin-almendras", nombre: "Sin almendras", recargo: 0 },
-          ] },
-      ],
-    },
-    // Ajustes que se ofrecen para CUALQUIER sabor
-    ajustesGenerales: [
-      { id: "masa-brazo", tipo: "switch", titulo: "Masa", opciones: [
-          { id: "masa-brazo-gitano", nombre: "Masa de brazo gitano", recargo: null },
-        ] },
-      { id: "relleno-general", tipo: "switch", titulo: "Relleno (para cualquier sabor)", opciones: [
-          { id: "sin-relleno", nombre: "Sin relleno", recargo: 0 },
-        ] },
-    ],
-
     // Paso 5: estilo de decorado
     estilosDecorado: [
-      { id: "sencillo",      nombre: "Sencillo",             recargo: 0,    icono: "brush" },
-      { id: "personalizado", nombre: "Personalizado",        recargo: 30,   icono: "palette" },
-      { id: "tematico",      nombre: "Temático o especial",  recargo: null, icono: "wand-2" },
+      { id: "clasico",      nombre: "Clásico",           recargo: 0,    descripcion: "El decorado tradicional de la casa",                            icono: "brush" },
+      { id: "personalizado",nombre: "Personalizado",     recargo: 30,   descripcion: "Colores, texturas o detalles especiales a tu gusto",             icono: "palette" },
+      { id: "exclusivo",    nombre: "Diseño exclusivo",  recargo: null, descripcion: "Temáticas, personajes o diseños elaborados. Precio a confirmar", icono: "wand-2" },
     ],
     // Paso 5: imagen impresa sobre la torta
     imagenesImpresas: [
@@ -540,36 +516,38 @@ const CONFIG = {
 
     // Paso 6: extras con cantidad (+ / -)
     extras: [
-      { id: "velitas",     nombre: "Velitas",                precio: 5,  icono: "flame" },
-      { id: "perlas",      nombre: "Perlas",                 precio: 10, icono: "sparkle" },
-      { id: "mariposas",   nombre: "Mariposas",              precio: 15, icono: "bug" },
-      { id: "letrero-hb",  nombre: "Letrero Happy Birthday", precio: 15, icono: "type" },
-      { id: "nombre-deco", nombre: "Nombre decorativo",      precio: 20, icono: "pen-line" },
+      { id: "velitas",      nombre: "Velitas",                precio: 5,  icono: "flame" },
+      { id: "vela-numero",  nombre: "Vela de número",         precio: 10, icono: "hash" },
+      { id: "perlas",       nombre: "Perlas",                 precio: 10, icono: "sparkle" },
+      { id: "letrero-hb",   nombre: "Letrero Happy Birthday", precio: 15, icono: "type" },
     ],
 
     // Paso 7: préstamos para el decorado. La garantía NO se suma al
-    // precio de la torta, se muestra y se devuelve aparte.
+    // precio de la torta, se muestra y se devuelve aparte. La foto se
+    // busca en img/prestamos/[id].jpg
     prestamos: [
-      { id: "pedestal",       nombre: "Pedestal",        garantia: 50 },
-      { id: "tul",             nombre: "Tul",             garantia: 30 },
-      { id: "flores-eternas", nombre: "Flores eternas",  garantia: 40 },
+      { id: "pedestal-plastico", nombre: "Pedestal de plástico", garantia: 50,  descripcion: "Base plástica para elevar la torta en la mesa principal." },
+      { id: "pedestal-vidrio",   nombre: "Pedestal de vidrio",   garantia: 80,  descripcion: "Base de vidrio resistente, más elegante para la mesa de honor." },
+      { id: "pedestal-cristal",  nombre: "Pedestal de cristal",  garantia: 150, descripcion: "Base de cristal fino, para una presentación más lujosa." },
+      { id: "tul",               nombre: "Tul",                  garantia: 30,  descripcion: "Tela de tul para decorar alrededor de la torta o la mesa." },
+      { id: "flores-eternas",    nombre: "Flores eternas",       garantia: 40,  descripcion: "Flores artificiales de larga duración para decorar la torta." },
     ],
   },
 
-  // Lugares de recojo (direcciones editables)
+  // Lugares de recojo (direcciones y enlaces de Google Maps editables).
+  // Si "mapsUrl" queda vacío (""), ese lugar no muestra botón "Cómo llegar".
   lugaresRecojo: [
-    { id: "casaMatriz",        nombre: "Casa matriz",                      direccion: "Dirección por completar" },
-    { id: "panaderiaEdificio", nombre: "Panadería - Edificio",             direccion: "Dirección por completar" },
-    { id: "heladeriaTrue",     nombre: "Heladería True",                   direccion: "Av. Capitán Ustariz entre Confederación y General Campero" },
-    { id: "casetaMercado",     nombre: "Caseta - Mercado Fidel Aranibar",  direccion: "Punata y 25 de Mayo, casetas 404-405" },
+    { id: "casaMatriz",        nombre: "Casa matriz",          direccion: "Dirección por completar", mapsUrl: "https://maps.app.goo.gl/chX9qMQiv7PwnihV9" },
+    { id: "panaderiaEdificio", nombre: "Panadería - Edificio", direccion: "Dirección por completar", mapsUrl: "https://maps.app.goo.gl/dHAmUb8Q7QxfiT317" },
+    { id: "heladeriaTrue",     nombre: "Heladería True",       direccion: "Av. Capitán Ustariz entre Confederación y General Campero", mapsUrl: "https://maps.app.goo.gl/LGpJUAfFpRGkHJEX8" },
   ],
 };
 
 /* ================================================================
    NOMBRES DE PASOS (barras de progreso) Y CONSTANTES DE PANTALLA
    ================================================================ */
-const PASOS_TORTA = ["Ocasión", "Personas", "Sabor", "Ajustes", "Decorado", "Extras", "Préstamos", "Resumen"];
-const PANTALLAS_TORTA = ["ocasion", "personas", "sabor", "ajustes", "decorado", "extras", "prestamos", "resumenTorta"];
+const PASOS_TORTA = ["Ocasión", "Personas", "Sabor", "Detalles", "Decorado", "Extras", "Préstamos", "Resumen"];
+const PANTALLAS_TORTA = ["ocasion", "personas", "sabor", "detalles", "decorado", "extras", "prestamos", "resumenTorta"];
 const PASOS_CHECKOUT = ["Datos", "Fecha", "Lugar", "Resumen"];
 
 // Pantallas en las que se oculta la barra inferior fija
@@ -580,8 +558,10 @@ const PANTALLAS_SIN_BARRA = ["inicio", "datosCliente", "fechaHora", "lugarRecojo
    ================================================================ */
 function tortaVacia(){
   return {
-    id: null, ocasion: null, molde: null, sabor: null,
-    ajustes: {}, alergia: "",
+    id: null, ocasion: null, paraQuienEs: "",
+    moldes: {}, // { idMolde: cantidad } — permite una sola torta o una combinación
+    sabor: null,
+    alergia: "", agregarQuitar: "",
     decoradoEstilo: null, imagenImpresa: null,
     textoTorta: "", decoradoDescripcion: "", enviaraFoto: false,
     extras: {}, prestamos: {},
@@ -593,8 +573,7 @@ const estado = {
   carrito: [],
   tortaTemp: tortaVacia(),
   indiceEdicion: null, // índice en el carrito que se está editando, o null si es nueva
-  checkout: { nombre: "", telefono: "", fecha: "", hora: "", lugarId: null },
-  numeroOrden: null,
+  checkout: { nombre: "", apellido: "", telefono: "", fecha: "", hora: "", lugarId: null },
   pedidoEnviado: false,
 };
 
@@ -636,6 +615,7 @@ function fotoReservada(ruta, alt, icono, clase){
 }
 
 function rutaFotoSabor(idSabor){ return idSabor ? `img/sabores/${idSabor}.jpg` : ""; }
+function rutaFotoPrestamo(idPrestamo){ return idPrestamo ? `img/prestamos/${idPrestamo}.jpg` : ""; }
 
 function insigniaSeleccion(){ return `<span class="check-badge"><i data-lucide="check"></i></span>`; }
 
@@ -644,55 +624,99 @@ function buscarMolde(id){ return CONFIG.tortaEspecial.moldes.find(m => m.id === 
 function buscarOcasion(id){ return CONFIG.tortaEspecial.ocasiones.find(o => o.id === id); }
 function buscarLugar(id){ return CONFIG.lugaresRecojo.find(l => l.id === id); }
 
-// Todos los grupos de ajuste que aplican a una torta: los propios del
-// sabor elegido + los generales para cualquier sabor.
-function gruposAjusteDisponibles(sabor){
-  const propios = (sabor && CONFIG.tortaEspecial.ajustesPorSabor[sabor]) || [];
-  return propios.concat(CONFIG.tortaEspecial.ajustesGenerales);
+/* ================================================================
+   MOLDES Y COMBINACIÓN AUTOMÁTICA PARA GRUPOS GRANDES
+   ================================================================ */
+
+// Total de personas que cubren los moldes elegidos (uno o varios)
+function personasTotalTorta(t){
+  return Object.entries(t.moldes).reduce((suma, [id, cant]) => {
+    const m = buscarMolde(id);
+    return suma + (m ? m.personas * cant : 0);
+  }, 0);
 }
 
-// Busca a qué opción de ajuste corresponde un id ya elegido
-function buscarOpcionAjuste(idOpcion){
-  const grupos = []
-    .concat(...Object.values(CONFIG.tortaEspecial.ajustesPorSabor))
-    .concat(CONFIG.tortaEspecial.ajustesGenerales);
-  for(const grupo of grupos){
-    const opcion = grupo.opciones.find(o => o.id === idOpcion);
-    if(opcion) return opcion;
+// Precio base (solo moldes, sin decorado/extras) de la torta
+function precioBaseTorta(t){
+  return Object.entries(t.moldes).reduce((suma, [id, cant]) => {
+    const m = buscarMolde(id);
+    return suma + (m ? m.precio * cant : 0);
+  }, 0);
+}
+
+// Calcula automáticamente qué combinación de moldes cubre una cantidad
+// de personas objetivo: busca el molde más chico que alcance solo, y si
+// ninguno alcanza usa el más grande repetidas veces hasta cubrirlo.
+function calcularComboPersonas(personasObjetivo){
+  const porPersonasDesc = [...CONFIG.tortaEspecial.moldes].sort((a, b) => b.personas - a.personas);
+  const porPersonasAsc = [...CONFIG.tortaEspecial.moldes].sort((a, b) => a.personas - b.personas);
+  const masGrande = porPersonasDesc[0];
+  let restante = personasObjetivo;
+  const conteo = {};
+  let seguridad = 0;
+  while(restante > 0 && seguridad < 999){
+    seguridad++;
+    const exacto = porPersonasAsc.find(m => m.personas >= restante);
+    const elegido = exacto || masGrande;
+    conteo[elegido.id] = (conteo[elegido.id] || 0) + 1;
+    restante -= elegido.personas;
   }
-  return null;
+  return conteo;
 }
 
-// Calcula el precio estimado de una torta y junta los conceptos que
-// quedan "a confirmar" con la pastelería (no se suman al total).
-function calcularTorta(t){
-  let total = 0;
-  const aConfirmar = [];
-  const molde = buscarMolde(t.molde);
-  if(molde) total += molde.precio;
+// Texto legible de los moldes de una torta: "molde 15" o, si es una
+// combinación, "2 tortas de 60 personas (molde 50) y 1 de 15 (molde 10)"
+function descripcionMoldes(t){
+  const entradas = Object.entries(t.moldes);
+  if(entradas.length === 0) return "";
+  if(entradas.length === 1 && entradas[0][1] === 1){
+    return `molde ${entradas[0][0]}`;
+  }
+  // Varios moldes (combinación para grupos grandes): "moldes 40 x1, 50 x1"
+  // Sin paréntesis anidados, para poder envolverlo una sola vez con "(...)".
+  return "moldes " + entradas.map(([id, cant]) => `${id} x${cant}`).join(", ");
+}
 
-  Object.keys(t.ajustes).forEach(idOpcion => {
-    if(!t.ajustes[idOpcion]) return;
-    const opcion = buscarOpcionAjuste(idOpcion);
-    if(!opcion) return;
-    if(opcion.recargo === null) aConfirmar.push(opcion.nombre);
-    else total += opcion.recargo;
-  });
+/* ================================================================
+   CÁLCULO DE PRECIOS (boleta por torta)
+   ================================================================ */
+
+// Devuelve las líneas de la "boleta" de una torta (concepto + monto;
+// monto null = "a confirmar") y el total numérico (sin contar lo que
+// está a confirmar).
+function calcularTorta(t){
+  const lineas = [];
+  let total = 0;
+  let aConfirmar = false;
+
+  const sabor = buscarSabor(t.sabor);
+  const personas = personasTotalTorta(t);
+  const precioBase = precioBaseTorta(t);
+  lineas.push({ concepto: `Torta especial ${sabor ? sabor.nombre : ""} - ${personas} personas`, monto: precioBase });
+  total += precioBase;
 
   const estilo = CONFIG.tortaEspecial.estilosDecorado.find(e => e.id === t.decoradoEstilo);
   if(estilo){
-    if(estilo.recargo === null) aConfirmar.push("Decorado " + estilo.nombre);
-    else total += estilo.recargo;
+    lineas.push({ concepto: `Decorado: ${estilo.nombre}`, monto: estilo.recargo });
+    if(estilo.recargo === null) aConfirmar = true; else total += estilo.recargo;
   }
+
   const imagen = CONFIG.tortaEspecial.imagenesImpresas.find(i => i.id === t.imagenImpresa);
-  if(imagen) total += imagen.recargo;
+  if(imagen){
+    lineas.push({ concepto: `Imagen impresa: ${imagen.nombre}`, monto: imagen.recargo });
+    total += imagen.recargo;
+  }
 
   CONFIG.tortaEspecial.extras.forEach(extra => {
     const cantidad = t.extras[extra.id] || 0;
-    total += cantidad * extra.precio;
+    if(cantidad > 0){
+      const monto = cantidad * extra.precio;
+      lineas.push({ concepto: `${extra.nombre} x${cantidad}`, monto });
+      total += monto;
+    }
   });
 
-  return { total, aConfirmar };
+  return { lineas, total, aConfirmar };
 }
 
 // Suma de garantías de los préstamos elegidos en una torta (aparte del precio)
@@ -702,36 +726,22 @@ function calcularGarantiaTorta(t){
 
 function calcularTotalCarrito(){ return estado.carrito.reduce((s, t) => s + calcularTorta(t).total, 0); }
 function calcularGarantiaCarrito(){ return estado.carrito.reduce((s, t) => s + calcularGarantiaTorta(t), 0); }
+function carritoTieneAlgoAConfirmar(){ return estado.carrito.some(t => calcularTorta(t).aConfirmar); }
 
-// Texto corto "15 personas (molde 15) - Especial Moca" para carrito/resumen
+// Texto corto "20 personas (molde 15) - Especial Moca" para carrito/resumen
 function resumenCortoTorta(t){
-  const molde = buscarMolde(t.molde);
   const sabor = buscarSabor(t.sabor);
-  const personas = molde ? molde.personas : "?";
-  return `${personas} personas (molde ${t.molde || "?"}) - Especial ${sabor ? sabor.nombre : ""}`;
+  const personas = personasTotalTorta(t);
+  return `${personas} personas (${descripcionMoldes(t)}) - Especial ${sabor ? sabor.nombre : ""}`;
 }
 
-function nombresAjustesElegidos(t){
-  const nombres = [];
-  Object.keys(t.ajustes).forEach(idOpcion => {
-    if(!t.ajustes[idOpcion]) return;
-    const opcion = buscarOpcionAjuste(idOpcion);
-    if(opcion) nombres.push(opcion.nombre + (opcion.recargo === null ? " (a confirmar)" : ""));
-  });
-  return nombres;
-}
-
-// Lista de líneas de detalle (ajustes, decorado, extras, préstamos) para
-// mostrar en tarjetas de resumen / carrito.
+// Lista de líneas de detalle (ocasión, decorado, extras, préstamos) para
+// mostrar en tarjetas de carrito.
 function detalleTorta(t){
   const lineas = [];
   const ocasion = buscarOcasion(t.ocasion);
   if(ocasion) lineas.push("Ocasión: " + ocasion.nombre);
-
-  const nombresAjustes = nombresAjustesElegidos(t);
-  if(nombresAjustes.length) lineas.push("Ajustes: " + nombresAjustes.join(", "));
-
-  if(t.textoTorta) lineas.push('Texto: "' + t.textoTorta + '"');
+  if(t.paraQuienEs) lineas.push("Para quién es: " + t.paraQuienEs);
 
   const estilo = CONFIG.tortaEspecial.estilosDecorado.find(e => e.id === t.decoradoEstilo);
   const imagen = CONFIG.tortaEspecial.imagenesImpresas.find(i => i.id === t.imagenImpresa);
@@ -765,7 +775,6 @@ function mostrarToast(mensaje){
    ================================================================ */
 function irA(pantalla){
   estado.pantalla = pantalla;
-  if(pantalla === "resumenFinal" && !estado.numeroOrden) estado.numeroOrden = generarNumeroOrden();
   window.scrollTo(0, 0);
   render();
 }
@@ -793,13 +802,6 @@ function eliminarTortaCarrito(indice){
   estado.carrito.splice(indice, 1);
   render();
   mostrarToast("Torta eliminada del pedido");
-}
-
-function generarNumeroOrden(){
-  const hoy = new Date();
-  const fecha = hoy.getFullYear().toString() + String(hoy.getMonth() + 1).padStart(2, "0") + String(hoy.getDate()).padStart(2, "0");
-  const digitos = String(Math.floor(Math.random() * 1000)).padStart(3, "0");
-  return fecha + digitos;
 }
 
 /* ================================================================
@@ -831,18 +833,18 @@ function botonSiguiente(habilitado, onclick, texto){
   return `<button id="btn-siguiente" class="btn-grande" ${habilitado ? "" : "disabled"} onclick="${onclick}"><span>${texto}</span><i data-lucide="arrow-right"></i></button>`;
 }
 
-// Panel lateral fijo (solo visible en PC) con la foto y el resumen
-// parcial de la torta que se está armando.
+// Panel lateral fijo (solo visible en PC) con el resumen parcial de la
+// torta que se está armando.
 function panelLateralTorta(){
   const t = estado.tortaTemp;
   const sabor = buscarSabor(t.sabor);
-  const molde = buscarMolde(t.molde);
   const ocasion = buscarOcasion(t.ocasion);
+  const personas = personasTotalTorta(t);
   const { total } = calcularTorta(t);
 
   const chips = [];
   if(ocasion) chips.push(ocasion.nombre);
-  if(molde) chips.push(`${molde.personas} personas (molde ${molde.id})`);
+  if(personas > 0) chips.push(`${personas} personas`);
   if(sabor) chips.push(sabor.nombre);
 
   return `
@@ -870,9 +872,9 @@ function pasoValido(pantalla){
   const t = estado.tortaTemp;
   switch(pantalla){
     case "ocasion":   return !!t.ocasion;
-    case "personas":  return !!t.molde;
+    case "personas":  return Object.keys(t.moldes).length > 0;
     case "sabor":     return !!t.sabor;
-    case "ajustes":   return true;
+    case "detalles":  return true;
     case "decorado":  return !!t.decoradoEstilo && !!t.imagenImpresa;
     case "extras":    return true;
     case "prestamos": return true;
@@ -890,7 +892,7 @@ function render(){
     case "ocasion":        contenedor.innerHTML = vistaOcasion(); break;
     case "personas":       contenedor.innerHTML = vistaPersonas(); break;
     case "sabor":           contenedor.innerHTML = vistaSabor(); break;
-    case "ajustes":         contenedor.innerHTML = vistaAjustes(); break;
+    case "detalles":        contenedor.innerHTML = vistaDetalles(); break;
     case "decorado":        contenedor.innerHTML = vistaDecorado(); break;
     case "extras":          contenedor.innerHTML = vistaExtras(); break;
     case "prestamos":       contenedor.innerHTML = vistaPrestamos(); break;
@@ -938,7 +940,7 @@ function actualizarBarraInferior(){
 }
 
 function botonSiguienteFijo(habilitado){
-  const siguientes = { ocasion:"personas", personas:"sabor", sabor:"ajustes", ajustes:"decorado", decorado:"extras", extras:"prestamos", prestamos:"resumenTorta" };
+  const siguientes = { ocasion:"personas", personas:"sabor", sabor:"detalles", detalles:"decorado", decorado:"extras", extras:"prestamos", prestamos:"resumenTorta" };
   const destino = siguientes[estado.pantalla];
   return `<button id="btn-siguiente-fijo" ${habilitado ? "" : "disabled"} onclick="irA('${destino}')"><span>Siguiente</span><i data-lucide="arrow-right"></i></button>`;
 }
@@ -947,17 +949,12 @@ function botonSiguienteFijo(habilitado){
    PORTADA
    ================================================================ */
 function vistaInicio(){
-  const galeria = CONFIG.fotosGaleria.map(ruta =>
-    fotoReservada(ruta, "Tortas de " + CONFIG.nombreTienda, "cake-slice")
-  ).join("");
-
   return `
     <div class="portada">
       <img class="portada-logo" src="img/logo.png" alt="${CONFIG.nombreTienda}" loading="lazy">
       <h1>${CONFIG.textos.tituloPortada}</h1>
       <p class="subtitulo">${CONFIG.textos.subtituloPortada}</p>
       <button class="btn-grande btn-empezar" onclick="empezarPedido()"><span>${CONFIG.textos.botonEmpezar}</span><i data-lucide="arrow-right"></i></button>
-      <div class="galeria-portada">${galeria}</div>
     </div>
   `;
 }
@@ -981,21 +978,28 @@ function vistaOcasion(){
     ${barraProgreso(PASOS_TORTA, 0)}
     ${filaVolver("¿Para qué ocasión?", "cancelarArmador()")}
     <div class="grid-opciones">${tarjetas}</div>
+    <div class="seccion">
+      <label class="etiqueta" for="campo-para-quien"><i data-lucide="user-heart"></i>¿Para quién es? (opcional)</label>
+      <input id="campo-para-quien" type="text" placeholder="Ej: para mi mamá, 50 años" value="${escaparHtml(t.paraQuienEs)}" oninput="estado.tortaTemp.paraQuienEs=this.value">
+    </div>
   `);
 }
 function elegirOcasion(id){ estado.tortaTemp.ocasion = id; render(); }
 
 /* ================================================================
-   PASO 2: PERSONAS / MOLDE
+   PASO 2: PERSONAS / MOLDE (o combinación para grupos grandes)
    ================================================================ */
 function vistaPersonas(){
   const t = estado.tortaTemp;
+  const entradas = Object.entries(t.moldes);
+  const esComboMultiple = entradas.length > 1 || (entradas.length === 1 && entradas[0][1] > 1);
+
   const tarjetas = CONFIG.tortaEspecial.moldes.map(m => {
-    const activo = t.molde === m.id;
+    const activo = !esComboMultiple && entradas.length === 1 && entradas[0][0] === m.id;
     return `
-    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirMolde('${m.id}')">
+    <button class="opcion-texto opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirMoldeUnico('${m.id}')">
       ${activo ? insigniaSeleccion() : ""}
-      <span class="texto-opcion texto-opcion-grande">Para ${m.personas} personas</span>
+      <span class="texto-opcion-grande">${m.personas} personas</span>
       <span class="subtexto-opcion">Molde ${m.id} &middot; ${formatearBs(m.precio)}</span>
     </button>`;
   }).join("");
@@ -1004,9 +1008,59 @@ function vistaPersonas(){
     ${barraProgreso(PASOS_TORTA, 1)}
     ${filaVolver("¿Para cuántas personas?", "irA('ocasion')")}
     <div class="grid-opciones">${tarjetas}</div>
+
+    <div class="caja-combo">
+      <label class="etiqueta" for="campo-personas-manual"><i data-lucide="users"></i>¿Son más personas?</label>
+      <div class="fila-combo-input">
+        <input id="campo-personas-manual" type="number" min="1" inputmode="numeric" placeholder="Ej: 105" oninput="actualizarVistaPreviaCombo()">
+        <button id="btn-usar-combo" class="btn-usar-combo" disabled onclick="confirmarCombo()">Usar esta cantidad</button>
+      </div>
+      <div id="combo-preview"></div>
+      ${esComboMultiple ? `<div class="combo-aplicado"><span>${escaparHtml(descripcionCombo(t.moldes))} — ${personasTotalTorta(t)} personas</span><strong>${formatearBs(precioBaseTorta(t))}</strong></div>` : ""}
+    </div>
   `);
 }
-function elegirMolde(id){ estado.tortaTemp.molde = id; render(); }
+function elegirMoldeUnico(id){
+  estado.tortaTemp.moldes = { [id]: 1 };
+  const campo = document.getElementById("campo-personas-manual");
+  if(campo) campo.value = "";
+  render();
+}
+// Texto legible de una combinación de moldes ya elegida, para mostrarla
+// confirmada debajo del campo (p.ej. "2 tortas de 60 personas (molde 50)
+// y 1 de 50 personas (molde 40)")
+function descripcionCombo(moldesElegidos){
+  const entradas = Object.entries(moldesElegidos);
+  return "Te armamos " + entradas.map(([id, cant]) => {
+    const m = buscarMolde(id);
+    return `${cant} ${cant === 1 ? "torta" : "tortas"} de ${m ? m.personas : "?"} personas (molde ${id})`;
+  }).join(" y ");
+}
+// Actualiza solo el texto de previsualización del combo mientras se
+// escribe, SIN volver a dibujar toda la pantalla (si no, se perdería el
+// foco del campo en cada número escrito).
+function actualizarVistaPreviaCombo(){
+  const campo = document.getElementById("campo-personas-manual");
+  const btn = document.getElementById("btn-usar-combo");
+  const preview = document.getElementById("combo-preview");
+  const valor = parseInt(campo.value, 10);
+  if(!valor || valor <= 0){
+    preview.textContent = "";
+    btn.disabled = true;
+    return;
+  }
+  const combo = calcularComboPersonas(valor);
+  const total = Object.entries(combo).reduce((s, [id, cant]) => s + buscarMolde(id).precio * cant, 0);
+  preview.textContent = descripcionCombo(combo) + " — Total estimado " + formatearBs(total);
+  btn.disabled = false;
+}
+function confirmarCombo(){
+  const campo = document.getElementById("campo-personas-manual");
+  const valor = parseInt(campo.value, 10);
+  if(!valor || valor <= 0) return;
+  estado.tortaTemp.moldes = calcularComboPersonas(valor);
+  render();
+}
 
 /* ================================================================
    PASO 3: SABOR
@@ -1032,55 +1086,26 @@ function vistaSabor(){
     <div class="grid-sabores">${tarjetas}</div>
   `);
 }
-function elegirSabor(id){
-  const t = estado.tortaTemp;
-  if(t.sabor !== id) t.ajustes = {}; // los ajustes dependen del sabor: se reinician al cambiarlo
-  t.sabor = id;
-  render();
-}
+function elegirSabor(id){ estado.tortaTemp.sabor = id; render(); }
 
 /* ================================================================
-   PASO 4: AJUSTES (OPCIONAL)
+   PASO 4: DETALLES (alergias y pedidos especiales, SIN ajustes de sabor)
    ================================================================ */
-function vistaAjustes(){
+function vistaDetalles(){
   const t = estado.tortaTemp;
-  const grupos = gruposAjusteDisponibles(t.sabor);
-
-  const bloques = grupos.map(grupo => {
-    const pildoras = grupo.opciones.map(op => {
-      const activo = !!t.ajustes[op.id];
-      const precioTxt = op.recargo === null ? "a confirmar" : (op.recargo === 0 ? "incluido" : "+ " + formatearBs(op.recargo));
-      return `
-      <button class="pildora-ajuste ${activo ? "seleccionado" : ""}" onclick="alternarAjuste('${grupo.id}','${op.id}','${grupo.tipo}')">
-        <span>${op.nombre}</span><span class="precio-pildora">${precioTxt}</span>
-      </button>`;
-    }).join("");
-    return `<div class="grupo-ajuste"><div class="titulo-grupo">${grupo.titulo}</div><div class="pildoras-ajuste">${pildoras}</div></div>`;
-  }).join("");
-
   return envolverArmador(`
     ${barraProgreso(PASOS_TORTA, 3)}
-    ${filaVolver("Ajusta tu torta (opcional)", "irA('sabor')")}
-    <div class="seccion">${bloques}</div>
+    ${filaVolver("Detalles de tu torta", "irA('sabor')")}
     <div class="seccion">
       <label class="etiqueta" for="campo-alergia"><i data-lucide="alert-circle"></i>¿Alguna alergia o algo que debamos saber?</label>
-      <textarea id="campo-alergia" rows="3" placeholder="Ej: alergia a frutos secos..." oninput="estado.tortaTemp.alergia=this.value">${escaparHtml(t.alergia)}</textarea>
+      <textarea id="campo-alergia" rows="3" placeholder="Ej: alergia a almendras" oninput="estado.tortaTemp.alergia=this.value">${escaparHtml(t.alergia)}</textarea>
       <p class="ayuda-texto" style="text-align:left; margin-top:8px;">${CONFIG.textos.avisoAlergia}</p>
+
+      <label class="etiqueta" for="campo-agregar-quitar"><i data-lucide="list-plus"></i>¿Quieres agregar o quitar algo?</label>
+      <textarea id="campo-agregar-quitar" rows="3" oninput="estado.tortaTemp.agregarQuitar=this.value">${escaparHtml(t.agregarQuitar)}</textarea>
     </div>
     ${botonSiguiente(true, "irA('decorado')")}
   `);
-}
-function alternarAjuste(idGrupo, idOpcion, tipo){
-  const t = estado.tortaTemp;
-  const grupo = gruposAjusteDisponibles(t.sabor).find(g => g.id === idGrupo);
-  if(tipo === "opciones"){
-    // Selección única dentro del grupo: apaga las demás opciones del mismo grupo
-    grupo.opciones.forEach(op => { if(op.id !== idOpcion) delete t.ajustes[op.id]; });
-    t.ajustes[idOpcion] = !t.ajustes[idOpcion];
-  } else {
-    t.ajustes[idOpcion] = !t.ajustes[idOpcion];
-  }
-  render();
 }
 
 /* ================================================================
@@ -1096,6 +1121,7 @@ function vistaDecorado(){
       ${activo ? insigniaSeleccion() : ""}
       <span class="icono-opcion"><i data-lucide="${e.icono}"></i></span>
       <span class="texto-opcion">${e.nombre}</span>
+      <span class="subtexto-opcion">${e.descripcion}</span>
       <span class="subtexto-opcion">${precioTxt}</span>
     </button>`;
   }).join("");
@@ -1114,7 +1140,7 @@ function vistaDecorado(){
 
   return envolverArmador(`
     ${barraProgreso(PASOS_TORTA, 4)}
-    ${filaVolver("Decorado", "irA('ajustes')")}
+    ${filaVolver("Decorado", "irA('detalles')")}
 
     <div class="seccion">
       <h3><i data-lucide="brush"></i>Estilo</h3>
@@ -1128,7 +1154,7 @@ function vistaDecorado(){
 
     <div class="seccion">
       <label class="etiqueta" for="campo-texto-torta"><i data-lucide="type"></i>Texto en la torta</label>
-      <input id="campo-texto-torta" type="text" placeholder="Ej: Felicidades Danielita" value="${escaparHtml(t.textoTorta)}" oninput="estado.tortaTemp.textoTorta=this.value">
+      <input id="campo-texto-torta" type="text" placeholder="Ej: Felicidades, mamá" value="${escaparHtml(t.textoTorta)}" oninput="estado.tortaTemp.textoTorta=this.value">
 
       <label class="etiqueta" for="campo-descripcion-decorado"><i data-lucide="pen-line"></i>¿Cómo quieres el decorado?</label>
       <textarea id="campo-descripcion-decorado" rows="3" placeholder="Escribe aquí colores, temática o detalles..." oninput="estado.tortaTemp.decoradoDescripcion=this.value">${escaparHtml(t.decoradoDescripcion)}</textarea>
@@ -1195,9 +1221,10 @@ function vistaPrestamos(){
     const activo = !!t.prestamos[p.id];
     return `
     <div class="fila-extra tarjeta-prestamo ${activo ? "activo" : ""}" onclick="alternarPrestamo('${p.id}')">
-      ${fotoReservada("", p.nombre, "gift")}
+      ${fotoReservada(rutaFotoPrestamo(p.id), p.nombre, "gift")}
       <div class="info-prestamo">
         <span class="nombre-extra">${p.nombre}</span>
+        <span class="desc-prestamo">${p.descripcion}</span>
         <span class="garantia-txt">Garantía: ${formatearBs(p.garantia)} (se devuelve)</span>
       </div>
       <div class="extra-derecha"><div class="switch ${activo ? "on" : ""}"><div class="bolita"></div></div></div>
@@ -1215,36 +1242,35 @@ function vistaPrestamos(){
 function alternarPrestamo(id){ estado.tortaTemp.prestamos[id] = !estado.tortaTemp.prestamos[id]; render(); }
 
 /* ================================================================
-   PASO 8: RESUMEN DE LA TORTA
+   PASO 8: RESUMEN DE LA TORTA (estilo boleta, línea por línea)
    ================================================================ */
 function vistaResumenTorta(){
   const t = estado.tortaTemp;
   const sabor = buscarSabor(t.sabor);
-  const { total, aConfirmar } = calcularTorta(t);
+  const { lineas, total, aConfirmar } = calcularTorta(t);
   const garantia = calcularGarantiaTorta(t);
-  const lineas = detalleTorta(t);
+  const detalles = detalleTorta(t);
   const editando = estado.indiceEdicion !== null;
 
   return envolverArmador(`
     ${barraProgreso(PASOS_TORTA, 7)}
     ${filaVolver("Resumen de tu torta", "irA('prestamos')")}
 
-    <div class="seccion">
-      <div class="tarjeta-resumen" onclick="irA('sabor')">
-        ${fotoReservada(sabor ? rutaFotoSabor(sabor.id) : "", sabor ? sabor.nombre : "Torta", "cake-slice")}
-        <div class="filas-resumen">
-          <div class="bloque-resumen-item">
-            <h4>${resumenCortoTorta(t)}</h4>
-            ${lineas.map(l => `<p>${escaparHtml(l)}</p>`).join("")}
-          </div>
-        </div>
-      </div>
-      <p class="pie-tocar-editar"><i data-lucide="pencil"></i>Toca cualquier paso de la barra de arriba para editarlo</p>
+    <div class="boleta">
+      <div class="boleta-titulo">Boleta de tu torta</div>
+      ${lineas.map(l => `
+        <div class="boleta-linea">
+          <span class="concepto">${escaparHtml(l.concepto)}</span>
+          <span class="monto ${l.monto === null ? "confirmar" : ""}">${l.monto === null ? "A confirmar" : formatearBs(l.monto)}</span>
+        </div>`).join("")}
+      <div class="boleta-total"><span>TOTAL</span><strong>${formatearBs(total)}</strong></div>
     </div>
 
-    <div class="caja-precio"><span>PRECIO ESTIMADO</span><strong>${formatearBs(total)}</strong></div>
-    ${aConfirmar.length ? `<div class="aviso-precio"><i data-lucide="info"></i><span>A confirmar con la pastelería: ${aConfirmar.join(", ")}.</span></div>` : ""}
+    ${detalles.length ? `<div class="seccion">${detalles.map(l => `<p style="margin:0 0 6px;font-size:.85rem;color:var(--color-texto-suave);font-weight:600;">${escaparHtml(l)}</p>`).join("")}</div>` : ""}
+
+    ${aConfirmar ? `<div class="aviso-precio"><i data-lucide="info"></i><span>El precio de "${sabor ? "Diseño exclusivo" : ""}" queda a confirmar con la pastelería.</span></div>` : ""}
     ${garantia > 0 ? `<div class="aviso-precio"><i data-lucide="shield-check"></i><span>Garantía de préstamos aparte (se devuelve): ${formatearBs(garantia)}.</span></div>` : ""}
+    <p class="pie-tocar-editar" onclick="irA('ocasion')"><i data-lucide="pencil"></i>Toca cualquier paso de la barra de arriba para editarlo</p>
 
     <button class="btn-grande btn-total" onclick="agregarAlPedido()">
       <span class="btn-total-label"><i data-lucide="${editando ? "save" : "plus"}"></i>${editando ? "Guardar cambios" : "Agregar al pedido"}</span>
@@ -1316,35 +1342,47 @@ function vistaCarrito(){
 /* ================================================================
    CHECKOUT — PASO 1: DATOS DEL CLIENTE
    ================================================================ */
+function telefonoValido(telefono){ return /^\d{8}$/.test(telefono); }
+
 function vistaDatosCliente(){
   const c = estado.checkout;
-  const valido = c.nombre.trim().length > 0 && c.telefono.trim().length >= 6;
+  const valido = c.nombre.trim().length > 0 && c.apellido.trim().length > 0 && telefonoValido(c.telefono);
   return `
     ${barraProgreso(PASOS_CHECKOUT, 0)}
     ${filaVolver("Tus datos", "irA('carrito')")}
     <div class="seccion">
-      <label class="etiqueta" for="campo-nombre"><i data-lucide="user"></i>Nombre</label>
-      <input id="campo-nombre" type="text" placeholder="Tu nombre completo" value="${escaparHtml(c.nombre)}" oninput="actualizarDatosCliente()">
-
-      <label class="etiqueta" for="campo-telefono"><i data-lucide="phone"></i>Teléfono</label>
-      <input id="campo-telefono" type="tel" placeholder="Ej: 70012345" value="${escaparHtml(c.telefono)}" oninput="actualizarDatosCliente()">
+      <div class="grid-dos-campos">
+        <div>
+          <label class="etiqueta" for="campo-nombre"><i data-lucide="user"></i>Nombre</label>
+          <input id="campo-nombre" type="text" placeholder="Tu nombre" value="${escaparHtml(c.nombre)}" oninput="actualizarDatosCliente()">
+        </div>
+        <div>
+          <label class="etiqueta" for="campo-apellido"><i data-lucide="user"></i>Apellido</label>
+          <input id="campo-apellido" type="text" placeholder="Tu apellido" value="${escaparHtml(c.apellido)}" oninput="actualizarDatosCliente()">
+        </div>
+      </div>
+      <label class="etiqueta" for="campo-telefono"><i data-lucide="phone"></i>Teléfono (8 dígitos)</label>
+      <input id="campo-telefono" type="tel" inputmode="numeric" maxlength="8" placeholder="Ej: 70012345" value="${escaparHtml(c.telefono)}" oninput="actualizarDatosCliente()">
     </div>
     ${botonSiguiente(valido, "irA('fechaHora')")}
   `;
 }
-// Actualiza nombre/teléfono y habilita "Siguiente" SIN volver a dibujar
-// toda la pantalla (eso perdería el foco del campo en cada letra escrita).
+// Actualiza nombre/apellido/teléfono y habilita "Siguiente" SIN volver a
+// dibujar toda la pantalla (eso perdería el foco del campo en cada letra).
 function actualizarDatosCliente(){
   const c = estado.checkout;
   c.nombre = document.getElementById("campo-nombre").value;
-  c.telefono = document.getElementById("campo-telefono").value;
+  c.apellido = document.getElementById("campo-apellido").value;
+  c.telefono = document.getElementById("campo-telefono").value.replace(/\D/g, "").slice(0, 8);
+  const campoTelefono = document.getElementById("campo-telefono");
+  if(campoTelefono.value !== c.telefono) campoTelefono.value = c.telefono;
   const btn = document.getElementById("btn-siguiente");
-  if(btn) btn.disabled = !(c.nombre.trim().length > 0 && c.telefono.trim().length >= 6);
+  if(btn) btn.disabled = !(c.nombre.trim().length > 0 && c.apellido.trim().length > 0 && telefonoValido(c.telefono));
   guardarEstado();
 }
 
 /* ================================================================
-   CHECKOUT — PASO 2: FECHA Y HORA
+   CHECKOUT — PASO 2: FECHA Y HORA (la hora SIEMPRE se muestra con AM/PM)
    ================================================================ */
 function minimoFechaHora(){ return new Date(Date.now() + CONFIG.anticipacionMinimaHoras * 3600000); }
 function fechaMinimaInput(){ return minimoFechaHora().toISOString().slice(0, 10); }
@@ -1354,6 +1392,18 @@ function fechaHoraValida(fecha, hora){
   const elegido = new Date(fecha + "T" + hora);
   if(isNaN(elegido.getTime())) return false;
   return elegido.getTime() >= minimoFechaHora().getTime();
+}
+
+// Convierte "HH:MM" (24 horas, como entrega <input type="time">) a
+// "hh:MM AM/PM" para mostrar siempre en el mismo formato en pantalla y
+// en el mensaje de WhatsApp, sin depender del idioma/formato del navegador.
+function formatearHora12(hora24){
+  if(!hora24) return "";
+  const [h, m] = hora24.split(":").map(Number);
+  const sufijo = h >= 12 ? "PM" : "AM";
+  let h12 = h % 12;
+  if(h12 === 0) h12 = 12;
+  return `${String(h12).padStart(2, "0")}:${String(m).padStart(2, "0")} ${sufijo}`;
 }
 
 function vistaFechaHora(){
@@ -1370,6 +1420,7 @@ function vistaFechaHora(){
 
       <label class="etiqueta" for="campo-hora"><i data-lucide="clock"></i>Hora de entrega</label>
       <input id="campo-hora" type="time" value="${escaparHtml(c.hora)}" oninput="actualizarFechaHoraCheckout()">
+      <div id="hora-elegida" class="hora-elegida">${c.hora ? "Hora elegida: " + formatearHora12(c.hora) : ""}</div>
 
       <div id="aviso-anticipacion">${muestraError ? avisoAnticipacion() : ""}</div>
     </div>
@@ -1389,24 +1440,27 @@ function actualizarFechaHoraCheckout(){
   const muestraError = c.fecha && c.hora && !valido;
   const btn = document.getElementById("btn-siguiente");
   if(btn) btn.disabled = !valido;
+  const horaEl = document.getElementById("hora-elegida");
+  if(horaEl) horaEl.textContent = c.hora ? "Hora elegida: " + formatearHora12(c.hora) : "";
   const aviso = document.getElementById("aviso-anticipacion");
   if(aviso){ aviso.innerHTML = muestraError ? avisoAnticipacion() : ""; if(window.lucide) window.lucide.createIcons(); }
   guardarEstado();
 }
 
 /* ================================================================
-   CHECKOUT — PASO 3: LUGAR DE RECOJO
+   CHECKOUT — PASO 3: LUGAR DE RECOJO (con botón "Cómo llegar")
    ================================================================ */
 function vistaLugarRecojo(){
   const c = estado.checkout;
   const tarjetas = CONFIG.lugaresRecojo.map(l => {
     const activo = c.lugarId === l.id;
     return `
-    <button class="opcion-texto opcion-lugar opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirLugar('${l.id}')">
+    <div class="opcion-texto opcion-lugar opcion-seleccionable ${activo ? "seleccionado" : ""}" onclick="elegirLugar('${l.id}')">
       ${activo ? insigniaSeleccion() : ""}
       <span class="texto-opcion">${l.nombre}</span>
       <span class="subtexto-opcion">${l.direccion}</span>
-    </button>`;
+      ${l.mapsUrl ? `<a class="btn-como-llegar" href="${l.mapsUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()"><i data-lucide="map-pin"></i>Cómo llegar</a>` : ""}
+    </div>`;
   }).join("");
 
   return `
@@ -1419,49 +1473,56 @@ function vistaLugarRecojo(){
 function elegirLugar(id){ estado.checkout.lugarId = id; render(); }
 
 /* ================================================================
-   CHECKOUT — PASO 4: RESUMEN FINAL (orden de trabajo)
+   CHECKOUT — PASO 4: TU PEDIDO (resumen final estilo boleta)
    ================================================================ */
 function vistaResumenFinal(){
   const total = calcularTotalCarrito();
-  const aCuenta = total * CONFIG.porcentajeACuenta;
+  const aCuenta = Math.round(total * CONFIG.porcentajeACuenta);
   const saldo = total - aCuenta;
   const garantia = calcularGarantiaCarrito();
   const lugar = buscarLugar(estado.checkout.lugarId);
+  const hayAlgoAConfirmar = carritoTieneAlgoAConfirmar();
 
   return `
     ${barraProgreso(PASOS_CHECKOUT, 3)}
-    ${filaVolver("Resumen de tu pedido", "irA('lugarRecojo')")}
+    ${filaVolver("Tu pedido", "irA('lugarRecojo')")}
+
+    <div class="aviso-destacado"><i data-lucide="badge-check"></i><span>${CONFIG.textos.avisoConfirmacionAdelanto}</span></div>
 
     <div class="seccion">
-      <h3><i data-lucide="receipt"></i>Orden de trabajo N° ${estado.numeroOrden}</h3>
-      <div class="fila-resumen"><span>Cliente</span><strong>${escaparHtml(estado.checkout.nombre)}</strong></div>
+      <div class="fila-resumen"><span>Cliente</span><strong>${escaparHtml(estado.checkout.nombre)} ${escaparHtml(estado.checkout.apellido)}</strong></div>
       <div class="fila-resumen"><span>Teléfono</span><strong>${escaparHtml(estado.checkout.telefono)}</strong></div>
-      <div class="fila-resumen"><span>Entrega</span><strong>${formatearFechaLarga(estado.checkout.fecha)} &middot; ${escaparHtml(estado.checkout.hora)}</strong></div>
+      <div class="fila-resumen"><span>Entrega</span><strong>${formatearFechaLarga(estado.checkout.fecha)} &middot; ${formatearHora12(estado.checkout.hora)}</strong></div>
       <div class="fila-resumen"><span>Lugar</span><strong>${lugar ? escaparHtml(lugar.nombre) : ""}</strong></div>
     </div>
 
-    <div class="seccion">
-      <h3><i data-lucide="cake-slice"></i>Tortas (${estado.carrito.length})</h3>
-      ${estado.carrito.map(t => `<div class="fila-resumen"><span>${escaparHtml(resumenCortoTorta(t))}</span><strong>${formatearBs(calcularTorta(t).total)}</strong></div>`).join("")}
+    <div class="boleta">
+      <div class="boleta-titulo">Tortas (${estado.carrito.length})</div>
+      ${estado.carrito.map(t => `<div class="boleta-linea"><span class="concepto">${escaparHtml(resumenCortoTorta(t))}</span><span class="monto">${formatearBs(calcularTorta(t).total)}</span></div>`).join("")}
+      <div class="boleta-total"><span>TOTAL ESTIMADO</span><strong>${formatearBs(total)}</strong></div>
     </div>
 
     <div class="seccion">
-      <div class="fila-resumen"><span>Total estimado</span><strong>${formatearBs(total)}</strong></div>
-      <div class="fila-resumen destacado"><span>A cuenta (${Math.round(CONFIG.porcentajeACuenta * 100)}%)</span><strong>${formatearBs(aCuenta)}</strong></div>
+      <div class="fila-resumen destacado"><span>A cuenta (50%)</span><strong>${formatearBs(aCuenta)}</strong></div>
       <div class="fila-resumen"><span>Saldo a pagar al recoger</span><strong>${formatearBs(saldo)}</strong></div>
       ${garantia > 0 ? `<div class="fila-resumen garantia"><span>Garantía de préstamos (aparte, se devuelve)</span><strong>${formatearBs(garantia)}</strong></div>` : ""}
       <div class="aviso-precio"><i data-lucide="info"></i><span>${CONFIG.textos.avisoPrecioFinal}</span></div>
     </div>
 
-    ${bloqueQr()}
+    ${bloqueQrOAviso(hayAlgoAConfirmar)}
 
     <button class="btn-grande btn-whatsapp" onclick="enviarPedidoWhatsapp()"><i data-lucide="send"></i><span>Enviar pedido por WhatsApp</span></button>
   `;
 }
 
-function bloqueQr(){
-  // Si img/qr.png no existe, "onerror" retira toda la tarjeta: no se
-  // muestra nada (ni imagen rota ni texto suelto).
+// Si hay algo "a confirmar" (p.ej. Diseño exclusivo) nunca se muestra el
+// QR: la pastelería confirma precio y adelanto por chat. Si no hay nada
+// a confirmar Y existe img/qr.png, se muestra el QR (si el archivo no
+// existe, "onerror" retira la tarjeta entera y no se muestra nada).
+function bloqueQrOAviso(hayAlgoAConfirmar){
+  if(hayAlgoAConfirmar){
+    return `<div class="aviso-precio"><i data-lucide="message-circle"></i><span>${CONFIG.textos.avisoConfirmaPorWhatsapp}</span></div>`;
+  }
   return `
   <div class="bloque-qr" id="bloque-qr">
     <img src="img/qr.png" alt="QR de pago" loading="lazy" onerror="document.getElementById('bloque-qr').remove()">
@@ -1489,53 +1550,59 @@ function formatearFechaLarga(fechaStr){
 function construirMensajeWhatsapp(){
   const c = estado.checkout;
   const total = calcularTotalCarrito();
-  const aCuenta = total * CONFIG.porcentajeACuenta;
+  const aCuenta = Math.round(total * CONFIG.porcentajeACuenta);
   const saldo = total - aCuenta;
   const garantia = calcularGarantiaCarrito();
   const lugar = buscarLugar(c.lugarId);
+  const hayAlgoAConfirmar = carritoTieneAlgoAConfirmar();
 
   const lineas = [];
-  lineas.push(`ORDEN DE TRABAJO N° ${estado.numeroOrden}`);
+  lineas.push(`PEDIDO ONLINE - ${c.nombre} ${c.apellido}`);
 
   const alergias = estado.carrito.map(t => t.alergia).filter(Boolean);
   if(alergias.length) lineas.push(`ALERGIAS / IMPORTANTE: ${alergias.join(" | ")}`);
 
-  lineas.push(`Cliente: ${c.nombre} / Teléfono: ${c.telefono}`);
+  lineas.push(`Telefono: ${c.telefono}`);
 
   estado.carrito.forEach(t => {
+    const sabor = buscarSabor(t.sabor);
     const ocasion = buscarOcasion(t.ocasion);
+    const personas = personasTotalTorta(t);
     const estilo = CONFIG.tortaEspecial.estilosDecorado.find(e => e.id === t.decoradoEstilo);
     const imagen = CONFIG.tortaEspecial.imagenesImpresas.find(i => i.id === t.imagenImpresa);
-    const ajustesNombres = nombresAjustesElegidos(t);
     const extrasElegidos = CONFIG.tortaEspecial.extras.filter(e => t.extras[e.id] > 0);
     const prestamosElegidos = CONFIG.tortaEspecial.prestamos.filter(p => t.prestamos[p.id]);
     const garantiaTorta = calcularGarantiaTorta(t);
 
     lineas.push("");
-    lineas.push(`Trabajo: ${resumenCortoTorta(t)}`);
-    lineas.push(`Ajustes: ${ajustesNombres.length ? ajustesNombres.join(", ") : "Ninguno"}`);
-    lineas.push(`Ocasión: ${ocasion ? ocasion.nombre : ""}`);
+    lineas.push(`Torta especial ${sabor ? sabor.nombre : ""} - para ${personas} personas (${descripcionMoldes(t)})`);
+    if(ocasion) lineas.push(`Ocasion: ${ocasion.nombre}`);
+    if(t.paraQuienEs) lineas.push(`Para quien es: ${t.paraQuienEs}`);
     if(t.textoTorta) lineas.push(`Texto en la torta: ${t.textoTorta}`);
 
     let decoradoTxt = estilo ? (estilo.nombre + (estilo.recargo === null ? " (a confirmar)" : "")) : "";
     decoradoTxt += ` - ${imagen ? imagen.nombre : ""}`;
     decoradoTxt += ` - ${t.decoradoDescripcion || "sin detalles"}`;
-    if(t.enviaraFoto) decoradoTxt += " (Enviaré foto de referencia)";
+    if(t.enviaraFoto) decoradoTxt += " (Enviare foto de referencia)";
     lineas.push(`Decorado: ${decoradoTxt}`);
+
+    if(t.agregarQuitar) lineas.push(`Agregar o quitar: ${t.agregarQuitar}`);
 
     lineas.push(`Extras: ${extrasElegidos.length ? extrasElegidos.map(e => `${e.nombre} x${t.extras[e.id]}`).join(", ") : "Ninguno"}`);
 
     let prestamosTxt = prestamosElegidos.length ? prestamosElegidos.map(p => p.nombre).join(", ") : "Ninguno";
-    if(garantiaTorta > 0) prestamosTxt += ` (garantía Bs ${garantiaTorta.toFixed(2)})`;
-    lineas.push(`Préstamos: ${prestamosTxt}`);
+    if(garantiaTorta > 0) prestamosTxt += ` (garantia Bs ${garantiaTorta.toFixed(2)})`;
+    lineas.push(`Prestamos: ${prestamosTxt}`);
   });
 
   lineas.push("");
-  lineas.push(`Para el día: ${formatearFechaLarga(c.fecha)} a hrs: ${c.hora}`);
+  lineas.push(`Para el dia: ${formatearFechaLarga(c.fecha)} a hrs: ${formatearHora12(c.hora)}`);
   lineas.push(`Lugar de entrega: ${lugar ? lugar.nombre + " - " + lugar.direccion : ""}`);
   lineas.push("");
   lineas.push(`TOTAL ESTIMADO Bs ${total.toFixed(2)} / A CUENTA Bs ${aCuenta.toFixed(2)} / SALDO Bs ${saldo.toFixed(2)}`);
-  if(garantia > 0) lineas.push(`GARANTÍA (se devuelve) Bs ${garantia.toFixed(2)}`);
+  if(garantia > 0) lineas.push(`GARANTIA (se devuelve) Bs ${garantia.toFixed(2)}`);
+  lineas.push("El pedido se confirma con el pago del 50% de adelanto.");
+  if(hayAlgoAConfirmar) lineas.push("El precio final y el adelanto se confirman por este chat.");
 
   return lineas.join("\n");
 }
@@ -1553,6 +1620,7 @@ function enviarPedidoWhatsapp(){
    ================================================================ */
 function vistaPedidoListo(){
   const hayFotoReferencia = estado.carrito.some(t => t.enviaraFoto);
+  const hayAlgoAConfirmar = carritoTieneAlgoAConfirmar();
   return `
   <div class="pantalla-exito">
     <div class="icono-exito"><i data-lucide="check-circle-2"></i></div>
@@ -1560,8 +1628,8 @@ function vistaPedidoListo(){
     <p>${CONFIG.textos.pedidoListoTexto}</p>
     <ul class="lista-recordatorios">
       ${hayFotoReferencia ? `<li><i data-lucide="image"></i>Recuerda enviar la foto de referencia del decorado por WhatsApp.</li>` : ""}
-      <li><i data-lucide="qr-code"></i>Si pagaste el adelanto con QR, envía el comprobante por WhatsApp.</li>
-      <li><i data-lucide="clock"></i>La pastelería confirmará tu pedido y el precio final a la brevedad.</li>
+      ${hayAlgoAConfirmar ? `<li><i data-lucide="message-circle"></i>La pastelería te confirmará el precio y el adelanto por este mismo chat.</li>` : `<li><i data-lucide="qr-code"></i>Si pagaste el adelanto con QR, envía el comprobante por WhatsApp.</li>`}
+      <li><i data-lucide="clock"></i>La pastelería confirmará tu pedido a la brevedad.</li>
     </ul>
     <button class="btn-grande" onclick="hacerOtroPedido()"><span>Hacer otro pedido</span><i data-lucide="arrow-right"></i></button>
   </div>`;
@@ -1571,8 +1639,7 @@ function hacerOtroPedido(){
   estado.carrito = [];
   estado.tortaTemp = tortaVacia();
   estado.indiceEdicion = null;
-  estado.checkout = { nombre: "", telefono: "", fecha: "", hora: "", lugarId: null };
-  estado.numeroOrden = null;
+  estado.checkout = { nombre: "", apellido: "", telefono: "", fecha: "", hora: "", lugarId: null };
   estado.pedidoEnviado = false;
   irA("inicio");
 }
